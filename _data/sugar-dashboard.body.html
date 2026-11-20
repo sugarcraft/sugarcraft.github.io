@@ -1,4 +1,4 @@
-<p class="lede" style="margin-top: 28px;">Build dashboard-style terminal UIs with column grid layouts, framed panels, status bars, tabs, and more. Compose complex layouts from reusable components.</p>
+<p class="lede" style="margin-top: 28px;">Build dashboard-style terminal UIs with a column grid, constraint layout, ratio grid, data grid, tree views, modals, status bars, tabs, and plot/canvas rendering. Compose complex layouts from reusable components, and extend the whole system through the module/plugin layer. All motion is frame-driven — the library renders synchronously and the host supplies every frame, so a reduced-motion presentation is always reachable by holding the frames still.</p>
 
     <h3 style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-dashboard</code></pre>
@@ -7,30 +7,31 @@
     <pre class="code"><code class="language-php">use SugarCraft\Dashboard\Layout\Grid\{StackedGrid, Options, ItemOptions};
 use SugarCraft\Dashboard\Components\Card\{Card, Text};
 
-$grid = new StackedGrid(new Options(fitScreen: true));
-$grid-&gt;addItem(Card::titled(Text::new('CPU 42%'), 'Load'), new ItemOptions(column: 0));
-$grid-&gt;addItem(Card::titled(Text::new('3 alerts'), 'Alerts'), new ItemOptions(column: 1, expandVertical: true));
+$grid = (new StackedGrid(new Options(fitScreen: true)))
+    -&gt;withItem(Card::titled(Text::new('CPU 42%'), 'Load'), new ItemOptions(column: 0))
+    -&gt;withItem(Card::titled(Text::new('3 alerts'), 'Alerts'), new ItemOptions(column: 1, expandVertical: true));
 
-$grid-&gt;setSize(100, 24);
+// Every with*() / setSize() returns a sized COPY — keep the result.
+$grid = $grid-&gt;setSize(100, 24);
 echo $grid-&gt;render();   // two bordered cards side by side; below 90 columns they stack</code></pre>
 
     <h3 style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>StackedGrid</strong><span>Column grid layout with weighted sizing and gap support.</span></div>
+      <div class="feature"><strong>StackedGrid</strong><span>Column grid that splits width evenly (floor(width ÷ columns) per column) and stacks when narrow — gap and percentage sizing live in GridLayout.</span></div>
       <div class="feature"><strong>Frame</strong><span>Framed panel with border, title, and padding.</span></div>
       <div class="feature"><strong>StatusBar</strong><span>Status bar component for dashboard footers.</span></div>
       <div class="feature"><strong>Tabs</strong><span>Tabbed interface for switching between views.</span></div>
-      <div class="feature"><strong>Card / Box / Paragraph</strong><span>Reusable UI components for building panels.</span></div>
+      <div class="feature"><strong>Card / Paragraph / Text</strong><span>Reusable UI components for building panels.</span></div>
       <div class="feature"><strong>Event system</strong><span>Keyboard, mouse, focus, and resize event handling.</span></div>
-      <div class="feature"><strong>DualSampleGraph</strong><span>btop's history graph: two samples per cell quantized through the 5×5 <code>graph_symbols</code> table, in braille / block / block2 / tty families, with invert, no-zero, max-value scaling, gradient colouring and the <code>graph_bg</code> underlay.</span></div>
-      <div class="feature"><strong>Position-coloured Meter</strong><span><code>Meter::withGradient($stops, positionWise: true)</code> renders btop's one-row <code>■</code> bar — each cell coloured at its own position on a 101-stop ramp, <code>meter_bg</code> tail, invert, memoized per shape.</span></div>
+      <div class="feature"><strong>DualSampleGraph</strong><span>btop's history graph: two samples per cell quantized through the 5×5 <code>graph_symbols</code> table, in braille / block / block2 / tty families, with invert, no-zero, max-value scaling, gradient coloring and the <code>graph_bg</code> underlay.</span></div>
+      <div class="feature"><strong>Position-colored Meter</strong><span><code>Meter::withGradient($stops, positionWise: true)</code> renders btop's one-row <code>■</code> bar — each cell colored at its own position on a 101-stop ramp, <code>meter_bg</code> tail, invert, memoized per shape.</span></div>
       <div class="feature"><strong>Gradients</strong><span><code>Gradient101::expand()</code> (btop's integer ramp law), <code>GradientStore</code> named ramps (<code>at('cpu', 73)</code>), and value-driven <code>BrailleCanvas::withGradient()</code>.</span></div>
       <div class="feature"><strong>NetAutoScale</strong><span>btop's network-graph ceiling hysteresis: grows or shrinks only after 5 sustained samples, 10 KiB floor, optional shared (sync) ceiling.</span></div>
       <div class="feature"><strong>Process rows</strong><span><code>ProcRowComposer</code> renders a btop process-list row (pid … mem, 5×1 cpu mini-graph on graph_bg, cpu%) with <code>DistanceFade</code> shading; <code>ProcGraphTracker</code> manages per-pid graphs.</span></div>
     </div>
 
     <h3 style="margin-top: 32px;">btop-style graphs &amp; meters</h3>
-    <p>Ported from <a href="https://github.com/aristocratos/btop">aristocratos/btop</a> for candy-top; colour and quantization laws are byte-faithful to btop. Run <code>php examples/dual-sample-graph.php</code> for every family.</p>
+    <p>Ported from <a href="https://github.com/aristocratos/btop">aristocratos/btop</a> for candy-top; color and quantization laws are byte-faithful to btop. Run <code>php examples/dual-sample-graph.php</code> for every family.</p>
     <pre class="code"><code class="language-php">use SugarCraft\Core\Util\Color;
 use SugarCraft\Dashboard\Plot\Braille\DualSampleGraph;
 use SugarCraft\Dashboard\Plot\Chart\Meter;
@@ -49,27 +50,27 @@ echo Meter::new(0.62)-&gt;withWidth(20)-&gt;withGradient($stops, positionWise: t
       <div class="feature">
         <strong>Complex Dashboard</strong>
         <span>Charts, stats, funnels, sparklines in a full StackedGrid layout.</span>
-        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-complex.gif">View gif →</a>
+        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-complex.gif" aria-label="View the Complex Dashboard demo gif">View gif →</a>
       </div>
       <div class="feature">
         <strong>Metrics Dashboard</strong>
         <span>Key statistics and status indicators.</span>
-        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-metrics.gif">View gif →</a>
+        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-metrics.gif" aria-label="View the Metrics Dashboard demo gif">View gif →</a>
       </div>
       <div class="feature">
         <strong>Status Indicators</strong>
         <span>Spinners, progress bars, gauges, alerts.</span>
-        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-status.gif">View gif →</a>
+        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-status.gif" aria-label="View the Status Indicators demo gif">View gif →</a>
       </div>
       <div class="feature">
         <strong>Interactive Dashboard</strong>
         <span>Accordion, timeline, and card components.</span>
-        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-accordion-timeline.gif">View gif →</a>
+        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-accordion-timeline.gif" aria-label="View the Interactive Dashboard demo gif">View gif →</a>
       </div>
       <div class="feature">
         <strong>Server Showcase</strong>
         <span>Production dashboard — gauges, charts, avatars, timeline in multi-column layout.</span>
-        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-showcase.gif">View gif →</a>
+        <br><a href="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/dashboard-showcase.gif" aria-label="View the Server Showcase demo gif">View gif →</a>
       </div>
     </div>
 
@@ -77,7 +78,7 @@ echo Meter::new(0.62)-&gt;withWidth(20)-&gt;withGradient($stops, positionWise: t
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-dashboard">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-dashboard/blob/master/README.md">Full README</a></li>
-      <li><a href="https://github.com/sugarcraft/sugar-dashboard/tree/main/examples">Runnable examples</a></li>
+      <li><a href="https://github.com/sugarcraft/sugar-dashboard/tree/master/examples">Runnable examples</a></li>
       <li>Originally inspired by the Go <a href="https://github.com/charmbracelet">Charm</a> ecosystem; SugarCraft is developed as a native PHP project.</li>
     </ul>
 
@@ -90,18 +91,18 @@ echo Meter::new(0.62)-&gt;withWidth(20)-&gt;withGradient($stops, positionWise: t
 <tr><td>Layout\Grid\StackedGrid</td><td>addItem(Item, ItemOptions = new ItemOptions())</td><td>Add an item to a column</td></tr>
 <tr><td>Layout\Grid\StackedGrid</td><td>setSize(width, height) / render() / withTheme(Theme)</td><td>Size, render to an ANSI string, theme</td></tr>
 <tr><td>Layout\Grid\Options / ItemOptions</td><td>new Options(fitScreen: bool) / new ItemOptions(column: int, expandVertical: bool)</td><td>Grid and per-item options</td></tr>
-<tr><td>Components\Card\Card</td><td>static titled(Item, string $title)</td><td>Bordered card with a title</td></tr>
+<tr><td>Components\Card\Card</td><td>static titled(Item|string, string $title)</td><td>Bordered card with a title</td></tr>
 <tr><td>Layout\Frame</td><td>static new(Item) / withTitle() / withBorder() / withPadding()</td><td>Framed panel</td></tr>
 <tr><td>Plot\Gradient101</td><td>static expand(list&lt;Color&gt; $stops)</td><td>btop's 101-entry ramp (index = percent), truncating integer law</td></tr>
-<tr><td>Plot\Braille\BrailleCanvas</td><td>withGradient(stops, ?scale) / withValue(v) / withoutGradient() / gradient() / value()</td><td>Null-colour dots take the ramp colour at the current value</td></tr>
-<tr><td>Plot\Braille\DualSampleGraph</td><td>static new(width, height, family, invert, noZero, maxValue, offset)</td><td>btop <code>Draw::Graph</code>; families <code>FAMILY_BRAILLE</code> / <code>FAMILY_BLOCK</code> / <code>FAMILY_TTY</code></td></tr>
-<tr><td>Plot\Braille\DualSampleGraph</td><td>push(...$v) / withData(...$v) / withGradient(stops) / withUnderlay(Color) / render(?profile)</td><td>Append or replace history, colour, underlay, render</td></tr>
-<tr><td>Plot\Braille\DualSampleGraph</td><td>static underlay(family, cells, Color)</td><td>Bare btop <code>graph_bg</code> strip (⣀ ▄ ░)</td></tr>
-<tr><td>Plot\Chart\Meter</td><td>withGradient(stops, positionWise) / withGlyph() / withInvert() / withMeterBg()</td><td>btop <code>Draw::Meter</code> position-coloured bar; <code>memoStats()</code> / <code>resetMemo()</code></td></tr>
-<tr><td>Foundation\NetAutoScale</td><td>static new(sync) / offer(down, up) / downloadMax() / uploadMax() / forceRescale()</td><td>btop net-graph ceiling hysteresis</td></tr>
-<tr><td>Foundation\GradientStore</td><td>static fromStops(array) / withGradient(name, start, ?mid, ?end) / at(name, percent)</td><td>Named 101-entry ramps (btop <code>Theme::g</code>)</td></tr>
-<tr><td>Plot\DistanceFade</td><td>ramp() / distance() / fadeColor() / metricColor() / flatMetricColor() / metricValues()</td><td>btop proc-list distance fade</td></tr>
-<tr><td>Plot\ProcRow\ProcRowComposer</td><td>static new(width) / row(ProcRow, row, selected, selectMax, ?graph, followed)</td><td>One btop process-list row; <code>ProcRow</code>, <code>ProcColumns</code>, <code>ProcRowPalette</code>, <code>ProcGraphTracker</code> supply data, layout, colours and mini-graphs</td></tr>
+<tr><td>Plot\Braille\BrailleCanvas</td><td>withGradient(stops, ?scale) / withValue(v) / withoutGradient() / gradient() / value()</td><td>Null-color dots take the ramp color at the current value</td></tr>
+<tr><td>Plot\Braille\DualSampleGraph</td><td>static new(width, height, family, invert, noZero, maxValue, offset)</td><td>btop <code>Draw::Graph</code>; families <code>FAMILY_BRAILLE</code> / <code>FAMILY_BLOCK</code> / <code>FAMILY_BLOCK2</code> / <code>FAMILY_TTY</code></td></tr>
+<tr><td>Plot\Braille\DualSampleGraph</td><td>push(...$v) / withData(...$v) / withGradient(stops) / withUnderlay(Color) / render(?profile)</td><td>Append or replace history, color, underlay, render</td></tr>
+<tr><td>Plot\Braille\DualSampleGraph</td><td>static underlay(family, cells, Color)</td><td>Bare btop <code>graph_bg</code> strip (⣀ ▄ 🬭 ░)</td></tr>
+<tr><td>Plot\Chart\Meter</td><td>withGradient(stops, positionWise) / withGlyph() / withInvert() / withMeterBg()</td><td>btop <code>Draw::Meter</code> position-colored bar; <code>memoStats()</code> / <code>resetMemo()</code></td></tr>
+<tr><td>Foundation\NetAutoScale</td><td>static new(sync) / offer(down, up) / downloadMax() / uploadMax() / maxFor(dir) / counters(dir) / forceRescale() / rescaleNow() / rescalePending()</td><td>btop net-graph ceiling hysteresis; the <code>$sync</code> / <code>$rescaled</code> result flags are public readonly</td></tr>
+<tr><td>Foundation\GradientStore</td><td>static fromStops(array) / static ramp(start, ?mid, ?end) / withGradient(name, start, ?mid, ?end) / at(name, percent) / gradient(name) / has(name) / names()</td><td>Named 101-entry ramps (btop <code>Theme::g</code>)</td></tr>
+<tr><td>Plot\DistanceFade</td><td>ramp() / distance() / fadeIndex() / fadeColor() / metricPosition() / metricColor() / flatMetricColor() / metricValues()</td><td>btop proc-list distance fade</td></tr>
+<tr><td>Plot\ProcRow\ProcRowComposer</td><td>static new(width) / withColumns() / withPalette() / withProcColors() / withProcGradient() / withFamily() / row(ProcRow, row, selected, selectMax, ?graph, followed, ?profile)</td><td>One btop process-list row; <code>ProcRow</code>, <code>ProcColumns</code>, <code>ProcRowPalette</code>, <code>ProcGraphTracker</code> supply data, layout, colors and mini-graphs</td></tr>
 </table>
   </div>
 </section>
@@ -110,7 +111,7 @@ echo Meter::new(0.62)-&gt;withWidth(20)-&gt;withGradient($stops, positionWise: t
 <section class="section" style="background: var(--card); border-block: 1px solid var(--line);">
     <div class="container">
         <h2>Demos.</h2>
-        <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
+        <p class="lede">VHS-recorded GIFs for the library's examples. Regenerated automatically on every push that touches the source.</p>
 
         <h3 style="margin-top: 32px;">Layout &amp; Structure</h3>
         <div class="demo-grid">
@@ -610,7 +611,7 @@ echo Meter::new(0.62)-&gt;withWidth(20)-&gt;withGradient($stops, positionWise: t
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-dashboard/.vhs/boxer.gif" alt="Boxer" onerror="this.parentElement.style.display='none'">
                 <h3>Boxer</h3>
-                <span class="demo-caption">Boxing text effect.</span>
+                <span class="demo-caption">Tree-based layout splitting — a region subdivided by ratio down to content leaves.</span>
             </div>
         </div>
 

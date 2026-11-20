@@ -1,4 +1,4 @@
-<p class="lede" style="margin-top: 28px;">Pure-math animation engine. Damped harmonic oscillators (Ryan-Juckett form, spring core ported from <code>charmbracelet/harmonica</code>) for smooth scroll / overshoot, Newtonian projectile sim for arcs and particle effects, easing + bezier timing curves, spring chains and collections, and reduced-motion awareness throughout the spring-driven types. No terminal I/O anywhere.</p>
+<p class="lede" style="margin-top: 28px;">Pure-math animation engine. Damped harmonic oscillators (Ryan-Juckett form, spring core mirrors <code>charmbracelet/harmonica</code>) for smooth scroll / overshoot, Newtonian projectile sim for arcs and particle effects, easing + bezier timing curves, spring chains and collections, and reduced-motion awareness throughout the spring-driven types. No terminal I/O anywhere.</p>
 
     <h3 style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-spring</code></pre>
@@ -29,11 +29,11 @@ for ($i = 0; $i &lt; 60; $i++) {
 
     <h3 style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>Spring</strong><span><code>dampingRatio &lt; 1</code> oscillates, <code>= 1</code> critical (no overshoot, fastest), <code>&gt; 1</code> over-damped. Zero/negative damping and near-zero frequency are refused at construction — a spring that cannot converge is illegal, not slow.</span></div>
+      <div class="feature"><strong>Spring</strong><span><code>dampingRatio &lt; 1</code> oscillates, <code>= 1</code> critical (no overshoot, fastest), <code>&gt; 1</code> over-damped. Non-positive frame time, zero/negative damping and near-zero frequency are refused at construction — a spring that cannot converge is illegal, not slow.</span></div>
       <div class="feature"><strong>Projectile</strong><span>Position, velocity, acceleration vectors. <code>Projectile::gravity()</code> + <code>terminalGravity()</code> helpers (Y-up, with legacy Y-down spellings).</span></div>
-      <div class="feature"><strong>Easing &amp; bezier</strong><span>16 Penner-style <code>Easing</code> cases + <code>CubicBezier</code> matching the CSS <code>transition-timing-function</code> solver.</span></div>
+      <div class="feature"><strong>Easing &amp; Bezier</strong><span>All 16 <code>Easing</code> cases (Linear plus the analytic Quadratic/Cubic/Bounce curves and the sin-modulated Elastic/Back family — the Back cases are not Penner's classic <code>c1</code> polynomial) + <code>CubicBezier</code> matching the CSS <code>transition-timing-function</code> solver.</span></div>
       <div class="feature"><strong>Chains &amp; collections</strong><span><code>SpringChain::tick()</code> hands off stage-to-stage on settle; <code>SpringCollection</code> drives many named springs with one tick and one <code>settled()</code> predicate.</span></div>
-      <div class="feature"><strong>Reduced motion</strong><span>Every spring-composed type snaps to target when <code>REDUCE_MOTION</code>/<code>PREFERS_REDUCED_MOTION</code> is set (via sugar-colorprofile's <code>Probe</code>), per instance or per call; gate <code>Projectile</code>/easing yourself — the README shows the recipe.</span></div>
+      <div class="feature"><strong>Reduced motion</strong><span>Every spring-composed type snaps to target when <code>REDUCE_MOTION</code>/<code>PREFERS_REDUCED_MOTION</code> is set (via sugar-colorprofile's <code>Probe</code>); the environment is probed once per process and remembered (<code>Spring::resetReducedMotionProbe()</code> re-reads it), and one spring can be pinned either way with <code>reducedMotionOverride</code> — evaluated per call, it always beats the memo; gate <code>Projectile</code>/easing yourself — the README shows the recipe.</span></div>
       <div class="feature"><strong>Used in-tree</strong><span>sugar-overlay transitions (Fade/Scale/Slide), candy-flappy's bird physics, sugar-widgets <code>AnimatedProgress</code>.</span></div>
       <div class="feature"><strong>Terminal-agnostic</strong><span>No ReactPHP, no <code>ext-pcntl</code>, no render path — pure values in, pure values out. Its sugar-core + sugar-colorprofile deps never touch a TTY here.</span></div>
       <div class="feature"><strong>i18n</strong><span>Every exception message runs through <code>Lang::t()</code> across 16 shipped locales.</span></div>
@@ -43,7 +43,7 @@ for ($i = 0; $i &lt; 60; $i++) {
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-spring">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-spring/blob/master/README.md">Full README</a></li>
-      <li><a href="https://github.com/sugarcraft/sugar-spring/tree/master/examples">Runnable examples</a></li>
+      <li><a href="https://github.com/sugarcraft/sugar-spring/tree/main/examples">Runnable examples</a></li>
       <li>Originally inspired by <a href="https://github.com/charmbracelet/harmonica">harmonica</a> (Go); SugarCraft is developed as a native PHP project.</li>
     </ul>
 
@@ -52,12 +52,12 @@ for ($i = 0; $i &lt; 60; $i++) {
     <h3 style="margin-top: 32px;">API</h3>
 <table class="api-table">
 <tr><th>Class</th><th>Method</th><th>Description</th></tr>
-<tr><td>Spring</td><td>new(deltaTime, angularFrequency, dampingRatio, reducedMotionOverride?)</td><td>Create a spring; non-finite / dt &lt; 0 / ω &lt; 1e-9 / ζ ≤ 0 refused</td></tr>
+<tr><td>Spring</td><td>new(deltaTime, angularFrequency, dampingRatio, reducedMotionOverride?)</td><td>Create a spring; non-finite / dt ≤ 0 / ω &lt; 1e-9 / ζ ≤ 0 / coefficient overflow refused</td></tr>
 <tr><td>Spring</td><td>update(pos, vel, target)</td><td>Step the simulation; snaps to [target, 0] under reduced motion</td></tr>
 <tr><td>Spring</td><td>settled(pos, vel, target, threshold?)</td><td>Completion predicate on position AND velocity</td></tr>
 <tr><td>Spring</td><td>fps($fps) / fromPreset($preset, $dt?, $override?)</td><td>deltaTime helper; five hand-tuned presets</td></tr>
 <tr><td>SpringConfig</td><td>new(tension, friction, mass) → spring()</td><td>react-spring-style triple; exposes public readonly ω/ζ</td></tr>
-<tr><td>SpringChain</td><td>tick(): self / isComplete() / currentPositions()</td><td>Stage hand-off on settle; one tick per stage under reduced motion</td></tr>
+<tr><td>SpringChain</td><td>tick(): self / isComplete() / currentPositions()</td><td>Stage hand-off on settle; under reduced motion final positions land after 2n−1 ticks, complete on 2n</td></tr>
 <tr><td>SpringCollection</td><td>tick(): self / settled() / velocity($id) / get($id)</td><td>Many named springs, one driver</td></tr>
 <tr><td>Easing</td><td>Linear, QuadraticIn … CubicOut … BackInOut → ease($t)</td><td>16 preset curves implementing EasingFunction</td></tr>
 <tr><td>CubicBezier</td><td>new(x1, y1, x2, y2) → evaluate($t)</td><td>CSS-style timing function (Newton + bounded subdivision)</td></tr>
@@ -74,17 +74,17 @@ for ($i = 0; $i &lt; 60; $i++) {
         <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
         <div class="demo-grid">
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-spring/.vhs/spring.gif" alt="Spring">
+                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-spring/.vhs/spring.gif" alt="Looping recording of a damped spring easing smoothly to its target value">
                 <h3>Spring</h3>
                 <span class="demo-caption">Damped harmonic oscillator — settles smoothly to its target.</span>
             </div>
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-spring/.vhs/projectile.gif" alt="Projectile">
+                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-spring/.vhs/projectile.gif" alt="Looping recording of a projectile tracing a gravity arc and bouncing off the floor">
                 <h3>Projectile</h3>
                 <span class="demo-caption">Newtonian projectile sim with gravity + bouncing.</span>
             </div>
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-spring/.vhs/particle.gif" alt="Particle">
+                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-spring/.vhs/particle.gif" alt="Looping recording of a projectile-driven particle field falling under terminal gravity">
                 <h3>Particle</h3>
                 <span class="demo-caption">Projectile-driven particle field with terminal gravity.</span>
             </div>

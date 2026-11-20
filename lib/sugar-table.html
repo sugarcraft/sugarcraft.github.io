@@ -4,45 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SugarTable — SugarCraft</title>
-<meta name="description" content="SugarTable: Full-featured interactive data table.">
+<meta name="description" content="SugarTable: Customizable keyboard-driven data table with sorting, pagination, and a programmatic row cursor.">
 <meta property="og:title" content="SugarTable — SugarCraft">
-<meta property="og:description" content="Full-featured interactive data table.">
+<meta property="og:description" content="Customizable keyboard-driven data table with sorting, pagination, and a programmatic row cursor.">
 <meta property="og:image" content="https://sugarcraft.github.io/img/icons/sugar-table.png">
 <link rel="canonical" href="https://sugarcraft.github.io/lib/sugar-table.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sugarcraft.github.io/lib/sugar-table.html">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <link rel="icon" type="image/png" href="../img/icons/sugar-table.png">
 <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/search.css">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body>
 
-<nav class="nav"><div class="nav-inner">
-    <a class="brand" href="../"><span class="logo-mark"></span>SugarCraft</a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!--nav:start-->
+<nav class="nav" aria-label="Main navigation"><div class="nav-inner">
+    <a class="brand" href="/"><span class="logo-mark" aria-label="SugarCraft logo"></span>SugarCraft</a>
     <div class="nav-links">
         <button id="search-trigger" class="search-trigger" type="button" aria-haspopup="dialog">
             <svg class="search-trigger-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <span>Search</span>
         </button>
-        <a href="../#libraries">Libraries</a>
-        <a href="../#apps">Apps</a>
-        <a href="../#demos">Demos</a>
-        <a href="../#quickstart">Quickstart</a>
-        <a href="../compare.html">Compare</a>
-        <a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub →</a>
+        <ul class="nav-items">
+            <li class="nav-item"><a href="/">Home</a></li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Libraries <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/libraries.html">All libraries →</a>
+                    <a href="/lib/sugar-core.html">sugar-core</a>
+                    <a href="/lib/sugar-style.html">sugar-style</a>
+                    <a href="/lib/sugar-cellbuffer.html">sugar-cellbuffer</a>
+                    <a href="/lib/sugar-async.html">sugar-async</a>
+                    <a href="/lib/sugar-spring.html">sugar-spring</a>
+                    <a href="/lib/sugar-mouse.html">sugar-mouse</a>
+                    <a href="/lib/sugar-widgets.html">sugar-widgets</a>
+                    <a href="/lib/sugar-charts.html">sugar-charts</a>
+                    <a href="/lib/sugar-forms.html">sugar-forms</a>
+                    <a href="/lib/sugar-markdown.html">sugar-markdown</a>
+                    <a href="/lib/sugar-cli.html">sugar-cli</a>
+                    <a href="/lib/sugar-ssh-server.html">sugar-ssh-server</a>
+                    <a href="/lib/sugar-metrics.html">sugar-metrics</a>
+                    <a href="/lib/sugar-log.html">sugar-log</a>
+                    <a href="/lib/sugar-image.html">sugar-image</a>
+                    <a href="/lib/sugar-animation.html">sugar-animation</a>
+                    <a href="/lib/sugar-video.html">sugar-video</a>
+                    <a href="/lib/sugar-colorprofile.html">sugar-colorprofile</a>
+                    <a href="/lib/sugar-ansi-parser.html">sugar-ansi-parser</a>
+                    <a href="/lib/sugar-vterm.html">sugar-vterm</a>
+                    <a href="/lib/sugar-pty.html">sugar-pty</a>
+                    <a href="/lib/sugar-focus.html">sugar-focus</a>
+                    <a href="/lib/sugar-gallery.html">sugar-gallery</a>
+                    <a href="/lib/sugar-treelist.html">sugar-treelist</a>
+                    <a href="/lib/sugar-constraints.html">sugar-constraints</a>
+                    <a href="/lib/sugar-panels.html">sugar-panels</a>
+                    <a href="/lib/sugar-overlay.html">sugar-overlay</a>
+                    <a href="/lib/sugar-navstack.html">sugar-navstack</a>
+                    <a href="/lib/sugar-dashboard.html">sugar-dashboard</a>
+                    <a href="/lib/sugar-quickpick.html">sugar-quickpick</a>
+                    <a href="/lib/sugar-input.html">sugar-input</a>
+                    <a href="/lib/sugar-fuzzy.html">sugar-fuzzy</a>
+                    <a href="/lib/sugar-flexbox.html">sugar-flexbox</a>
+                    <a href="/lib/sugar-toast.html">sugar-toast</a>
+                    <a href="/lib/sugar-datepicker.html">sugar-datepicker</a>
+                    <a href="/lib/sugar-readline.html">sugar-readline</a>
+                    <a href="/lib/sugar-table.html">sugar-table</a>
+                    <a href="/lib/sugar-diff.html">sugar-diff</a>
+                    <a href="/lib/sugar-mcp-client.html">sugar-mcp-client</a>
+                    <a href="/lib/sugar-releases.html">sugar-releases</a>
+                    <a href="/lib/sugar-ignore.html">sugar-ignore</a>
+                    <a href="/lib/sugar-serve-protocol.html">sugar-serve-protocol</a>
+                    <a href="/lib/sugar-ws-rpc.html">sugar-ws-rpc</a>
+                    <a href="/lib/sugar-jwt.html">sugar-jwt</a>
+                    <a href="/lib/sugar-codec.html">sugar-codec</a>
+                    <a href="/lib/sugar-clipboard.html">sugar-clipboard</a>
+                    <a href="/lib/sugar-testing.html">sugar-testing</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Apps <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/apps.html">All apps →</a>
+                    <a href="/lib/candy-starter.html">candy-starter</a>
+                    <a href="/lib/candy-scriptui.html">candy-scriptui</a>
+                    <a href="/lib/candy-codeshot.html">candy-codeshot</a>
+                    <a href="/lib/candy-mdview.html">candy-mdview</a>
+                    <a href="/lib/candy-ansi-inspect.html">candy-ansi-inspect</a>
+                    <a href="/lib/candy-ssh-launcher.html">candy-ssh-launcher</a>
+                    <a href="/lib/candy-kv.html">candy-kv</a>
+                    <a href="/lib/candy-mail.html">candy-mail</a>
+                    <a href="/lib/candy-git-server.html">candy-git-server</a>
+                    <a href="/lib/candy-tetris.html">candy-tetris</a>
+                    <a href="/lib/candy-files.html">candy-files</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                    <a href="/lib/candy-code-web.html">candy-code-web</a>
+                    <a href="/lib/candy-vcr.html">candy-vcr</a>
+                    <a href="/lib/candy-git.html">candy-git</a>
+                    <a href="/lib/candy-sql.html">candy-sql</a>
+                    <a href="/lib/candy-codetime.html">candy-codetime</a>
+                    <a href="/lib/candy-minesweeper.html">candy-minesweeper</a>
+                    <a href="/lib/candy-gifview.html">candy-gifview</a>
+                    <a href="/lib/candy-image.html">candy-image</a>
+                    <a href="/lib/candy-top.html">candy-top</a>
+                    <a href="/lib/candy-flappy.html">candy-flappy</a>
+                </div>
+            </li>
+            <li class="nav-item nav-item-drop-right">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Docs <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop">
+                    <a href="/#architecture">Architecture</a>
+                    <a href="/#quickstart">Quickstart</a>
+                    <a href="/compare.html">Compare</a>
+                    <a href="/GETTING-STARTED.html">Getting Started</a>
+                    <a href="/GLOSSARY.html">Glossary</a>
+                    <a href="/KEYMAPS.html">Keymaps</a>
+                    <a href="/cookbook/index.html">Cookbook</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="/#demos">Demos</a></li>
+            <li class="nav-item"><a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub <span aria-hidden="true">→</span></a></li>
+        </ul>
     </div>
 </div></nav>
+<!--nav:end-->
+
+<main id="main">
 
 <section class="section">
   <div class="container">
-    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../#libraries">← All 40 libraries</a></p>
+    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../libraries.html"><span aria-hidden="true">←</span> All 47 libraries</a></p>
 
     <div class="detail-header">
-      <img class="detail-icon" src="../img/icons/sugar-table.png" alt="SugarTable">
+      <img class="detail-icon" src="../img/icons/sugar-table.png" alt="" aria-hidden="true">
       <div>
-        <h2>SugarTable</h2>
-        <p class="detail-sub">Full-featured interactive data table</p>
+        <h2><span aria-hidden="true">📋</span> SugarTable</h2>
+        <p class="detail-sub">Customizable keyboard-driven data table with sorting, pagination, and a programmatic row cursor</p>
         <div class="detail-meta">
           <span class="tag-chip accent">inspired by <a href="https://github.com/Evertras/bubble-table" style="color: inherit;">Evertras/bubble-table</a></span>
           <span class="tag-chip">table</span><span class="tag-chip">data</span><span class="tag-chip">grid</span><span class="tag-chip">interactive</span>
@@ -51,12 +152,29 @@
     </div>
     <p class="detail-badge" style="margin: 16px 0 0;"><a href="https://app.codecov.io/gh/detain/sugarcraft?flags%5B0%5D=sugar-table"><img src="https://codecov.io/gh/detain/sugarcraft/branch/master/graph/badge.svg?flag=sugar-table" alt="SugarTable code coverage" loading="lazy"></a></p>
 
-    <p class="lede" style="margin-top: 28px;">Column-definition table with sortable columns, frozen columns, per-cell styling, pagination, and a programmatic row cursor. StyledCell supports full ANSI formatting.</p>
+    <nav class="doc-toc" aria-label="On this page">
+        <ul class="doc-toc-list">
+            <li class="toc-h3"><a href="#install">Install</a></li>
+            <li class="toc-h3"><a href="#quickstart">Quickstart</a></li>
+            <li class="toc-h3"><a href="#what-s-in-the-box">What&#039;s in the box</a></li>
+            <li class="toc-h3"><a href="#accessors">Accessors</a></li>
+            <li class="toc-h3"><a href="#security-untrusted-content">Security &amp; untrusted content</a></li>
+            <li class="toc-h3"><a href="#accessibility">Accessibility</a></li>
+            <li class="toc-h3"><a href="#source-demos">Source &amp; demos</a></li>
+            <li class="toc-h3"><a href="#api">API</a></li>
+            <li class="toc-h2"><a href="#demos">Demos.</a></li>
+            <li class="toc-h3"><a href="#frozen-paginated">Frozen + paginated</a></li>
+            <li class="toc-h3"><a href="#basic-sort-filter">Basic + sort + filter</a></li>
+        </ul>
+    </nav>
 
-    <h3 style="margin-top: 32px;">Install</h3>
+    <div class="docs-body">
+<p class="lede" style="margin-top: 28px;">Column-definition table with sortable columns, frozen columns, per-cell styling, pagination, and a programmatic row cursor. Per-cell styling rides a restricted SGR attribute set canonicalised to 24-bit at render.</p>
+
+    <h3 id="install" style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-table</code></pre>
 
-    <h3 style="margin-top: 32px;">Quickstart</h3>
+    <h3 id="quickstart" style="margin-top: 32px;">Quickstart</h3>
     <pre class="code"><code class="language-php">use SugarCraft\Table\{Table, Column, Row, RowData, ColumnWidth, WrapMode};
 
 $table = Table::fromColumns([
@@ -71,27 +189,34 @@ $table = Table::fromColumns([
     ])
     -&gt;withPageSize(25);
 
-echo $table-&gt;View();</code></pre>
+echo $table-&gt;view();</code></pre>
 
-    <h3 style="margin-top: 32px;">What's in the box</h3>
+    <h3 id="what-s-in-the-box" style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>Column definitions</strong><span>Width, alignment, frozen, sortable per column.</span></div>
-            <div class="feature"><strong>StyledCell</strong><span>Full ANSI SGR support in every cell — colors, bold, underline.</span></div>
+      <div class="feature"><strong>Column definitions</strong><span>Width, alignment, style, wrap per column; frozen columns and sorting handled at the table level.</span></div>
+            <div class="feature"><strong>StyledCell</strong><span>Per-cell SGR styling — bold, underline and colors from a restricted attribute set.</span></div>
             <div class="feature"><strong>Pagination</strong><span>Paginate large datasets, navigate between pages.</span></div>
             <div class="feature"><strong>Frozen columns</strong><span>Pin the leftmost columns with withFrozenCols([0..k]) so they stay put during horizontal scroll.</span></div>
-            <div class="feature"><strong>Row selection</strong><span>Programmatic cursor - SelectNext/SelectPrevious/withSelectedIndex; handleKey(KEY_*) scrolls. No mouse handling: wire input events yourself.</span></div>
+            <div class="feature"><strong>Row selection</strong><span>Programmatic cursor - SelectNext/SelectPrevious/withSelectedIndex; handleScrollKey(key|KeyEvent) scrolls; a checked-row set (toggleChecked, optional checkbox gutter) gives multi-select. No mouse handling: wire input events yourself.</span></div>
             <div class="feature"><strong>Viewport virtualization</strong><span>Render only visible rows with withViewportHeight() + withScrollY().</span></div>
             <div class="feature"><strong>Column width modes</strong><span>ColumnWidth enum — Fixed, Percent, Dynamic, Content, Flex.</span></div>
             <div class="feature"><strong>Borderless + width-exact</strong><span>withBorderless() + withWidth() — compose inside another box at an exact width, with continuous reverse-video selection.</span></div>
             <div class="feature"><strong>Cell text wrapping</strong><span>WrapMode enum — None, WordWrap, Character.</span></div>
-            <div class="feature"><strong>Border styling</strong><span>withBorder(Border) — 8 border families from \SugarCraft\Style\Border.</span></div>
+            <div class="feature"><strong>Border styling</strong><span>withBorder(Border) — 8 border families from \SugarCraft\Style\Border; markdownBorder() is visual style only — its output is not GFM-parseable.</span></div>
             <div class="feature"><strong>Multi-line rows</strong><span>withMultilineMode(bool) — rows expand to max cell height.</span></div>
+            <div class="feature"><strong>Empty states</strong><span>No visible columns render as the empty string; no rows render a centered translatable No data line (header shown or not, borderless and footer-armed included).</span></div>
     </div>
 
-    <h3 style="margin-top: 32px;">Accessors</h3>
-    <p>Property reads are bare: public <code>readonly</code> state (<code>$column-&gt;style</code>, <code>$row-&gt;data</code>, <code>$cell-&gt;value</code>) or bare methods (<code>Table::Rows()</code>, <code>scrollY()</code>). No <code>getFoo()</code>-form accessor ships in this lib — under the get*-era ruling (2026-10-24) there was nothing here to deprecate; <code>RowData::get()</code>/<code>::has()</code> and <code>Table::isExpanded()</code> stay ruled as keyed lookups and predicates, pinned by <code>tests/BareAccessorEraTest.php</code>.</p>
+    <h3 id="accessors" style="margin-top: 32px;">Accessors</h3>
+    <p>Property reads are bare: public <code>readonly</code> state (<code>$column-&gt;style</code>, <code>$row-&gt;data</code>, <code>$cell-&gt;value</code>) or bare methods (<code>Table::Columns()</code>, <code>Table::CurrentRow()</code>, <code>Table::scrollY()</code>). No <code>getFoo()</code>-form accessor ships in this lib — under the get*-era ruling (2026-10-24) there was nothing here to deprecate; <code>RowData::get()</code>/<code>::has()</code> and <code>Table::isExpanded()</code> stay ruled as keyed lookups and predicates, pinned by <code>tests/BareAccessorEraTest.php</code>.</p>
 
-    <h3 style="margin-top: 40px;">Source &amp; demos</h3>
+    <h3 id="security-untrusted-content" style="margin-top: 32px;">Security &amp; untrusted content</h3>
+    <p>Every cell value, column title and expanded-detail line passes through <code>Sanitize::value()</code> before reaching the buffer: C0/DEL bytes become <code>·</code>, C1 is replaced, invalid UTF-8 repairs to <code>U+FFFD</code> (raw ANSI in a value paints as visible junk, never honored), sugar-mouse zone sentinels U+E000/U+E001 are stripped so forged click targets cannot ride untrusted data, and bidi overrides / zero-width space render as visible <code>&lt;U+XXXX&gt;</code> markers. Style channels are parse-restricted (SGR strings are parsed into a structured attribute set, canonicalised to 24-bit at render). Casting a <code>StyledCell</code> to string is the one deliberate bypass — it emits its raw value unsanitized; render untrusted content only through <code>View()</code>. See <a href="https://github.com/detain/sugarcraft/blob/master/docs/TRUST-BOUNDARY.md">docs/TRUST-BOUNDARY.md</a>.</p>
+
+    <h3 id="accessibility" style="margin-top: 32px;">Accessibility</h3>
+    <p>Selection is pure reverse video (<code>ESC[0;7m</code>) — color-independent — and zebra striping is a fixed black-on-white inversion; both stay readable on any palette, and <code>withSelectable(false)</code> drops the highlight entirely. The empty-state message is translatable. There is no <code>NO_COLOR</code>, non-TTY or plain-text degrade path (SGR is always emitted); for assistive tech prefer <code>Border::ascii()</code> or <code>Border::hidden()</code> with <code>withHeaderStyle('')</code>, since box glyphs and the default TrueColor header add noise and light-theme contrast risk, and no semantic header/column association exists beyond visual alignment.</p>
+
+    <h3 id="source-demos" style="margin-top: 40px;">Source &amp; demos</h3>
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-table">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-table/blob/master/README.md">Full README</a></li>
@@ -101,22 +226,37 @@ echo $table-&gt;View();</code></pre>
 
     <p style="margin-top: 48px;"><a href="../#quickstart" class="btn btn-primary">Try the quickstart →</a></p>
 
-    <h3 style="margin-top: 32px;">API</h3>
+    <h3 id="api" style="margin-top: 32px;">API</h3>
 <table class="api-table">
 <tr><th>Class</th><th>Method</th><th>Description</th></tr>
 <tr><td>Table</td><td>static fromColumns(columns) / withColumns(columns)</td><td>Create a table from its columns / replace them</td></tr>
 <tr><td>Table</td><td>withRows(rows)</td><td>Set table rows</td></tr>
+<tr><td>Table</td><td>addRow(row) / addRows(rows)</td><td>Append one row / a batch</td></tr>
+<tr><td>Table</td><td>withBaseStyle(style) / withHeaderStyle(style)</td><td>Base cell SGR / header-row SGR (default '1;37')</td></tr>
+<tr><td>Table</td><td>withShowHeader(bool) / withShowFooter(bool)</td><td>Toggle the header row / footer row</td></tr>
+<tr><td>Table</td><td>withZebra(bool) / withZebraStyleEven(style) / withZebraStyleOdd(style)</td><td>Table-level alternating-row stripe (default 30;47 even); suppressed under the cursor row</td></tr>
+<tr><td>Table</td><td>withMaxLines(n) / renderedLineCount()</td><td>Line budget for the data region / lines the frame paints (withViewportHeight counts rows)</td></tr>
+<tr><td>Table</td><td>withFilterFunc(fn) / withPaginationWrap(bool) / withStaticFooter(text)</td><td>Search predicate, cycling cursor+pages, fixed footer text</td></tr>
+<tr><td>Table</td><td>withRowSeparator(bool) / withMaxTotalWidth(n) / withOverflowArrows(bool) / scrollLeft() / scrollRight()</td><td>Rules between rows, horizontal window with overflow marks and pan helpers</td></tr>
+<tr><td>Table</td><td>toggleChecked() / checkedRows() / withCheckMarks()</td><td>Multi-row checked set with optional checkbox gutter</td></tr>
+<tr><td>Table</td><td>withStrictPercent(bool)</td><td>Throw instead of normalising Percent sets over 100</td></tr>
+<tr><td>Column</td><td>withSortType(SortType) / withSortFunc(fn) / withFormatString(fmt)</td><td>Auto/Text/Natural sort, raw-value comparator, sprintf display template</td></tr>
+<tr><td>Table</td><td>withStyleFunc(callable)</td><td>Per-cell style callback (row, col, value) → CellBuffer\Style|string</td></tr>
+<tr><td>Table</td><td>withMissingIndicator(text)</td><td>Placeholder for cells whose row has no entry (default '--')</td></tr>
 <tr><td>Table</td><td>withPageSize(size)</td><td>Set rows per page for pagination</td></tr>
 <tr><td>Table</td><td>withPage(n)</td><td>Jump to page n (0-based; PageFooter shows n+1)</td></tr>
+<tr><td>Table</td><td>SelectPage(n) / nextPage() / previousPage()</td><td>Page navigation (clamped to valid pages; cursor snaps to the page)</td></tr>
+<tr><td>Table</td><td>withFooterType(FooterType) / rowsFooter()</td><td>Choose footer content (Page|Rows|Both) / read the rows-count footer string</td></tr>
 <tr><td>Table</td><td>withViewportHeight(n)</td><td>Render only n visible rows (viewport virtualization)</td></tr>
 <tr><td>Table</td><td>withScrollY(n)</td><td>Set vertical scroll offset (row number)</td></tr>
 <tr><td>Table</td><td>scrollY()</td><td>Get current scroll offset</td></tr>
-<tr><td>Table</td><td>View()</td><td>Render the table to string</td></tr>
-<tr><td>Table</td><td>SortBy(key, ascending)</td><td>Sort rows by a column (plain-text comparison)</td></tr>
-<tr><td>Table</td><td>Filter(key, text) / ClearFilter(key) / ClearAllFilters()</td><td>Per-column substring filter (filterable-marked columns only once any is marked)</td></tr>
-<tr><td>Table</td><td>search(text) / ClearSearch()</td><td>OR search across the scanned columns</td></tr>
-<tr><td>Table</td><td>handleKey(KEY_*)</td><td>Keyboard scrolling - KEY_ARROW_UP/DOWN, PAGE_UP/DOWN, HOME, END; clamps to maxScrollY()</td></tr>
-<tr><td>Table</td><td>SelectNext() / SelectPrevious()</td><td>Move the row cursor (follows the viewport)</td></tr>
+<tr><td>Table</td><td>View()</td><td>Render the table to string — every value passes the <code>Sanitize::value()</code> ingress (see Security &amp; untrusted content)</td></tr>
+<tr><td>Table</td><td>SortBy(colKey, ascending, primary)</td><td>Sort rows by a column — numeric-aware when both values are numeric, case-insensitive otherwise; repeating the sole active sort key with the same direction toggles it</td></tr>
+<tr><td>Table</td><td>ClearSort()</td><td>Remove all sorting</td></tr>
+<tr><td>Table</td><td>Filter(key, text) / clearFilter(key) / clearAllFilters()</td><td>Per-column substring filter (filterable-marked columns only once any is marked)</td></tr>
+<tr><td>Table</td><td>search(text) / clearSearch()</td><td>OR search across the scanned columns</td></tr>
+<tr><td>Table</td><td>handleScrollKey(key|KeyEvent)</td><td>Keyboard scrolling - arrowUp/ArrowUp spellings, PageUp/Down, Home, End; clamps to maxScrollY(); handleKey() is the older alias</td></tr>
+<tr><td>Table</td><td>SelectNext() / selectPrevious()</td><td>Move the row cursor (follows the viewport)</td></tr>
 <tr><td>Table</td><td>maxScrollY()</td><td>Highest valid scrollY for the current page + viewport (public, page-aware)</td></tr>
 <tr><td>Table</td><td>withFrozenCols(indices)</td><td>Pin a contiguous prefix [0..k]; anything else throws</td></tr>
 <tr><td>Table</td><td>withHiddenCols(indices) / withScrollX(cols)</td><td>Hide columns (must stay disjoint from the frozen prefix) / pan the scrollable region</td></tr>
@@ -132,32 +272,35 @@ echo $table-&gt;View();</code></pre>
 <tr><td>Row</td><td>new(rowData)</td><td>Create a row from RowData</td></tr>
 <tr><td>RowData</td><td>from(array)</td><td>Create from key-value array</td></tr>
 <tr><td>RowData</td><td>get(key) / has(key) / all() / with(key, value)</td><td>Keyed map lookup, presence test, full map, immutable set (ruling-3b keepers — not getFoo()-form accessors)</td></tr>
-<tr><td>StyledCell</td><td>new(value, style)</td><td>Create styled cell with ANSI style</td></tr>
+<tr><td>StyledCell</td><td>new(value, style)</td><td>Create styled cell with ANSI style; casting to string bypasses sanitization — render via Table::View()</td></tr>
 <tr><td>ColumnWidth</td><td>enum</td><td>Fixed | Percent | Dynamic | Content | Flex</td></tr>
 <tr><td>WrapMode</td><td>enum</td><td>None | WordWrap | Character</td></tr>
+<tr><td>FooterType</td><td>enum</td><td>Page | Rows | Both (footer renders only when pagination is active)</td></tr>
 </table>
+    </div>
   </div>
 </section>
 
 
 <section class="section" style="background: var(--card); border-block: 1px solid var(--line);">
     <div class="container">
-        <h2>Demos.</h2>
+        <h2 id="demos">Demos.</h2>
         <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
         <div class="demo-grid">
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-table/.vhs/features.gif" alt="Frozen + paginated" onerror="this.parentElement.style.display='none'">
-                <h3>Frozen + paginated</h3>
-                <span class="demo-caption">Wide host-telemetry table with pagination + frozen #.</span>
+                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-table/.vhs/features.gif" alt="Terminal GIF of the features example" onerror="this.parentElement.style.display='none'">
+                <h3 id="frozen-paginated"><a href="https://github.com/sugarcraft/sugar-table/tree/master/sugar-table/examples/features.php">Frozen + paginated</a></h3>
+                <span class="demo-caption">Wide host-telemetry table with pagination and a frozen first column.</span>
             </div>
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-table/.vhs/basic.gif" alt="Basic + sort + filter" onerror="this.parentElement.style.display='none'">
-                <h3>Basic + sort + filter</h3>
-                <span class="demo-caption">Sort by score, filter `name` contains `a`, paginate.</span>
+                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-table/.vhs/basic.gif" alt="Terminal GIF of the basic example" onerror="this.parentElement.style.display='none'">
+                <h3 id="basic-sort-filter"><a href="https://github.com/sugarcraft/sugar-table/tree/master/sugar-table/examples/basic.php">Basic + sort + filter</a></h3>
+                <span class="demo-caption">Sort by score, filter <code>name</code> contains <code>a</code>, paginate.</span>
             </div>
         </div>
     </div>
 </section>
+</main>
 
 <footer class="footer">
     <div class="container">
@@ -173,15 +316,15 @@ echo $table-&gt;View();</code></pre>
 </footer>
 
 <script src="../js/main.js"></script>
-<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries" aria-hidden="true">
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries and apps" aria-hidden="true">
     <div class="search-backdrop"></div>
     <div class="search-dialog">
         <div class="search-input-wrap">
             <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" aria-autocomplete="list" aria-controls="search-results">
+            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="Search libraries and apps">
             <kbd class="search-kbd">esc</kbd>
         </div>
-        <ul id="search-results" class="search-results" role="listbox"></ul>
+        <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
         <div class="search-footer">
             <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
             <span><kbd>↵</kbd> open</span>
@@ -190,5 +333,6 @@ echo $table-&gt;View();</code></pre>
     </div>
 </div>
 <script src="../js/search.js" defer></script>
+<script src="../js/nav.js" defer></script>
 </body>
 </html>

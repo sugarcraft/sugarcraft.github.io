@@ -1,7 +1,13 @@
-<p class="lede" style="margin-top: 28px;">13 presentation subcommands — choose, confirm, file, filter, format, input, join, log, pager, spin, style, table, write — plus completion. Drop into a shell script and instantly get a Charm-quality interactive UX.</p>
+<p class="lede" style="margin-top: 28px;">13 presentation subcommands — choose, confirm, file, filter, format, input, join, log, pager, spin, style, table, write — plus completion and version utilities. Drop into a shell script and instantly get a Charm-quality interactive UX.</p>
 
     <h3 style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/candy-scriptui</code></pre>
+    <p>Or grab the rolling latest phar — rebuilt and published for every commit that
+    touches this app (verify against the published <code>.phar.sha256</code> sidecar
+    before making it executable):</p>
+    <pre class="code"><code class="language-shell">curl -fsSLO https://github.com/detain/sugarcraft/releases/download/candy-scriptui/latest/candy-scriptui.phar
+curl -fsSLO https://github.com/detain/sugarcraft/releases/download/candy-scriptui/latest/candy-scriptui.phar.sha256
+sha256sum -c candy-scriptui.phar.sha256 &amp;&amp; chmod +x candy-scriptui.phar</code></pre>
 
     <h3 style="margin-top: 32px;">Quickstart</h3>
     <pre class="code"><code class="language-shell"># Apply styling.
@@ -14,32 +20,48 @@ choice=$(candy-scriptui choose Pizza Burger Salad)
 name=$(candy-scriptui input --placeholder "Your name?")
 
 # Confirm a destructive action.
+file=old-build.log
 candy-scriptui confirm "Really delete $file?" &amp;&amp; rm "$file"
 
 # Show a spinner while running a command.
 candy-scriptui spin --title "Building..." -- make build
 
-# Fuzzy-filter a list.
+# Filter a list (substring by default; --fuzzy for fuzzy matching).
 git branch | candy-scriptui filter</code></pre>
 
     <h3 style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
       <div class="feature"><strong>style</strong><span>Apply ANSI styling to argv (or stdin) and print.</span></div>
-      <div class="feature"><strong>choose</strong><span>Pick one item from a list; prints the selection to stdout.</span></div>
+      <div class="feature"><strong>choose</strong><span>Pick one or many items from a list; prints the selection to stdout.</span></div>
       <div class="feature"><strong>confirm</strong><span>Yes/no — exit code 0 on yes, 1 on no.</span></div>
-      <div class="feature"><strong>filter</strong><span>Fuzzy-filter over stdin lines.</span></div>
+      <div class="feature"><strong>filter</strong><span>Filter stdin lines — substring match by default, fuzzy with --fuzzy.</span></div>
       <div class="feature"><strong>input / write</strong><span>Single-line / multi-line text input.</span></div>
       <div class="feature"><strong>file</strong><span>File picker — print the selected path.</span></div>
-      <div class="feature"><strong>format</strong><span>Render Markdown via SugarMarkdown.</span></div>
-      <div class="feature"><strong>pager</strong><span>Scroll long input through a SugarWidgets Viewport.</span></div>
+      <div class="feature"><strong>format</strong><span>Render Markdown / code / template / emoji via SugarMarkdown.</span></div>
+      <div class="feature"><strong>pager</strong><span>Scroll long content; start at a heading with --match.</span></div>
       <div class="feature"><strong>spin</strong><span>Show a spinner while running an external command.</span></div>
       <div class="feature"><strong>table</strong><span>Render a CSV / TSV table with rounded borders.</span></div>
       <div class="feature"><strong>log</strong><span>Leveled logging output (debug / info / warn / error / fatal).</span></div>
-      <div class="feature"><strong>join</strong><span>Concatenate styled strings horizontally / vertically.</span></div>
+      <div class="feature"><strong>join</strong><span>Concatenate lines or arguments horizontally / vertically; prints raw text.</span></div>
+      <div class="feature"><strong>completion</strong><span>Emit a shell completion script (bash · zsh · fish).</span></div>
+      <div class="feature"><strong>version</strong><span>Print the version — phar metadata first, then the composer.json ladder, then a dev fallback.</span></div>
     </div>
 
+    <h3 style="margin-top: 32px;">Keyboard &amp; color</h3>
+    <p>Every interactive command is keyboard-driven — the README carries the full
+    key map (arrows and Enter navigate; <code>j</code>/<code>k</code> and
+    <code>g</code>/<code>G</code> move and jump in lists, the vim style applies
+    except in <code>filter</code> where they are typed into the query; Esc aborts
+    with exit <code>1</code> except in <code>pager</code>, where it finishes like
+    <code>q</code>; Ctrl+C aborts with <code>130</code>). There is no mouse.
+    Color follows one contract everywhere: <code>--no-ansi</code> is final,
+    <code>--ansi</code> outranks every environment rule, and
+    <code>FORCE_COLOR</code>, <code>CLICOLOR_FORCE</code>, <code>NO_COLOR</code>,
+    <code>CLICOLOR</code>, and <code>TERM=dumb</code> resolve in that order —
+    the README's Environment section carries the full ladder.</p>
+
     <h3 style="margin-top: 32px;">Auto-discovery</h3>
-    <p>CandyScriptui uses PHP attributes to auto-discover commands at runtime. Mark any class extending <code>Symfony\Component\Console\Command\Command</code> with <code>#[Command]</code> (plus a class-level <code>#[Flag]</code> per option) and <code>Application::scan()</code> registers it once the class is loaded:</p>
+    <p>candy-scriptui uses PHP attributes to auto-discover commands at runtime. Mark any class extending <code>Symfony\Component\Console\Command\Command</code> with <code>#[Command]</code> (add class-level <code>#[Flag]</code> attributes to declare options — additive, never required) and <code>Application::scan()</code> registers it once the class is loaded:</p>
     <pre class="code"><code class="language-php">namespace My\Commands;
 
 use SugarCraft\ScriptUi\Attribute\{Command, Flag};
@@ -60,7 +82,7 @@ final class MyCommand extends SymfonyCommand
     <pre class="code"><code class="language-php">use SugarCraft\ScriptUi\Application;
 
 // scan() registers the #[Command] classes that are already loaded under the
-// namespace (no trailing backslash), so load them first.
+// namespace, so load them first.
 class_exists(\My\Commands\MyCommand::class);
 
 $app = new Application();
@@ -83,8 +105,12 @@ $app-&gt;run();                 // mycmd --format yaml  →  format=yaml</code><
     <tr><td><code>Alias</code></td><td><code>SugarCraft\ScriptUi\Attribute\Alias</code></td><td>#[Attribute] registering CLI command aliases</td></tr>
     <tr><td><code>Example</code></td><td><code>SugarCraft\ScriptUi\Attribute\Example</code></td><td>#[Attribute] adding example usage to help output</td></tr>
     <tr><td><code>HelpFormatter</code></td><td><code>SugarCraft\ScriptUi\Help\HelpFormatter</code></td><td>Renders enhanced help from #[Alias]/#[Example] attributes</td></tr>
-    <tr><td><code>TypoSuggester</code></td><td><code>SugarCraft\ScriptUi\Help\TypoSuggester</code></td><td>Levenshtein distance ≤ 2 typo suggestions for unknown commands</td></tr>
+    <tr><td><code>TypoSuggester</code></td><td><code>SugarCraft\ScriptUi\Help\TypoSuggester</code></td><td>Typo suggestions for unknown commands — prefix hits or Levenshtein distance ≤ 2, capped at five</td></tr>
     </table>
+
+    <h3 style="margin-top: 40px;">Output channels &amp; environment</h3>
+    <p>Data (chosen value, rendered table, completion script) goes to STDOUT raw and byte-exact; diagnostics go to STDERR; the interactive frame is painted to the controlling tty (or STDERR when that is the terminal), never into the capture stream. Because STDOUT is raw, quote every capture and never <code>eval</code> it when the input is third-party.</p>
+    <p>Recent additions: <code>cursor</code> mode has a default; <code>pager</code> gains <code>--hard-wrap</code> and <code>--fade</code>; <code>confirm</code> gains <code>--pointer</code>; <code>format</code> gains <code>--code</code>, <code>--foreground</code>, and <code>--background</code>, and its refusals are localized like every other command's; the color tier is derived from <code>TERM</code>; <code>CANDY_SCRIPTUI_NO_DECORATION</code> strips decoration; an intake read that times out exits <code>124</code>; a read-only allow-listed <code>GUM_&lt;COMMAND&gt;_&lt;OPTION&gt;</code> mirror eases migration from gum (the README carries the disclosed table and the warning that names are not command-scoped); and the whole help surface (descriptions, option text, Aliases/Examples labels) is localized through the catalogs.</p>
 
     <h3 style="margin-top: 40px;">Shell completions + version</h3>
     <table class="api-table">
@@ -92,51 +118,32 @@ $app-&gt;run();                 // mycmd --format yaml  →  format=yaml</code><
     <tr><td><code>BashCompletion</code></td><td><code>SugarCraft\ScriptUi\Completion\BashCompletion</code></td><td>Bash completion script generator</td></tr>
     <tr><td><code>ZshCompletion</code></td><td><code>SugarCraft\ScriptUi\Completion\ZshCompletion</code></td><td>Zsh completion script generator</td></tr>
     <tr><td><code>FishCompletion</code></td><td><code>SugarCraft\ScriptUi\Completion\FishCompletion</code></td><td>Fish completion script generator</td></tr>
-    <tr><td><code>CompletionCommand</code></td><td><code>SugarCraft\ScriptUi\CompletionCommand</code></td><td>Built-in <code>completion [--shell bash|zsh|fish]</code> subcommand</td></tr>
-    <tr><td><code>Application::versionFromComposer()</code></td><td><code>SugarCraft\ScriptUi\Application</code></td><td>Reads version from root composer.json</td></tr>
+    <tr><td><code>CompletionCommand</code></td><td><code>SugarCraft\ScriptUi\CompletionCommand</code></td><td>Built-in <code>completion [--shell=bash|zsh|fish]</code> subcommand</td></tr>
+    <tr><td><code>Application::versionFromComposer()</code></td><td><code>SugarCraft\ScriptUi\Application</code></td><td>Version ladder: phar metadata first, then the nearest ancestor composer.json with a non-empty version, else a dev fallback</td></tr>
     </table>
-    <p>CandyScriptui also respects <code>CANDY_SCRIPTUI_*</code> env var fallbacks — prefix any option name with <code>CANDY_SCRIPTUI_</code> in uppercase to set it when no explicit CLI flag is provided.</p>
+    <p>candy-scriptui also reads <code>CANDY_SCRIPTUI_*</code> env fallbacks through a fail-closed allow-list of eighteen presentation option names — <code>CANDY_SCRIPTUI_&lt;OPTION&gt;</code> in uppercase arms that option when no explicit CLI flag is given, and names outside the list are ignored. Every option that answers for the user, grants capability, or redirects data is excluded by construction — <code>allow-env</code>, <code>default</code>, <code>file</code>, <code>out</code>, <code>value</code>, <code>selected</code>, <code>type</code>, <code>shell</code>, <code>password</code> — so a hostile environment can never retarget a sink or weaken a fail-closed flag. The roster is pinned in <code>EnvVarFallbackTest</code>. That exclusion is the lesson of the old universal option↔env mapping, where <code>CANDY_SCRIPTUI_ALLOW_ENV='*'</code> could arm <code>format --type template</code> to exfiltrate the whole environment and <code>CANDY_SCRIPTUI_DEFAULT=yes</code> silently answered <code>confirm</code>; both names now sit outside the allow-list and are ignored with no notice.</p>
 
     <h3 style="margin-top: 40px;">Source &amp; demos</h3>
     <ul>
       <li><a href="https://github.com/sugarcraft/candy-scriptui">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/candy-scriptui/blob/master/README.md">Full README</a></li>
-      <li><a href="https://github.com/sugarcraft/candy-scriptui/tree/main/examples">Runnable examples</a></li>
+      <li><a href="https://github.com/sugarcraft/candy-scriptui/tree/master/examples">Runnable examples</a></li>
       <li>Originally inspired by <a href="https://github.com/charmbracelet/gum">gum</a> (Go); SugarCraft is developed as a native PHP project.</li>
     </ul>
 
     <p style="margin-top: 48px;"><a href="../#quickstart" class="btn btn-primary">Try the quickstart →</a></p>
-
-    <h3 style="margin-top: 32px;">CLI Commands</h3>
-<table class="api-table">
-<tr><th>Command</th><th>Description</th></tr>
-<tr><td>completion</td><td>Emit shell completion script (bash · zsh · fish)</td></tr>
-<tr><td>style</td><td>Apply ANSI styling to text</td></tr>
-<tr><td>choose</td><td>Pick one item from a list</td></tr>
-<tr><td>confirm</td><td>Yes/no confirmation</td></tr>
-<tr><td>filter</td><td>Fuzzy-filter stdin lines</td></tr>
-<tr><td>input</td><td>Read single-line text input</td></tr>
-<tr><td>write</td><td>Read multi-line text input</td></tr>
-<tr><td>file</td><td>File picker</td></tr>
-<tr><td>format</td><td>Render Markdown</td></tr>
-<tr><td>pager</td><td>Scroll long content</td></tr>
-<tr><td>spin</td><td>Show spinner during command</td></tr>
-<tr><td>table</td><td>Render CSV/TSV table</td></tr>
-<tr><td>log</td><td>Leveled logging</td></tr>
-<tr><td>join</td><td>Join styled strings</td></tr>
-</table>
   </div>
 </section>
 
 <section class="section" style="background: var(--card); border-block: 1px solid var(--line);">
     <div class="container">
         <h2>Demos.</h2>
-        <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
+        <p class="lede">VHS-recorded GIFs — thirteen demos, one per presentation subcommand. Regenerated automatically on every push that touches the source.</p>
         <div class="demo-grid">
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/candy-scriptui/.vhs/choose.gif" alt="choose">
                 <h3>choose</h3>
-                <span class="demo-caption">Pick one item from a list.</span>
+                <span class="demo-caption">Pick one or many items from a list.</span>
             </div>
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/candy-scriptui/.vhs/confirm.gif" alt="confirm">
@@ -161,7 +168,7 @@ $app-&gt;run();                 // mycmd --format yaml  →  format=yaml</code><
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/candy-scriptui/.vhs/filter.gif" alt="filter">
                 <h3>filter</h3>
-                <span class="demo-caption">Fuzzy filter over stdin.</span>
+                <span class="demo-caption">Filter stdin lines (substring by default).</span>
             </div>
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/candy-scriptui/.vhs/format.gif" alt="format">
@@ -196,7 +203,7 @@ $app-&gt;run();                 // mycmd --format yaml  →  format=yaml</code><
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/candy-scriptui/.vhs/join.gif" alt="join">
                 <h3>join</h3>
-                <span class="demo-caption">Concatenate styled chunks.</span>
+                <span class="demo-caption">Concatenate chunks; raw text out.</span>
             </div>
         </div>
     </div>

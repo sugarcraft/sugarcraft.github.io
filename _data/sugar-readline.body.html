@@ -1,9 +1,10 @@
-<p class="lede" style="margin-top: 28px;">Text, Confirm, Selection, MultiSelect, and Textarea prompts with full keyboard handling, filter-as-you-type, and pagination. Prompts are pure state machines — drive them directly, or let <code class="language-php">Readline</code> wire them to a real TTY. No external readline dependency.</p>
+<p class="lede" style="margin-top: 28px;">Text, selection, multi-select, textarea and confirmation prompts with full keyboard handling, filter-as-you-type and pagination. Prompts are pure state machines — drive them directly, or let <code class="language-php">Readline</code> wire them to a real TTY. No external readline dependency.</p>
 
     <h3 style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-readline</code></pre>
+    <p>No tagged release exists yet; <code class="language-php">dev-master</code> is the only resolvable constraint. From a checkout of the library, run <code class="language-shell">composer install</code> inside <code>sugar-readline/</code> before executing the <code>examples/</code> scripts.</p>
 
-    <h3 style="margin-top: 32px;">Quickstart</h3>
+    <h3 style="margin-top: 32px;">Quick Start</h3>
     <pre class="code"><code class="language-php">use SugarCraft\Readline\{Key, MultiSelectPrompt, SelectionPrompt, TextPrompt};
 
 // Prompts are immutable state machines: feed input, read the result.
@@ -25,19 +26,22 @@ $tools = MultiSelectPrompt::new('Pick tools:', ['vim', 'git', 'docker', 'php'])
     -&gt;handleKey(Key::Enter);
 $tools-&gt;selectedValues();                       // ['vim', 'git']</code></pre>
 
-    <p style="margin-top: 16px;">For a real terminal, the same prompts run under <code class="language-php">Readline</code>, which reads keypresses through a sugar-input driver, repaints <code class="language-php">view()</code> as you type, and returns the finished prompt. Pass an output stream (the terminal needs non-canonical mode for arrows and chords — the README's "Terminal mode" section carries the stty recipe):</p>
+    <p style="margin-top: 16px;">For a real terminal, the same prompts run under <code class="language-php">Readline</code>, which reads keypresses through a sugar-input driver, repaints <code class="language-php">view()</code> as you type and hands back a typed <code class="language-php">ReadlineResult</code> — the finished answer, its submission state and the final prompt. Pass an output stream (the terminal needs non-canonical mode for arrows and chords — the README's "Terminal mode" section carries the stty recipe):</p>
     <pre class="code"><code class="language-php">use SugarCraft\Readline\{Readline, TextPrompt};
 
-$prompt = Readline::fromStdin()-&gt;run(TextPrompt::new('Your name: '), STDOUT);
-$prompt-&gt;isSubmitted();                          // false on Esc / Ctrl+C / EOF</code></pre>
+$result = Readline::fromStdin()-&gt;run(TextPrompt::new('Your name: '), STDOUT);
+$result-&gt;submitted;                         // false (pending) on Esc/Ctrl+C; left unsubmitted at EOF when Readline owns the pump
+$result-&gt;value;                             // the finished answer
+$result-&gt;prompt;                             // the final prompt object</code></pre>
 
     <h3 style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>TextPrompt</strong><span>Single-line input with default value, password masking, completions, validation, history and reverse search.</span></div>
-            <div class="feature"><strong>ConfirmationPrompt</strong><span>Yes / No with customizable labels and default.</span></div>
+      <div class="feature"><strong>TextPrompt</strong><span>Single-line input with default value, password masking, completions, validation, history, reverse search and autosuggest (on by default with history).</span></div>
+            <div class="feature"><strong>ConfirmationPrompt</strong><span>Yes/No with customizable labels and default.</span></div>
             <div class="feature"><strong>SelectionPrompt</strong><span>Arrow-key selection with filter-as-you-type and pagination.</span></div>
             <div class="feature"><strong>MultiSelectPrompt</strong><span>Multi-item selection with min/max enforcement, marker (◉/○), pagination.</span></div>
-            <div class="feature"><strong>TextareaPrompt</strong><span>Multi-line editor with cursor movement, line count display.</span></div>
+            <div class="feature"><strong>TextareaPrompt</strong><span>Multi-line editor with cursor movement and an explicit newline channel.</span></div>
+            <div class="feature"><strong>Untrusted content</strong><span>Every emission choke sanitizes displayed content (C0/DEL stripped, CR included) so choices and candidates cannot inject escape sequences; returned values keep raw bytes and are the host's to sanitize before printing.</span></div>
             
     </div>
 
@@ -45,8 +49,8 @@ $prompt-&gt;isSubmitted();                          // false on Esc / Ctrl+C / E
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-readline">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-readline/blob/master/README.md">Full README</a></li>
-      <li><a href="https://github.com/sugarcraft/sugar-readline/tree/main/examples">Runnable examples</a></li>
-      <li>Originally inspired by <a href="https://github.com/erikgeiser/promptkit">erikgeiser/promptkit</a> (Go); SugarCraft is developed as a native PHP project.</li>
+      <li><a href="https://github.com/sugarcraft/sugar-readline/tree/master/examples">Runnable examples</a></li>
+      <li>Design antecedent: <a href="https://github.com/erikgeiser/promptkit">erikgeiser/promptkit</a> (Go); SugarCraft is developed as a native PHP project.</li>
     </ul>
 
     <p style="margin-top: 48px;"><a href="../#quickstart" class="btn btn-primary">Try the quickstart →</a></p>
@@ -54,17 +58,17 @@ $prompt-&gt;isSubmitted();                          // false on Esc / Ctrl+C / E
     <h3 style="margin-top: 32px;">API</h3>
 <table class="api-table">
 <tr><th>Class</th><th>Method</th><th>Description</th></tr>
-<tr><td>TextPrompt</td><td>static new(label) / withDefault() / withHidden() / withCompletions() / withValidator() / withCharLimit() / withHistory() / withAutoSuggest() / withUndoManager() / withDisplayWidth() / withMode()</td><td>Single-line input</td></tr>
+<tr><td>TextPrompt</td><td>static new(label) / withDefault() / withHidden() / withCompletions() / withValidator() / withCharLimit() / withHistory() / withAutoSuggest(bool) / withUndoManager(manager) / withDisplayWidth() / withMode()</td><td>Single-line input; autosuggest is enabled by default whenever history is attached; withValidator(): return a non-empty string to reject and paint that string as the error row; return false/''/null to reject with the default Invalid input; a truthy non-string accepts, and a throwing validator is contained as a default rejection</td></tr>
 <tr><td>TextPrompt</td><td>handleChar(char) / handleKey(key) / insertPastedText(text) / submit() / abort() / value() / isSubmitted() / mode()</td><td>Drive the prompt and read the result</td></tr>
-<tr><td>ConfirmationPrompt</td><td>static new(label, defaultValue = false) / withConfirmLabel() / withCancelLabel() / withHint()</td><td>Yes / no prompt (Tab or Space toggles, Enter submits)</td></tr>
+<tr><td>ConfirmationPrompt</td><td>static new(label, defaultValue = false) / withConfirmLabel() / withCancelLabel() / withHint() / handleKey() / submit() / abort() / result() / currentValue() / isSubmitted() / isAborted()</td><td>Yes/No prompt (y/n or the Left/Right arrows set the choice with one keystroke; Tab or Space toggles; Enter submits, Escape/Ctrl+C aborts — every key, letters included, arrives through the single normalized handleKey() seam; there is no handleChar())</td></tr>
 <tr><td>SelectionPrompt</td><td>static new(label, choices) / withPageSize() / withFilter() / handleChar() / handleKey() / selectedValue()</td><td>Single choice with type-to-filter and pagination (PageUp/PageDown jump pages)</td></tr>
 <tr><td>MultiSelectPrompt</td><td>static new(label, choices) / withMinSelections(n) / withMaxSelections(n) / handleChar() / handleKey() / selectedValues() / canSubmit()</td><td>Several choices with min/max enforcement</td></tr>
-<tr><td>TextareaPrompt</td><td>static new(label) / withDefault() / withMaxLines() / handleChar() / handleKey() / insertPastedText() / value() / lines()</td><td>Multi-line editor: Enter submits, Shift+Enter/Ctrl+J break lines</td></tr>
-<tr><td>Readline</td><td>fromStdin() / new StreamInputDriver($stream) / onKey(name, handler) / onMouse() / onFocus() / onPaste() / stop() / run(prompt, output)</td><td>TTY loop: feeds key events into any prompt and repaints it</td></tr>
-<tr><td>Mode\EmacsMode · Mode\ViMode</td><td>attach via TextPrompt::withMode()</td><td>Editing modes; vi normal drives history (j/k), edits (x/D), the unnamed register (yy/dd/diw → p) and undo (u)</td></tr>
+<tr><td>TextareaPrompt</td><td>static new(label) / withDefault() / withMaxLines() / handleChar() / handleKey() / insertPastedText() / value() / lines()</td><td>Multi-line editor: Enter submits, Shift+Enter/Ctrl+J break lines on terminals that honor the pump's kitty-keyboard negotiation (where the wire never reports modifiers, both bytes are a plain Enter and submit)</td></tr>
+<tr><td>Readline</td><td>fromStdin() / new Readline($driver = null) / onKey(name, handler) / onMouse() / onFocus() / onPaste() / stop() / run(prompt, output)</td><td>TTY loop: feeds key events into any prompt and repaints it</td></tr>
+<tr><td>Mode\EmacsMode · Mode\ViMode</td><td>attach via TextPrompt::withMode()</td><td>Editing modes; vi normal drives history (j/k), edits (x), the unnamed register (yy/dd/diw → p) and undo (u)</td></tr>
 <tr><td>History\InMemoryHistory</td><td>new(maxHistory = 0) / push() / previous() / next() / search(query, fromIndex, direction) / reset() / clear()</td><td>Per-process store; collapses adjacent duplicates</td></tr>
-<tr><td>History\FileHistory</td><td>new(path, maxHistory = 0, tempDir = '', deferWrites = false) / push() / flush() / clear() / search()</td><td>Cross-process history: 0600 file, escaped one-line entries, sidecar-locked bounded writes, symlinked paths refused</td></tr>
-<tr><td>UndoManager</td><td>push(state) / undo() / redo() / canUndo() / canRedo()</td><td>Immutable bounded (512) snapshot stack; attach via withUndoManager()</td></tr>
+<tr><td>History\FileHistory</td><td>new(filePath, maxHistory = 0, tempDir = '', deferWrites = false) / push() / flush() / clear() / search()</td><td>Cross-process history: 0600 file, escaped one-line entries, sidecar-locked bounded writes, symlinked paths refused; deferred pushes stay queued until flush() and are lost on a hard kill (SIGKILL)</td></tr>
+<tr><td>UndoManager</td><td>push(state) / undo(current) / redo(current) / canUndo() / canRedo()</td><td>Immutable bounded (512) snapshot stack; attach via withUndoManager(). undo/redo take the current buffer string and return a [manager, state, ok] triple — a host driving the manager directly must re-attach the returned manager, exactly as TextPrompt does internally</td></tr>
 <tr><td>Key</td><td>Up, Down, Enter, Space, Escape, CtrlC, …</td><td>Canonical key names for handleKey() — raw control bytes normalize to the same language</td></tr>
 </table>
   </div>
@@ -79,7 +83,7 @@ $prompt-&gt;isSubmitted();                          // false on Esc / Ctrl+C / E
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-readline/.vhs/basic.gif" alt="Text prompt">
                 <h3>Text prompt</h3>
-                <span class="demo-caption">Single-line text prompt with autocomplete.</span>
+                <span class="demo-caption">A guided tour of four shipped prompt types: text, selection, textarea and confirmation.</span>
             </div>
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-readline/.vhs/multi-select.gif" alt="Multi-select">

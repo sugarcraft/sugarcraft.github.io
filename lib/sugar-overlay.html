@@ -12,36 +12,137 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sugarcraft.github.io/lib/sugar-overlay.html">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <link rel="icon" type="image/png" href="../img/icons/sugar-overlay.png">
 <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/search.css">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body>
 
-<nav class="nav"><div class="nav-inner">
-    <a class="brand" href="../"><span class="logo-mark"></span>SugarCraft</a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!--nav:start-->
+<nav class="nav" aria-label="Main navigation"><div class="nav-inner">
+    <a class="brand" href="/"><span class="logo-mark" aria-label="SugarCraft logo"></span>SugarCraft</a>
     <div class="nav-links">
         <button id="search-trigger" class="search-trigger" type="button" aria-haspopup="dialog">
             <svg class="search-trigger-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <span>Search</span>
         </button>
-        <a href="../#libraries">Libraries</a>
-        <a href="../#apps">Apps</a>
-        <a href="../#demos">Demos</a>
-        <a href="../#quickstart">Quickstart</a>
-        <a href="../compare.html">Compare</a>
-        <a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub →</a>
+        <ul class="nav-items">
+            <li class="nav-item"><a href="/">Home</a></li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Libraries <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/libraries.html">All libraries →</a>
+                    <a href="/lib/sugar-core.html">sugar-core</a>
+                    <a href="/lib/sugar-style.html">sugar-style</a>
+                    <a href="/lib/sugar-cellbuffer.html">sugar-cellbuffer</a>
+                    <a href="/lib/sugar-async.html">sugar-async</a>
+                    <a href="/lib/sugar-spring.html">sugar-spring</a>
+                    <a href="/lib/sugar-mouse.html">sugar-mouse</a>
+                    <a href="/lib/sugar-widgets.html">sugar-widgets</a>
+                    <a href="/lib/sugar-charts.html">sugar-charts</a>
+                    <a href="/lib/sugar-forms.html">sugar-forms</a>
+                    <a href="/lib/sugar-markdown.html">sugar-markdown</a>
+                    <a href="/lib/sugar-cli.html">sugar-cli</a>
+                    <a href="/lib/sugar-ssh-server.html">sugar-ssh-server</a>
+                    <a href="/lib/sugar-metrics.html">sugar-metrics</a>
+                    <a href="/lib/sugar-log.html">sugar-log</a>
+                    <a href="/lib/sugar-image.html">sugar-image</a>
+                    <a href="/lib/sugar-animation.html">sugar-animation</a>
+                    <a href="/lib/sugar-video.html">sugar-video</a>
+                    <a href="/lib/sugar-colorprofile.html">sugar-colorprofile</a>
+                    <a href="/lib/sugar-ansi-parser.html">sugar-ansi-parser</a>
+                    <a href="/lib/sugar-vterm.html">sugar-vterm</a>
+                    <a href="/lib/sugar-pty.html">sugar-pty</a>
+                    <a href="/lib/sugar-focus.html">sugar-focus</a>
+                    <a href="/lib/sugar-gallery.html">sugar-gallery</a>
+                    <a href="/lib/sugar-treelist.html">sugar-treelist</a>
+                    <a href="/lib/sugar-constraints.html">sugar-constraints</a>
+                    <a href="/lib/sugar-panels.html">sugar-panels</a>
+                    <a href="/lib/sugar-overlay.html">sugar-overlay</a>
+                    <a href="/lib/sugar-navstack.html">sugar-navstack</a>
+                    <a href="/lib/sugar-dashboard.html">sugar-dashboard</a>
+                    <a href="/lib/sugar-quickpick.html">sugar-quickpick</a>
+                    <a href="/lib/sugar-input.html">sugar-input</a>
+                    <a href="/lib/sugar-fuzzy.html">sugar-fuzzy</a>
+                    <a href="/lib/sugar-flexbox.html">sugar-flexbox</a>
+                    <a href="/lib/sugar-toast.html">sugar-toast</a>
+                    <a href="/lib/sugar-datepicker.html">sugar-datepicker</a>
+                    <a href="/lib/sugar-readline.html">sugar-readline</a>
+                    <a href="/lib/sugar-table.html">sugar-table</a>
+                    <a href="/lib/sugar-diff.html">sugar-diff</a>
+                    <a href="/lib/sugar-mcp-client.html">sugar-mcp-client</a>
+                    <a href="/lib/sugar-releases.html">sugar-releases</a>
+                    <a href="/lib/sugar-ignore.html">sugar-ignore</a>
+                    <a href="/lib/sugar-serve-protocol.html">sugar-serve-protocol</a>
+                    <a href="/lib/sugar-ws-rpc.html">sugar-ws-rpc</a>
+                    <a href="/lib/sugar-jwt.html">sugar-jwt</a>
+                    <a href="/lib/sugar-codec.html">sugar-codec</a>
+                    <a href="/lib/sugar-clipboard.html">sugar-clipboard</a>
+                    <a href="/lib/sugar-testing.html">sugar-testing</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Apps <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/apps.html">All apps →</a>
+                    <a href="/lib/candy-starter.html">candy-starter</a>
+                    <a href="/lib/candy-scriptui.html">candy-scriptui</a>
+                    <a href="/lib/candy-codeshot.html">candy-codeshot</a>
+                    <a href="/lib/candy-mdview.html">candy-mdview</a>
+                    <a href="/lib/candy-ansi-inspect.html">candy-ansi-inspect</a>
+                    <a href="/lib/candy-ssh-launcher.html">candy-ssh-launcher</a>
+                    <a href="/lib/candy-kv.html">candy-kv</a>
+                    <a href="/lib/candy-mail.html">candy-mail</a>
+                    <a href="/lib/candy-git-server.html">candy-git-server</a>
+                    <a href="/lib/candy-tetris.html">candy-tetris</a>
+                    <a href="/lib/candy-files.html">candy-files</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                    <a href="/lib/candy-code-web.html">candy-code-web</a>
+                    <a href="/lib/candy-vcr.html">candy-vcr</a>
+                    <a href="/lib/candy-git.html">candy-git</a>
+                    <a href="/lib/candy-sql.html">candy-sql</a>
+                    <a href="/lib/candy-codetime.html">candy-codetime</a>
+                    <a href="/lib/candy-minesweeper.html">candy-minesweeper</a>
+                    <a href="/lib/candy-gifview.html">candy-gifview</a>
+                    <a href="/lib/candy-image.html">candy-image</a>
+                    <a href="/lib/candy-top.html">candy-top</a>
+                    <a href="/lib/candy-flappy.html">candy-flappy</a>
+                </div>
+            </li>
+            <li class="nav-item nav-item-drop-right">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Docs <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop">
+                    <a href="/#architecture">Architecture</a>
+                    <a href="/#quickstart">Quickstart</a>
+                    <a href="/compare.html">Compare</a>
+                    <a href="/GETTING-STARTED.html">Getting Started</a>
+                    <a href="/GLOSSARY.html">Glossary</a>
+                    <a href="/KEYMAPS.html">Keymaps</a>
+                    <a href="/cookbook/index.html">Cookbook</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="/#demos">Demos</a></li>
+            <li class="nav-item"><a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub <span aria-hidden="true">→</span></a></li>
+        </ul>
     </div>
 </div></nav>
+<!--nav:end-->
+
+<main id="main">
 
 <section class="section">
   <div class="container">
-    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../#libraries">← All 40 libraries</a></p>
+    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../libraries.html"><span aria-hidden="true">←</span> All 47 libraries</a></p>
 
     <div class="detail-header">
-      <img class="detail-icon" src="../img/icons/sugar-overlay.png" alt="SugarOverlay">
+      <img class="detail-icon" src="../img/icons/sugar-overlay.png" alt="" aria-hidden="true">
       <div>
-        <h2>SugarOverlay</h2>
+        <h2><span aria-hidden="true">🎭</span> SugarOverlay</h2>
         <p class="detail-sub">Terminal overlay compositor</p>
         <div class="detail-meta">
           <span class="tag-chip accent">inspired by <a href="https://github.com/rmhubbert/bubbletea-overlay" style="color: inherit;">rmhubbert/bubbletea-overlay</a></span>
@@ -51,15 +152,34 @@
     </div>
     <p class="detail-badge" style="margin: 16px 0 0;"><a href="https://app.codecov.io/gh/detain/sugarcraft?flags%5B0%5D=sugar-overlay"><img src="https://codecov.io/gh/detain/sugarcraft/branch/master/graph/badge.svg?flag=sugar-overlay" alt="SugarOverlay code coverage" loading="lazy"></a></p>
 
-    <p class="lede" style="margin-top: 28px;">Composite overlay views (modals, tooltips, toasts) on top of a base TUI frame. Render your models first, then let the compositor handle positioning, backdrop dimming, z-ordering, animated transitions and click-outside hit-testing.</p>
+    <nav class="doc-toc" aria-label="On this page">
+        <ul class="doc-toc-list">
+            <li class="toc-h3"><a href="#install">Install</a></li>
+            <li class="toc-h3"><a href="#quickstart">Quickstart</a></li>
+            <li class="toc-h3"><a href="#what-s-in-the-box">What&#039;s in the box</a></li>
+            <li class="toc-h3"><a href="#accessibility">Accessibility</a></li>
+            <li class="toc-h3"><a href="#source-demos">Source &amp; demos</a></li>
+            <li class="toc-h3"><a href="#api">API</a></li>
+            <li class="toc-h2"><a href="#demos">Demos.</a></li>
+            <li class="toc-h3"><a href="#modal-overlay">Modal overlay</a></li>
+            <li class="toc-h3"><a href="#multiple-overlays">Multiple overlays</a></li>
+        </ul>
+    </nav>
 
-    <h3 style="margin-top: 32px;">Install</h3>
+    <div class="docs-body">
+<p class="lede" style="margin-top: 28px;">Composite overlay views (modals, tooltips, toasts) on top of a base TUI frame. Render your models first, then let the compositor handle positioning, backdrop dimming, z-ordering, animated transitions and click-outside hit-testing.</p>
+
+    <h3 id="install" style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-overlay</code></pre>
 
-    <h3 style="margin-top: 32px;">Quickstart</h3>
+    <h3 id="quickstart" style="margin-top: 32px;">Quickstart</h3>
     <pre class="code"><code class="language-php">use SugarCraft\Overlay\{Position, Veil, VeilStack};
 
-$veil = Veil::new()-&gt;withBackdrop(40);   // dim the background to 40%
+$baseView  = "underlying text\nmore underlying\ntext underneath";
+$modalView = "[modal]";
+$tooltip   = "Click to dismiss";
+
+$veil = Veil::new()-&gt;withBackdrop(40);   // 40% dim — 60% brightness remains
 
 // Composite a foreground string centered over a background string
 echo $veil-&gt;composite($modalView, $baseView, Position::CENTER, Position::CENTER);
@@ -71,19 +191,27 @@ $stack = VeilStack::new()
         -&gt;withPosition(Position::TOP, Position::RIGHT));
 echo $stack-&gt;compositeAll($baseView);</code></pre>
 
-    <h3 style="margin-top: 32px;">What's in the box</h3>
+    <h3 id="what-s-in-the-box" style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
       <div class="feature"><strong>Positioning</strong><span>Nine anchors — Top, Right, Bottom, Left, Center and the four corners — plus X/Y offsets in cells (columns/rows).</span></div>
-      <div class="feature"><strong>Backdrop dimming</strong><span>Truecolor opacity blend (0–100): every non-empty background line is wrapped in a computed dim pen during assembly (the blend does not compound across stacked veils, and it assumes a dark-terminal default).</span></div>
+      <div class="feature"><strong>Backdrop dimming</strong><span>Truecolor opacity blend (0–100): every non-empty background line is wrapped in a computed dim pen during assembly (the blend does not compound across stacked veils — the first dim to touch a cell governs — and the pen assumes a light default foreground: on a terminal that renders dark text, the gray pen brightens that text instead of dimming it).</span></div>
       <div class="feature"><strong>Animated transitions</strong><span><code>withAnimation()</code> + <code>animate(…, $progress)</code>: SLIDE enters from the anchored edge, SCALE reveals lines from the center outward, and FADE brightens the overlay in from black through a truecolor gray pen (terminals cannot alpha-blend), returning the original bytes at full opacity. Progress is clamped to 0–1 and the scrim ramps with the animation; <code>withReducedMotion()</code> makes any progress emit the settled frame in one shot for hosts reading the platform preference (sugar-colorprofile's <code>Probe::reducedMotion()</code>).</span></div>
       <div class="feature"><strong>VeilStack</strong><span>Ordered collection of veils rendered by ascending z-index; <code>maxZIndex()</code> / <code>minZIndex()</code> return <code>null</code> for an empty stack, since 0 is a real z-index.</span></div>
       <div class="feature"><strong>Click-outside dismiss</strong><span><code>withClickOutsideDismiss()</code> + <code>scan()</code> / <code>isClickOutside()</code> via sugar-mouse zones. The scanned zones travel with the veil across later <code>with*()</code> calls, so a click is judged against the frame that was on screen.</span></div>
-      <div class="feature"><strong>Buffer diffing</strong><span><code>composite()</code> diffs against the previous frame and emits only changed cells. An empty background returns the overlay itself as the frame, and colours are clamped when the diff pen is built: truecolor SGR components to 0–255, and 256-colour indices to 0–255, so <code>38;5;300</code> cannot widen a cell and a negative index no longer falls back to white.</span></div>
+      <div class="feature"><strong>Buffer diffing</strong><span><code>composite()</code> diffs against the previous frame and emits only changed cells. An empty background returns the overlay itself as the frame, and extended color operands saturate before any arithmetic runs: <code>38;2;r;g;b</code> components and <code>38;5;n</code> palette indices clamp to 0–255 each, so a hostile <code>38;5;300</code> cannot push the grayscale-ramp formula (<code>38;5;232-255</code> is the grey ramp, not the 6×6×6 color cube) past the <code>0xRRGGBB</code> range the cell model stores.</span></div>
       <div class="feature"><strong>Border chrome</strong><span><code>withBorder()</code> wraps veil content in a terminal border; when a border is configured the chrome applies to every composited frame — <code>withAutoSize()</code> is a deprecated no-op retained for source compatibility.</span></div>
-      <div class="feature"><strong>Untrusted content</strong><span><code>withUntrustedContent()</code> sweeps payloads at set time: control characters, forged U+E000/U+E001 zone sentinels and live OSC-8 links are neutralised (CRLF/CR folded to LF, TAB to its measured four cells), while sugar-image's U+E002 marker band passes through untouched. Backgrounds are as attacker-reachable as foregrounds — both paths are documented trust boundaries.</span></div>
+      <div class="feature"><strong>Untrusted content</strong><span><code>withUntrustedContent()</code> sweeps payloads at set time: control characters, forged U+E000/U+E001 zone sentinels and live OSC-8 links are neutralised (CRLF/CR folded to LF, TAB to its measured four cells), while sugar-image's U+E002 marker band passes through untouched. Backgrounds are as attacker-reachable as foregrounds — both paths are documented trust boundaries. Raw <code>withContent()</code> and <code>composite()</code> payloads pass through verbatim — sweep hostile frames yourself with sugar-core <code>Sanitize::untrustedForMarkedFrames()</code> before <code>mark()</code>: the sweep strips every U+E000/U+E001 sentinel, legitimate zone markers included, so order matters — sweep, then mark, then render.</span></div>
     </div>
 
-    <h3 style="margin-top: 40px;">Source &amp; demos</h3>
+    <h3 id="accessibility" style="margin-top: 40px;">Accessibility</h3>
+    <ul>
+      <li><strong>The keyboard half is yours, the geometry is not hidden</strong> — sugar-overlay ships no key handling by design: bind Esc/Enter to the same dismiss action <code>isClickOutside()</code> answers and keep focus movement inside sugar-focus / sugar-navstack. The clone returned by <code>scan()</code> publishes every zone's rect (<code>zoneRects()</code> / <code>lastZoneRect($id)</code>) in the same 1-based cell space <code>hit()</code> uses, so a focus ring and a click agree on one geometry by construction.</li>
+      <li><strong>Announce with text, not chrome</strong> — when an overlay opens, the title line you emit is the screen-reader cue; a <code>withBorder()</code> frame only adds box-glyph noise for terminal readers and is a sighted-user affordance — users who want the box gone have <code>Border::hidden()</code> and <code>Border::ascii()</code> from sugar-style.</li>
+      <li><strong><code>NO_COLOR</code> is the host's choice</strong> — the renderer deliberately does not consult it, because the dim pen <em>is</em> color; a host that honors it emits the backdrop pre-striped and runs with <code>withBackdrop(0)</code> and no animation.</li>
+      <li><strong>Reduced motion</strong> — <code>withReducedMotion()</code> makes <code>animate()</code> paint the settled frame in one shot (no dim sweep, no travel; the scrim ramps with the animation otherwise). The fleet-standard read is sugar-colorprofile's <code>Probe::reducedMotion()</code>, but it sees only environment variables — offer an in-app setting as well.</li>
+    </ul>
+
+    <h3 id="source-demos" style="margin-top: 40px;">Source &amp; demos</h3>
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-overlay">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-overlay/blob/master/README.md">Full README</a></li>
@@ -93,42 +221,51 @@ echo $stack-&gt;compositeAll($baseView);</code></pre>
 
     <p style="margin-top: 48px;"><a href="../#quickstart" class="btn btn-primary">Try the quickstart →</a></p>
 
-    <h3 style="margin-top: 32px;">API</h3>
+    <h3 id="api" style="margin-top: 32px;">API</h3>
 <table class="api-table">
 <tr><th>Class</th><th>Method</th><th>Description</th></tr>
 <tr><td>Veil</td><td>new()</td><td>Create a new veil</td></tr>
+<tr><td>Veil</td><td>static centered(content, backdrop, dimmingPercent = 50, xOffset = 0, yOffset = 0)</td><td>One-shot CENTER/CENTER composite — the library in one static call</td></tr>
 <tr><td>Veil</td><td>composite(foreground, background, Position $vertical, Position $horizontal, int $xOffset = 0, int $yOffset = 0)</td><td>Composite one string over another; offsets are cells</td></tr>
-<tr><td>Veil</td><td>animate(foreground, background, $vertical, $horizontal, float $progress, $xOffset = 0, $yOffset = 0)</td><td>Composite with the configured animation applied at progress 0..1</td></tr>
+<tr><td>Veil</td><td>animate(foreground, background, $vertical, $horizontal, float $progress, $xOffset = 0, $yOffset = 0)</td><td>Composite with the configured animation applied at progress 0..1 — <code>NAN</code> and <code>+INF</code> settle to the finished frame, <code>-INF</code> to the start</td></tr>
 <tr><td>Veil</td><td>withBackdrop(int) / withAnimation(?AnimationKind) / withZIndex(int) / withPosition(?Position, ?Position, x, y) / withContent(string) / withUntrustedContent(string) / withBorder(?Border) / withClickOutsideDismiss() / withoutZoneMarkers() / withReducedMotion(bool) / withAutoSize()</td><td>Immutable configuration; scanned zones survive later with*() clones. <code>withUntrustedContent()</code> sweeps at set time; <code>withoutZoneMarkers()</code> opts out of the hit-test arena; <code>withAutoSize()</code> is a deprecated no-op</td></tr>
 <tr><td>Veil</td><td>scan(rendered) / hit(col, row) / isClickOutside(MouseMsg) / mark(id, text) / lastFullFrame(): ?string</td><td>Zone hit-testing (all coordinates 1-based); scan() throws <code>InvalidArgumentException</code> on duplicate zone ids, isClickOutside() throws when dismissal is on but scan() has not run; hit-test <code>lastFullFrame()</code> on the diffing path — deltas carry no zone envelopes</td></tr>
-<tr><td>Veil</td><td>withoutSession() / resetPreviousFrame() / content() / applyBorderChrome(string) / splitLines(string) / lineWidth(string) / maxLineWidth(string)</td><td>Session control and helpers: <code>withoutSession()</code> re-mints the render session (next composite emits a full frame); <code>resetPreviousFrame()</code> forces one after a cursor desync; <code>lineWidth()</code>/<code>maxLineWidth()</code> count visible CELLS — marker envelopes cost zero columns</td></tr>
+<tr><td>Veil</td><td>withoutSession() / resetPreviousFrame() / content() / applyBorderChrome(string) / splitLines(string) / lineWidth(string) / maxLineWidth(array)</td><td>Session control and helpers: <code>withoutSession()</code> re-mints the render session (next composite emits a full frame); <code>resetPreviousFrame()</code> forces one after a cursor desync; <code>lineWidth()</code>/<code>maxLineWidth()</code> count visible CELLS — marker envelopes cost zero columns; <code>maxLineWidth()</code> takes the <code>splitLines()</code> output array: <code>maxLineWidth(splitLines($text))</code></td></tr>
 <tr><td>VeilStack</td><td>new() / add(Veil) / removeWhere(\Closure) / filter(\Closure) / clear()</td><td>Immutable stack of veils; <code>add()</code> throws <code>OverflowException</code> beyond <code>MAX_LAYERS</code> (256)</td></tr>
 <tr><td>VeilStack</td><td>composite(background, $vertical, $horizontal, $xOffset = 0, $yOffset = 0) / compositeAll(background)</td><td>Render every veil by ascending z-index, at a shared position or each at its own; content is read verbatim — sweep untrusted payloads per veil with <code>withUntrustedContent()</code> before stacking</td></tr>
 <tr><td>VeilStack</td><td>maxZIndex(): ?int / minZIndex(): ?int</td><td>Highest / lowest z-index, null for an empty stack</td></tr>
+<tr><td>Veil</td><td>coveredCells(fg, bg, $v, $h, x, y) / overflowFor(fg, bg, $v, $h, x, y) / lastZoneRect(id) / zoneRects()</td><td>Measure-before-render doors and published geometry: the clipped rect the next <code>composite()</code> paints (<code>null</code> when nothing lands on the canvas) and the overhang the canvas clips away; every scanned zone's rect keyed by id in the same 1-based cell space <code>hit()</code> uses</td></tr>
+<tr><td>Position</td><td>TOP / RIGHT / BOTTOM / LEFT / CENTER / TOP_RIGHT / BOTTOM_RIGHT / BOTTOM_LEFT / TOP_LEFT; yOffset(fgH, bgH) / xOffset(fgW, bgW)</td><td>Nine anchors; each axis reads only its component, so the nine cases project to three per axis; <code>xOffset()</code> goes negative when the overlay is wider and the ragged block folds at the clipped extent</td></tr>
+<tr><td>RenderSession</td><td>shouldEmitFull() / rememberFull() / lastFullFrame() / diff() / reset()</td><td>Remembered-frame bookkeeping behind <code>composite()</code>'s diff emission — owns no terminal: it answers <em>what to emit</em>, sugar-cellbuffer encodes it</td></tr>
+<tr><td>MarkedFrame</td><td>measure() / take() / drop() / isolation() / segments() (+ segment-level twins)</td><td>ANSI/zone-aware width algebra for one line — SGR/OSC runs are zero-width, wide glyphs one column plus a straddle blank; the shared knife behind clipping and the security sweep (a bare CR counts four columns, like a TAB; <code>take()</code> never cuts a wide glyph in half)</td></tr>
+<tr><td>Lines / Cluster</td><td>Lines::split(text) / Cluster::next(s, pos)</td><td>Line split with the trailing-newline rule (a closing <code>\n</code> does not open an empty line); byte-safe cluster stepping used by the walkers</td></tr>
+<tr><td>Animations</td><td>AnimationKind (FADE/SLIDE/SCALE); Fade/Scale/Slide::new(?CubicBezier) / easedProgress() / apply(); Slide::applyFrame() / Fade::opacity(); AnimationFrame::fromArray()</td><td>Transitions with sugar-spring <code>CubicBezier</code> easing — <code>null</code> selects each class's documented curve (Fade eases in-out, Slide out, Scale out); <code>AnimationFrame::fromArray()</code> adapts the legacy array shape until the 2.0 flip</td></tr>
 <tr><td>VeilStack</td><td>sorted() / all() / isEmpty() / count()</td><td>Queries (count() via Countable)</td></tr>
 </table>
+    </div>
   </div>
 </section>
 
 
 <section class="section" style="background: var(--card); border-block: 1px solid var(--line);">
     <div class="container">
-        <h2>Demos.</h2>
+        <h2 id="demos">Demos.</h2>
         <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
         <div class="demo-grid">
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-overlay/.vhs/basic.gif" alt="Modal overlay" onerror="this.parentElement.style.display='none'">
-                <h3>Modal overlay</h3>
+                <h3 id="modal-overlay">Modal overlay</h3>
                 <span class="demo-caption">Modal pinned over a background frame.</span>
             </div>
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-overlay/.vhs/multiple.gif" alt="Multiple overlays" onerror="this.parentElement.style.display='none'">
-                <h3>Multiple overlays</h3>
+                <h3 id="multiple-overlays">Multiple overlays</h3>
                 <span class="demo-caption">Stacked overlays composited in z-order.</span>
             </div>
         </div>
     </div>
 </section>
+</main>
 
 <footer class="footer">
     <div class="container">
@@ -144,15 +281,15 @@ echo $stack-&gt;compositeAll($baseView);</code></pre>
 </footer>
 
 <script src="../js/main.js"></script>
-<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries" aria-hidden="true">
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries and apps" aria-hidden="true">
     <div class="search-backdrop"></div>
     <div class="search-dialog">
         <div class="search-input-wrap">
             <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" aria-autocomplete="list" aria-controls="search-results">
+            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="Search libraries and apps">
             <kbd class="search-kbd">esc</kbd>
         </div>
-        <ul id="search-results" class="search-results" role="listbox"></ul>
+        <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
         <div class="search-footer">
             <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
             <span><kbd>↵</kbd> open</span>
@@ -161,5 +298,6 @@ echo $stack-&gt;compositeAll($baseView);</code></pre>
     </div>
 </div>
 <script src="../js/search.js" defer></script>
+<script src="../js/nav.js" defer></script>
 </body>
 </html>

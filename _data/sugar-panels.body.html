@@ -1,40 +1,54 @@
-<p class="lede" style="margin-top: 28px;">Compose terminal layouts with horizontal and vertical panels. Attach borders, set individual widths/heights, and nest arbitrarily deep.</p>
+<p class="lede" style="margin-top: 28px;">Compose terminal layouts with horizontal and vertical panels. Attach borders, hint minimum and maximum sizes, let flex children fill the rest, and nest arbitrarily deep.</p>
 
     <h3 style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-panels</code></pre>
 
     <h3 style="margin-top: 32px;">Quickstart</h3>
     <pre class="code"><code class="language-php">use SugarCraft\Panels\SugarPanels;
-use SugarCraft\Style\{Align, Border};
 
 $panels = SugarPanels::new();
 
 $layout = $panels-&gt;vertical(
     $panels-&gt;horizontal(
-        $panels-&gt;leaf('Left panel'),
-        $panels-&gt;leaf('Right panel'),
-    ),
-    $panels-&gt;leaf('Bottom bar'),
-);
+        $panels-&gt;leaf("Left panel"),
+        $panels-&gt;leaf("Right panel"),
+    )-&gt;withBorder(false)-&gt;withGrow(),
+    $panels-&gt;leaf("Bottom bar")-&gt;withBorder(false),
+)-&gt;withBorder(false);
 
-echo $panels-&gt;render($layout, 60, 20);</code></pre>
+echo $panels-&gt;render($layout, 60, 7);</code></pre>
+    <p>Every node is bordered <strong>by default</strong> — a plain nested layout paints a doubled frame at each level. Containers are usually scaffolding, so turn their frames off with <code>withBorder(false)</code> (or wrap a subtree in <code>noBorder()</code>, which suppresses every frame and every divider below it), and give the viewport enough rows to hold what you asked for. That prints (protocol and styling stripped):</p>
+    <pre class="code"><code class="language-text">╭────────────────────────────╮╭────────────────────────────╮
+│Left panel                  ││Right panel                 │
+│                            ││                            │
+│                            ││                            │
+│                            ││                            │
+╰────────────────────────────╯╰────────────────────────────╯
+Bottom bar</code></pre>
+    <p>The horizontal row carries <code>withGrow()</code>, so it flexes to six of the seven rows while <code>Bottom bar</code> — the fixed child — claims its measured natural single row at the bottom. Every row the renderer emits is padded to the viewport width, <code>Bottom bar</code>'s included.</p>
 
     <h3 style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
       <div class="feature"><strong>H/V panels</strong><span>Row and column composition with weighted sizing.</span></div>
-            <div class="feature"><strong>Borders</strong><span>Pre-attached or custom borders per panel.</span></div>
+            <div class="feature"><strong>Borders</strong><span>Preset or custom border styles per panel.</span></div>
             <div class="feature"><strong>Nested layouts</strong><span>Arbitrarily deep nesting — grids within grids.</span></div>
-            <div class="feature"><strong>Word-wrap</strong><span>Content-aware panel sizing.</span></div>
-            <div class="feature"><strong>ANSI-aware</strong><span>Styled content places by visible columns; no escape mis-width or colour bleed.</span></div>
-            <div class="feature"><strong>Flex / grow</strong><span>withFlex/withGrow children fill leftover space — fixed header/status, filling content.</span></div>
+            <div class="feature"><strong>Word-wrap</strong><span>Text reflows inside the region at render time.</span></div>
+            <div class="feature"><strong>ANSI-aware</strong><span>Styled content is placed by visible columns; a clipped or unbalanced span is auto-reset so color stays inside its box.</span></div>
+            <div class="feature"><strong>Diff rendering</strong><span>Self-positioning delta frames repaint only the cells that changed — light SSH payloads, no full-screen flicker.</span></div>
+            <div class="feature"><strong>Trust boundary</strong><span>Hostile text is repaired, not rejected: UTF-8 mended, zone sentinels stripped, stray controls normalized at the paint choke.</span></div>
+            <div class="feature"><strong>Flex / grow</strong><span>withFlex/withGrow children fill leftover space — fixed headers and status bars, a content pane that fills.</span></div>
 
     </div>
+    <p>Styled content stays <strong>trusted input</strong> — escape sequences ride through by design; see the README's Trust boundary section.</p>
+
+    <h3 style="margin-top: 32px;">Where it fits</h3>
+    <p>There are no in-repo consumers yet — sugar-panels ships as the ecosystem's pane composer for <em>your</em> application. When a sibling does a similar-looking job: the raw <strong>CSS flexbox computation</strong> (solve, don't paint) is <code>sugar-flexbox</code>; <strong>modal foregrounds</strong> over existing content with dimming and zone hit-testing are <code>sugar-overlay</code>; <strong>tabular data grids</strong> with a row cursor are <code>sugar-table</code>. Nested horizontal/vertical panes with borders, titles and flex weights, painted as plain ANSI strings — that is sugar-panels.</p>
 
     <h3 style="margin-top: 40px;">Source &amp; demos</h3>
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-panels">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-panels/blob/master/README.md">Full README</a></li>
-      <li><a href="https://github.com/sugarcraft/sugar-panels/tree/main/examples">Runnable examples</a></li>
+      <li><a href="https://github.com/sugarcraft/sugar-panels/tree/master/examples">Runnable examples</a></li>
       <li>Originally inspired by <a href="https://github.com/treilik/bubbleboxer">treilik/bubbleboxer</a> (Go); SugarCraft is developed as a native PHP project.</li>
     </ul>
 
@@ -47,25 +61,32 @@ echo $panels-&gt;render($layout, 60, 20);</code></pre>
 <tr><td>SugarPanels</td><td>leaf(string)</td><td>Leaf node with string content</td></tr>
 <tr><td>SugarPanels</td><td>horizontal(Node ...)</td><td>Horizontal (row) layout</td></tr>
 <tr><td>SugarPanels</td><td>vertical(Node ...)</td><td>Vertical (column) layout</td></tr>
-<tr><td>SugarPanels</td><td>noBorder(Node)</td><td>Flat layout without separators</td></tr>
-<tr><td>SugarPanels</td><td>render(Node, int $width, int $height)</td><td>Render to ANSI string</td></tr>
+<tr><td>SugarPanels</td><td>noBorder(Node)</td><td>Suppresses every frame and every divider through the whole subtree — adjacent panels render touching</td></tr>
+<tr><td>SugarPanels</td><td>render(Node, int $width, int $height)</td><td>Paint one frame to an ANSI string; throws InvalidArgumentException on a viewport outside the documented ranges</td></tr>
+<tr><td>SugarPanels</td><td>resetPreviousFrame()</td><td>Drop the frame cache — the next render() repaints full, without erasing</td></tr>
+<tr><td>SugarPanels</td><td>MAX_VIEWPORT_DIMENSION</td><td>4096 cells — largest viewport side accepted</td></tr>
+<tr><td>SugarPanels</td><td>MAX_VIEWPORT_CELLS</td><td>1 000 000 cells — largest viewport area accepted (printed as 1000000 in the exception message)</td></tr>
 <tr><td>Node</td><td>leaf(string)</td><td>Static leaf constructor</td></tr>
 <tr><td>Node</td><td>horizontal(Node ...)</td><td>Static horizontal constructor</td></tr>
 <tr><td>Node</td><td>vertical(Node ...)</td><td>Static vertical constructor</td></tr>
-<tr><td>Node</td><td>noBorder(Node)</td><td>Static no-border constructor</td></tr>
-<tr><td>Node</td><td>withMinWidth(int)</td><td>Minimum width hint</td></tr>
-<tr><td>Node</td><td>withMaxWidth(int)</td><td>Maximum width hint</td></tr>
-<tr><td>Node</td><td>withMinHeight(int)</td><td>Minimum height hint</td></tr>
-<tr><td>Node</td><td>withMaxHeight(int)</td><td>Maximum height hint</td></tr>
+<tr><td>Node</td><td>noBorder(Node)</td><td>Static no-border wrapper — suppresses every frame and every divider through the whole subtree</td></tr>
+<tr><td>Node</td><td>totalWidth() / totalHeight()</td><td>Footprint the node claims: natural content, floored by min*, capped by max*, plus padding, frame and margin</td></tr>
+<tr><td>Node</td><td>withMinWidth(int)</td><td>Floor for the natural width. That floor enters the flex path through fixed children's bases; a grown child gets only its weighted share, its min* is not applied, and totalWidth() over-claims for grown children; in the legacy equal-split fallback, a min* acts as a proportional weight, not a floor</td></tr>
+<tr><td>Node</td><td>withMaxWidth(int)</td><td>Cap on the node's painted footprint (frame + padding + content) — what a flex basis claims. 0 means no cap; margin rides outside the cap, matching totalWidth()</td></tr>
+<tr><td>Node</td><td>withMinHeight(int)</td><td>Floor for the natural height. That floor enters the flex path through fixed children's bases; a grown child gets only its weighted share, its min* is not applied, and totalHeight() over-claims for grown children; in the legacy equal-split fallback, a min* acts as a proportional weight, not a floor</td></tr>
+<tr><td>Node</td><td>withMaxHeight(int)</td><td>Cap on the node's painted footprint (frame + padding + content) — what a flex basis claims. 0 means no cap; margin rides outside the cap, matching totalHeight()</td></tr>
 <tr><td>Node</td><td>withPadding(int)</td><td>Inner padding (cells)</td></tr>
 <tr><td>Node</td><td>withBorder(bool)</td><td>Show/hide box border</td></tr>
 <tr><td>Node</td><td>withSpacing(int)</td><td>Gap between children (cells)</td></tr>
+<tr><td>Node</td><td>withContent(string)</td><td>Replace leaf content (new node)</td></tr>
+<tr><td>Node</td><td>withFlex(int)</td><td>Fill leftover space by weight (0 = fixed, natural size)</td></tr>
+<tr><td>Node</td><td>withGrow()</td><td>Shorthand for withFlex(1)</td></tr>
 <tr><td>Node</td><td>withBorderStyle(?Border)</td><td>Border char set from sugar-style</td></tr>
 <tr><td>Node</td><td>withStyle(?Style)</td><td>Style (color, attributes) from sugar-style</td></tr>
 <tr><td>Node</td><td>withTitle(string)</td><td>Box title text</td></tr>
 <tr><td>Node</td><td>withMargin(int $top, ...)</td><td>Outer margin (top/right/bottom/left)</td></tr>
-<tr><td>Node</td><td>withAlignH(Align)</td><td>Horizontal text alignment</td></tr>
-<tr><td>Node</td><td>withAlignV(VAlign)</td><td>Vertical text alignment</td></tr>
+<tr><td>Node</td><td>withAlignH(?Align)</td><td>Horizontal text alignment (null clears)</td></tr>
+<tr><td>Node</td><td>withAlignV(?VAlign)</td><td>Vertical text alignment (null clears)</td></tr>
 </table>
   </div>
 </section>
@@ -74,12 +95,12 @@ echo $panels-&gt;render($layout, 60, 20);</code></pre>
 <section class="section" style="background: var(--card); border-block: 1px solid var(--line);">
     <div class="container">
         <h2>Demos.</h2>
-        <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
+        <p class="lede">VHS-recorded GIFs of three of the five examples shipped with the library. Regenerated automatically on every push that touches the source.</p>
         <div class="demo-grid">
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-panels/.vhs/borders.gif" alt="Border styles">
                 <h3>Border styles</h3>
-                <span class="demo-caption">No-border, padded, single-line, double-line layouts.</span>
+                <span class="demo-caption">Every named Border::catalog() preset, side by side with its name.</span>
             </div>
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-panels/.vhs/basic.gif" alt="Basic compose">

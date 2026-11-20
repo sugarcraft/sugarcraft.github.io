@@ -19,7 +19,7 @@ Under **InProcessTransport** (default):
 
 **The exec contract, stated plainly (audit K1 + MAJOR 10).** `ssh host
 some-command` does *not* run `some-command` through this library's channel
-layer. sshd has already honoured its `ForceCommand` by the time PHP starts, so
+layer. sshd has already honored its `ForceCommand` by the time PHP starts, so
 the client's request arrives only as the `SSH_ORIGINAL_COMMAND` environment
 variable — `Session::$command` is the field that carries it — and stock
 `Spawn`/`BubbleTea` stacks ignore that field. If you want the peer's argument to
@@ -34,7 +34,7 @@ stderr goes to the connecting client, not to your journal.
 
 2. Builds a root `Context` and walks the middleware chain
 3. The terminal middleware (`Spawn`) calls `runChild()` on the injected `ChildSpawner`
-4. `InProcessTransport` allocates a sugar-pty master/slave pair, spawns the user's command, pumps bytes between the PTY master and STDIN/STDOUT, forwards SIGWINCH on window-change, and on teardown runs an explicit SIGHUP → ~200 ms grace → SIGKILL ladder against the child (closing the PTY master delivers no signal on Linux)
+4. `InProcessTransport` allocates a sugar-pty master/slave pair, spawns the user's command, pumps bytes between the PTY master and STDIN/STDOUT, forwards SIGWINCH on window-change, and on teardown runs an explicit SIGHUP → ~200 ms grace → SIGKILL ladder against the child, the last rung reaching the child's process group so backgrounded descendants fall with it (closing the PTY master delivers no signal on Linux)
 
 Under **HostSshdTransport** (legacy, opt-in):
 
@@ -53,7 +53,7 @@ things to the cron entry or CI step reading `$?`:
 | Code | Meaning |
 |------|---------|
 | the child's own code | the chain reached a spawner and a process ran: `0` means that program succeeded, `3` means it did not |
-| `Server::EXIT_DENIED` (`129`) | nothing was served: a shipped gate (`Auth`, `RateLimit`, `PasswordAuth`, `CertificateAuth`, `KeyboardInteractive`) refused, or the `Context` was already dead when the walk reached a hop |
+| `Server::EXIT_DENIED` (`129`) | nothing was served: a shipped gate (`Auth`, `RateLimit`, `PasswordAuth`, `CertificateAuth`, `KeyboardInteractive`) refused, `DefaultChannelHandler` refused an exec request (deny-notice on stderr, latch on the session), or the `Context` was already dead when the walk reached a hop |
 | `0` | the walk ran out of middleware without any of the above — an empty or purely observational stack |
 
 `129` is `128 + SIGHUP`, the shell's own convention for "this process did
@@ -69,17 +69,24 @@ has no code to report).
 
 ### Signals handled
 
-| Signal | Behaviour |
+| Signal | Behavior |
 |--------|-----------|
-| `SIGTERM` / `SIGHUP` | Pump loop exits gracefully; child process gets SIGHUP then SIGKILL after ~200 ms if still alive |
+| `SIGTERM` / `SIGHUP` | Pump loop exits gracefully; child process gets SIGHUP then, after ~200 ms if still alive, a SIGKILL to its process group (backgrounded descendants are swept with it) |
 | `SIGINT` | Reaches the PTY child (controlling terminal semantics); pump loop drains and exits |
 | `SIGWINCH` | Forwarded into the PTY master to resize the child |
+
+SIGWINCH has one process-wide handler slot. While a session runs, this stack
+holds that slot, and on teardown it restores the **DEFAULT** disposition — not
+whatever handler was installed before. An embedding app that owns its own
+SIGWINCH handler must therefore re-attach it after each served session; an app
+that needs resizes handled across sessions should read the size and call
+`resize()` itself rather than letting this stack attach (audit 049).
 
 ### Files written
 
 | Path | When | Contents |
 |------|------|----------|
-| Rate-limit state file (your `RateLimit` constructor's `$statePath`) | on each admitted request | JSON token-bucket map keyed `ip:<host>` / `user:<name>`, entries `{tokens, last, burst, rate}`. The read-decide-publish cycle is serialised by an exclusive `flock(LOCK_EX)` taken on a **stable sidecar** `<state-path>.lock`; the payload itself is republished 0600 via temp-file + atomic rename (`AtomicJsonFile`), which is why the lock cannot ride the payload inode (see below). Buckets that have refilled to burst are pruned on each publish. |
+| Rate-limit state file (your `RateLimit` constructor's `$statePath`) | on each admitted request | JSON token-bucket map keyed `ip:<host>` / `user:<name>`, entries `{tokens, last, burst, rate}`. The read-decide-publish cycle is serialized by an exclusive `flock(LOCK_EX)` taken on a **stable sidecar** `<state-path>.lock`; the payload itself is republished 0600 via temp-file + atomic rename (`AtomicJsonFile`), which is why the lock cannot ride the payload inode (see below). Buckets that have refilled to burst are pruned on each publish. |
 | Logger output (your `Logger` constructor's `$target`, or `$SSH_SERVER_LOG` when you use `Logger::auto()`; falls back to stderr) | on each session | JSONL one-line events (session start/end, user, client address, elapsed seconds). **A file sink is the only one that keeps them:** under `ForceCommand` the child's stderr is the connecting client's extended-data channel, and journald records only what sshd itself writes. `Logger::target()` reports the resolution; files the logger creates are `0600`. |
 
 Neither path is written unless the corresponding middleware is registered.
@@ -145,16 +152,21 @@ snippet): `is_writable()` on each directory and existing file, and log
 
 ### Language
 
-Sixteen catalogues ship under `sugar-ssh-server/lang/`, and **nothing in
-this stack selects among them**: no code path calls `T::setLocale()`, so
-every notice — the throttle's fail-open announcement, the exec refusal,
-`Unauthorized. (…)` — is rendered from `lang/en.php` regardless of what the
-connecting user's environment claims.
+Sixteen catalogs ship under `sugar-ssh-server/lang/`, and **nothing in
+this stack selects among them implicitly**: the one code path that calls
+`T::setLocale()` is `Server::withLocale()`, applied at `serve()` entry
+only when you arm it. An unarmed server renders every notice — the
+throttle's fail-open announcement, the exec refusal, `Unauthorized. (…)`
+— from `lang/en.php` regardless of what the connecting user's environment
+claims.
 
-Pin the locale once at entry-script start if you want a translated service:
+Pin the locale once at entry-script start if you want a translated
+service, through either door:
 
 ```php
-\SugarCraft\Core\I18n\T::setLocale('de');
+$server = Server::new()->withLocale('de'); // re-stamped at every serve()
+
+\SugarCraft\Core\I18n\T::setLocale('de');  // or the manual write, once
 ```
 
 Do not use `T::detect()` on an internet-facing listener. It reads
@@ -175,9 +187,9 @@ by sshd `ForceCommand`. Configuration is entirely through the PHP API:
 Server::new()
     ->withTransport(new InProcessTransport())        // or HostSshdTransport
     ->withKeepalive(30)                                // idle NUL into the child's stdin, not an SSH keepalive
-    ->use(new Logger('/var/log/sshd-hub.jsonl'))
-    ->use(new Auth(['alice', 'bob']))
-    ->use(new RateLimit('/var/lib/sshd-hub/buckets.json', burst: 5, ratePerSec: 0.5))
+    ->use(new Logger('/var/log/wish.jsonl'))
+    ->use(new Auth(users: ['wishuser']))
+    ->use(new RateLimit('/var/lib/wish/buckets.json', burst: 5, ratePerSec: 0.5))
     ->use(new Spawn(fn (Session $s) => ['cmd' => ['/bin/bash', '-l']]))
     ->serve();
 ```
@@ -185,7 +197,19 @@ Server::new()
 (`Spawn` takes a factory returning a config array — `['cmd' =>
 list<string>, 'env' => array<string,string>]` — not a bare argv list.)
 
+Under sshd `ForceCommand` the script runs as the target account, so `$s->user`
+names that account on every connection; per-user separation needs per-user
+`Match` blocks or `authorized_keys` command entries.
+
 ### Authentication methods
+
+None of these gates verifies a credential — by the time your script runs,
+sshd has already accepted it. This library CONSUMES identity; the ceiling is
+sshd's auth policy, and every fingerprint, pairing, and forgery disclosure in
+this guide presupposes sshd credential strength it cannot observe. Keep the
+forced account pubkey-only: set `PasswordAuthentication no` and
+`PermitEmptyPasswords no` in its `Match` block (or the drop-in file), or pin
+`authorized_keys` to keys only.
 
 `sugar-ssh-server` ships the authentication middleware below. They are
 orthogonal — compose them based on what your deployment needs:
@@ -223,7 +247,7 @@ echoing it to stderr.
 says whose key it is. Configuring `users: ['alice','bob']` with
 `keyFingerprints: ['<alice-key>','<bob-key>']` therefore admits **bob
 presenting alice's key, as alice** — a fact no earlier document stated.
-That behaviour is pinned so it cannot change silently
+That behavior is pinned so it cannot change silently
 (`AuthTest::testFlatListsAdmitTheCrossProductThisIsTheAuditedShape`).
 The cure when you need real binding is the fifth argument, `userKeys`: a
 map of name => that name's own fingerprints, checked authoritatively
@@ -233,9 +257,13 @@ evidence to check, e.g. the host sshd did the crypto). Fingerprint
 membership uses `hash_equals()` across every entry rather than an
 `in_array()` early-out, so list position is not measurable.
 
-**`PasswordAuth` / `SSH_PASSWORD` caveat.** `PasswordAuth` reads the
-password from `SSH_PASSWORD` via `$_SERVER`/`getenv`. sshd **never sets
-this variable** — OpenSSH does not hand passwords to forced commands.
+**`PasswordAuth` / `SSH_PASSWORD` caveat.** `PasswordAuth` is wrapper-only. It reads the
+password from `SSH_PASSWORD` via `$_SERVER`/`getenv`. This repo does not set that variable,
+and whether sshd's ForceCommand path exports it is unverified against OpenSSH. The variable
+is expected to reach this process from a wrapper that launches the entry script and exports
+it, or from a client-supplied value an operator lets through with `AcceptEnv`; that
+`AcceptEnv` value is peer-asserted rather than proven. The gate does not authenticate the
+peer by itself.
 To use this middleware you must inject the secret yourself (for
 example from a wrapper or PAM exec), which means the password is
 visible in that process's `/proc/<pid>/environ`, is inherited by any
@@ -278,7 +306,7 @@ need it.
 **`KeyboardInteractive` operational note:** This middleware performs blocking STDIN reads during the authentication phase. It writes all prompts to STDOUT, then reads one line per prompt before passing control on. Two limits are real, and three are not:
 
 - **Real bound:** each answer is capped at `KeyboardInteractive::MAX_RESPONSE_BYTES` (4096 bytes). A longer unterminated line refuses the exchange outright -- the validator is never consulted -- rather than growing the process.
-- **Real stop condition:** EOF on the stream ends the exchange, and an unfinished exchange is a refusal. Callers that need a deadline bound the stream they inject as `$stdin`.
+- **Real stop condition:** EOF on the stream ends the exchange, and an unfinished exchange is a refusal. A done `Context` aborts the loop between prompts (it raises the context's own error; see [Cooperative cancellation](#cooperative-cancellation)), but it cannot preempt a parked read: callers that need a deadline bound the stream they inject as `$stdin`.
 - **Not a deadline:** sshd's `LoginGraceTime` covers the *authentication* dialogue inside `sshd`, not your post-`ForceCommand` child. Once sshd has run your script, nothing upstream is timing your reads. Wrap the entry point in `timeout(1)` if a stalled human must not hold a process forever.
 - **Not concealment:** a prompt asking `echo: false` does not clear the terminal's echo flag. The user's keyboard is still echoed by the tty, and the answer lands in their scrollback. The middleware now says so out loud (`keyboardinteractive.input_visible`) once per exchange when any prompt asks for silence. Suppressing echo means `ECHO` off on the descriptor -- `sugar-pty`'s `Contract\Termios` currently offers only `makeRaw()`, which also drops `ICANON` and `ISIG`, so it is not a swap-in. Secret prompts belong behind `Auth` pairing, not behind this form.
 - **Not composable with `BubbleTea`:** both consume STDIN/STDOUT. Use it with `Spawn` under `InProcessTransport`.
@@ -316,12 +344,15 @@ The library's single settle point lives in the transport stack walk
 to settlement before the chain continues. Operational consequences:
 
 - **Timeout ceiling:** `PromiseAwait::settle()` bounds each await with
-  a **30-second** default. The ceiling is enforced twice over:
-  `react/promise-timer` rejects the promise, and the wait ends its own
+  a **30-second** default. The ceiling is enforced twice over: the
+  timer `settle()` arms for this one await rejects it with
+  react/promise-timer's `TimeoutException`, and the wait ends its own
   spin at that decision instead of running the loop until it happens to
-  go quiet. A middleware that has not settled in time raises a
-  `RuntimeException` carrying the `transport.async_timeout` message
-  and the chain short-circuits.
+  go quiet. The timer belongs to the await — a settled or abandoned
+  spin cancels it before handing the loop back, so no stale ceiling can
+  fire inside a later one. A middleware that has not settled in time
+  raises a `RuntimeException` carrying the `transport.async_timeout`
+  message and the chain short-circuits.
 - **Who owns the loop:** the settle call *drives* the loop while it
   waits and stops it as soon as the awaited promise is decided. That is
   right for the shipped transports, which build the middleware chain
@@ -335,8 +366,15 @@ to settlement before the chain continues. Operational consequences:
   await when the session `Context` is already done — it raises the
   context's error instead of blocking up to the ceiling, so a
   deadline set earlier in the chain (`Context::withDeadline()`) is
-  honoured at the next await. Mid-await cancellation stays
-  producer-side: only the code holding the resolver can end it early.
+  honored at the next await. Mid-await cancellation stays
+  producer-side: only the code holding the resolver can end it
+  early. The long-running surfaces poll the same `done()`: the
+  in-process pump arms the chain deadline as its own bound and, on
+  any expiry or cancel observed at an idle tick, sends the child a
+  single `SIGHUP` — the same signal sshd uses at session end — while
+  `KeyboardInteractive` aborts its challenge loop at the next prompt
+  boundary. Nothing here preempts a blocked read; a context is a
+  boundary poll, not a timer thread.
 - **Short-circuit on rejection:** if the promise rejects, the
   exception surfaces synchronously at the dispatch point and the
   session is terminated.
@@ -348,9 +386,11 @@ token buckets (`burst`, `ratePerSec`); per-username buckets are opt-in
 via `$userBurst`/`$userRatePerSec` (a request must get a token from
 *both* buckets, and a rejection consumes neither). `penalize()` lets an
 auth-failure hook drain buckets faster than connection attempts alone -- but
-nothing in this library calls it: the shipped gates know nothing about whose
-bucket to blame. Wire it yourself after a denied `PasswordAuth` or
-`KeyboardInteractive` attempt if you want the penalty to exist.
+no shipped gate calls it on its own: the gates know nothing about whose
+bucket to blame. `AuthRateLimitBridge` supplies the wiring — wrap the gate
+once and each of its refusals charges the offending session's buckets the
+bridge penalty. Wire `penalize()` yourself instead only for penalties the
+bridge's rule (gate refused => charge) does not describe.
 
 - **Ordering law:** register `RateLimit` **before** any
   authentication middleware, or unauthenticated traffic reaches the
@@ -376,7 +416,7 @@ bucket to blame. Wire it yourself after a denied `PasswordAuth` or
   read-decide-publish cycle — because the payload's own inode is
   *replaced* by every publish: a lock taken on the payload is a lock on
   a file that no longer exists at that path, so each sibling sshd-spawned
-  process would serialise with nothing and hand every concurrent connect
+  process would serialize with nothing and hand every concurrent connect
   its full burst (six parallel connects against `burst: 3` all got in
   before the sidecar existed; the pin in
   `sugar-ssh-server/tests/Middleware/RateLimitTest.php` holds that
@@ -384,6 +424,12 @@ bucket to blame. Wire it yourself after a denied `PasswordAuth` or
   `flock` on NFS is advisory at best. For high-volume deployments where
   one writer per connect is too coarse, swap in a shared-store limiter
   (e.g. Redis-backed) — the sidecar lock is correct, not fast.
+- **One path pair across this guide:** every example here writes the pair
+  the provisioning step creates (`/var/lib/wish/buckets.json` +
+  `/var/log/wish.jsonl`). Multi-tenant deployments may deliberately give
+  each forced account its own pair — if so, provision every pair the same
+  way (step 1) and point each account's middleware at its own two paths;
+  the backup and rotation notes below cover only the paths you provisioned.
 
 ### Subsystem
 
@@ -417,15 +463,17 @@ stdin/stdout.
 ## Monitoring
 
 - Logger middleware emits a JSONL line on session start (`{ "event": "session.start", "ts": "...", "user": "...", "client_addr": "host:port", "term": "...", "tty": "...", "pty": "COLSxROWS", "command": "..." }`) and session end (same shape plus `{ "event": "session.end", "elapsed_s": N }` — seconds, rounded to 3 dp).
-- Choose the sink deliberately. `Logger::auto()` / `new Logger()` append to `$SSH_SERVER_LOG` when the service exports it; with nothing set they write to stderr, and the forced command's stderr is forwarded to *the client*, so those records print into the user's terminal and the operator keeps nothing. Set `Environment=SSH_SERVER_LOG=/var/log/sshd-hub/sessions.jsonl` in the socket-activated service unit, or pass `Logger::toFile($path)` / `Logger::toStream($handle)` explicitly. Log a `Logger::target()` line at boot so the choice is on the record.
+- Choose the sink deliberately. `Logger::auto()` / `new Logger()` append to `$SSH_SERVER_LOG` when the service exports it; with nothing set they write to stderr, and the forced command's stderr is forwarded to *the client*, so those records print into the user's terminal and the operator keeps nothing. Set `Environment=SSH_SERVER_LOG=/var/log/wish.jsonl` in the socket-activated service unit, or pass `Logger::toFile($path)` / `Logger::toStream($handle)` explicitly. Log a `Logger::target()` line at boot so the choice is on the record.
 - Parse the JSONL with `jq 'select(.event == "session.end") | .elapsed_s'` to graph p95 session durations.
-- Rate-limit state file (your configured `$statePath`, e.g. `/var/lib/sshd-hub/buckets.json`) is human-readable JSON — monitor its size to gauge active-bucket count.
+- Rate-limit state file (your configured `$statePath`, e.g. `/var/lib/wish/buckets.json`) is human-readable JSON — monitor its size to gauge active-bucket count.
 
 ### Protocol metadata for audit logging
 
 Read the field names before you build a dashboard on them. There is no
 handshake in this stack — the library speaks no SSH — so what
-`withProtocolMetadata()` hands over is derived locally by the transport, and
+`withProtocolMetadata()` hands over is derived locally by the transport —
+only `InProcessTransport::run()` ever calls it, so under `HostSshdTransport`
+those three columns are permanently `-` — and
 `Session::toLogContext()` has carried it on every `Logger` line since audit
 MAJOR 3 (`session`, `auth_method`, `key_fingerprint`, each `-` when not
 carried):
@@ -480,10 +528,10 @@ trail of denials is a seam you have to write yourself.
 ### Healthcheck
 
 ```bash
-ssh -o BatchMode=yes hubuser@host; echo "status=$?"
+ssh -o BatchMode=yes wishuser@host; echo "status=$?"
 ```
 
-Do **not** write the probe as `ssh hubuser@host echo ok` and read the output.
+Do **not** write the probe as `ssh wishuser@host echo ok` and read the output.
 `ForceCommand` replaces the command line: the `echo ok` never runs, the entry
 script does, and whatever it prints is the entry script's own banner (see
 **The exec contract** under [What the process does](#what-the-process-does)).
@@ -496,8 +544,9 @@ What the exit status actually tells you is worth the column:
 | Status | Meaning |
 |--------|---------|
 | `0` | The chain ran to its terminal. With no middleware that spawns, that means *nothing was served* - see [Exit status](#exit-status). |
+| `1` | PHP's own "Could not open input file": the `ForceCommand` line names an entry script that does not exist. PHP exits `1` for a missing file (measured, PHP 8.3); this is not a fatal in your code - fix the script path (or finish the provisioning step) before reading anything into the answer. |
 | `129` | A gate refused (`Server::EXIT_DENIED`): auth denied, throttle tripped, or the context was already dead. |
-| `255` | PHP fatal before `serve()` returned - a missing file, a bad path, an unprovisioned sink. Check the provisioning step above. |
+| `255` | PHP fatal before `serve()` returned - a parse error, an unprovisioned sink, a bad path inside the entry script. Check the provisioning step above. |
 | other | The child's own exit code, if a child ran. |
 
 A liveness check that must not depend on credentials at all should be a
@@ -524,9 +573,9 @@ wants "sessions now" should count the `sshd` children of the forced program.
 |---------|---------------------|
 | Middleware throws | An uncaught PHP fatal: the trace goes to the child's standard error, which under `ForceCommand` is the connecting **client's** channel, and the process exits `255`. Nothing is logged anywhere unless a `finally` inside your own middleware logged it first. |
 | PTY allocation fails | Same shape: the `PtyException` from `PtySystem::open()` escapes `runChild()` uncaught, prints the trace onto the client's stream, exits `255`. |
-| Rate-limit exceeded | The throttle writes its `ratelimit.exceeded` line to the stream it was given and returns without invoking `$next`. No disconnect packet, no close, no body: the child simply never spawns and the process exits `0` (the `0`-means-nothing-ran rule below). |
+| Rate-limit exceeded | The throttle writes its `ratelimit.exceeded` line to the stream it was given, marks the session refused, and returns without invoking `$next`. No disconnect packet, no close, no body: the child simply never spawns and the process exits `Server::EXIT_DENIED` (`129`) — the same refusal gate as `Auth` in the table above, not the `0` of the idle-stack rule below. |
 | `sshd` misconfigured (no `ForceCommand`) | No session metadata exists, so `Session::fromEnvironment()` fills every slot it can from the supervisor's own environment (`USER`/`LOGNAME`, `TERM` defaulting to `xterm-256color`, zero `COLUMNS`/`LINES`) and the entry script runs as an ordinary command rather than a session. |
-| Child process hangs | The pump loop waits forever, and `Context::withDeadline()` does **not** save you: no deadline is consulted inside the pump (see [Cooperative cancellation](#cooperative-cancellation)). Bound the work yourself — a `timeout(1)` wrapper, or a middleware that signals the child on its own clock. |
+| Child process hangs | A context threaded through `Spawn` bounds the pump: the chain deadline is armed as the pump's own wall-clock bound and expires it, and any done context seen at an idle tick hangs the child up once with `SIGHUP` (escalation, if the child ignores it, is the teardown ladder's `SIGHUP` → `SIGKILL`). An **unbounded** run — no context, or a child that survives all of that — waits however long it waits: `timeout(1)` around the entry point, or sshd's own session teardown, remain the outer defense (see [Cooperative cancellation](#cooperative-cancellation)). |
 
 There is no HTTP status code, no response body and no close-on-error on any of
 these paths, because there is no protocol stack here to produce one: this

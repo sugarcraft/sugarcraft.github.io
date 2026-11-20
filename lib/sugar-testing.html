@@ -4,45 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SugarCraft — SugarTesting</title>
-<meta name="description" content="SugarTesting: Test harness for SugarCraft apps — ProgramSimulator, golden-file assertions, and snapshot helpers.">
+<meta name="description" content="SugarTesting: Test harness for SugarCraft programs — ProgramSimulator, scripted input, golden/snapshot assertions, VHS tape building, and graphics-stream decoding.">
 <meta property="og:title" content="SugarCraft — SugarTesting">
-<meta property="og:description" content="ProgramSimulator drives a Program with scripted input; captures model/view/cmds. Assertions provides assertGoldenAnsi, assertCellGrid, assertAnsiEquals. TapeRecorder emits VHS .tape files.">
+<meta property="og:description" content="ProgramSimulator drives a Program with scripted input; captures model/view/cmds. Assertions provides assertGoldenAnsi, assertCellGrid, assertAnsiEquals, assertViewIdempotent. TapeRecorder emits VHS .tape files.">
 <meta property="og:image" content="https://sugarcraft.github.io/img/icons/sugar-testing.png">
 <link rel="canonical" href="https://sugarcraft.github.io/lib/sugar-testing.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sugarcraft.github.io/lib/sugar-testing.html">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <link rel="icon" type="image/png" href="../img/icons/sugar-testing.png">
 <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/search.css">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body>
 
-<nav class="nav"><div class="nav-inner">
-    <a class="brand" href="../"><span class="logo-mark"></span>SugarCraft</a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!--nav:start-->
+<nav class="nav" aria-label="Main navigation"><div class="nav-inner">
+    <a class="brand" href="/"><span class="logo-mark" aria-label="SugarCraft logo"></span>SugarCraft</a>
     <div class="nav-links">
         <button id="search-trigger" class="search-trigger" type="button" aria-haspopup="dialog">
             <svg class="search-trigger-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <span>Search</span>
         </button>
-        <a href="../#libraries">Libraries</a>
-        <a href="../#apps">Apps</a>
-        <a href="../#demos">Demos</a>
-        <a href="../#quickstart">Quickstart</a>
-        <a href="../compare.html">Compare</a>
-        <a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub →</a>
+        <ul class="nav-items">
+            <li class="nav-item"><a href="/">Home</a></li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Libraries <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/libraries.html">All libraries →</a>
+                    <a href="/lib/sugar-core.html">sugar-core</a>
+                    <a href="/lib/sugar-style.html">sugar-style</a>
+                    <a href="/lib/sugar-cellbuffer.html">sugar-cellbuffer</a>
+                    <a href="/lib/sugar-async.html">sugar-async</a>
+                    <a href="/lib/sugar-spring.html">sugar-spring</a>
+                    <a href="/lib/sugar-mouse.html">sugar-mouse</a>
+                    <a href="/lib/sugar-widgets.html">sugar-widgets</a>
+                    <a href="/lib/sugar-charts.html">sugar-charts</a>
+                    <a href="/lib/sugar-forms.html">sugar-forms</a>
+                    <a href="/lib/sugar-markdown.html">sugar-markdown</a>
+                    <a href="/lib/sugar-cli.html">sugar-cli</a>
+                    <a href="/lib/sugar-ssh-server.html">sugar-ssh-server</a>
+                    <a href="/lib/sugar-metrics.html">sugar-metrics</a>
+                    <a href="/lib/sugar-log.html">sugar-log</a>
+                    <a href="/lib/sugar-image.html">sugar-image</a>
+                    <a href="/lib/sugar-animation.html">sugar-animation</a>
+                    <a href="/lib/sugar-video.html">sugar-video</a>
+                    <a href="/lib/sugar-colorprofile.html">sugar-colorprofile</a>
+                    <a href="/lib/sugar-ansi-parser.html">sugar-ansi-parser</a>
+                    <a href="/lib/sugar-vterm.html">sugar-vterm</a>
+                    <a href="/lib/sugar-pty.html">sugar-pty</a>
+                    <a href="/lib/sugar-focus.html">sugar-focus</a>
+                    <a href="/lib/sugar-gallery.html">sugar-gallery</a>
+                    <a href="/lib/sugar-treelist.html">sugar-treelist</a>
+                    <a href="/lib/sugar-constraints.html">sugar-constraints</a>
+                    <a href="/lib/sugar-panels.html">sugar-panels</a>
+                    <a href="/lib/sugar-overlay.html">sugar-overlay</a>
+                    <a href="/lib/sugar-navstack.html">sugar-navstack</a>
+                    <a href="/lib/sugar-dashboard.html">sugar-dashboard</a>
+                    <a href="/lib/sugar-quickpick.html">sugar-quickpick</a>
+                    <a href="/lib/sugar-input.html">sugar-input</a>
+                    <a href="/lib/sugar-fuzzy.html">sugar-fuzzy</a>
+                    <a href="/lib/sugar-flexbox.html">sugar-flexbox</a>
+                    <a href="/lib/sugar-toast.html">sugar-toast</a>
+                    <a href="/lib/sugar-datepicker.html">sugar-datepicker</a>
+                    <a href="/lib/sugar-readline.html">sugar-readline</a>
+                    <a href="/lib/sugar-table.html">sugar-table</a>
+                    <a href="/lib/sugar-diff.html">sugar-diff</a>
+                    <a href="/lib/sugar-mcp-client.html">sugar-mcp-client</a>
+                    <a href="/lib/sugar-releases.html">sugar-releases</a>
+                    <a href="/lib/sugar-ignore.html">sugar-ignore</a>
+                    <a href="/lib/sugar-serve-protocol.html">sugar-serve-protocol</a>
+                    <a href="/lib/sugar-ws-rpc.html">sugar-ws-rpc</a>
+                    <a href="/lib/sugar-jwt.html">sugar-jwt</a>
+                    <a href="/lib/sugar-codec.html">sugar-codec</a>
+                    <a href="/lib/sugar-clipboard.html">sugar-clipboard</a>
+                    <a href="/lib/sugar-testing.html">sugar-testing</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Apps <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/apps.html">All apps →</a>
+                    <a href="/lib/candy-starter.html">candy-starter</a>
+                    <a href="/lib/candy-scriptui.html">candy-scriptui</a>
+                    <a href="/lib/candy-codeshot.html">candy-codeshot</a>
+                    <a href="/lib/candy-mdview.html">candy-mdview</a>
+                    <a href="/lib/candy-ansi-inspect.html">candy-ansi-inspect</a>
+                    <a href="/lib/candy-ssh-launcher.html">candy-ssh-launcher</a>
+                    <a href="/lib/candy-kv.html">candy-kv</a>
+                    <a href="/lib/candy-mail.html">candy-mail</a>
+                    <a href="/lib/candy-git-server.html">candy-git-server</a>
+                    <a href="/lib/candy-tetris.html">candy-tetris</a>
+                    <a href="/lib/candy-files.html">candy-files</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                    <a href="/lib/candy-code-web.html">candy-code-web</a>
+                    <a href="/lib/candy-vcr.html">candy-vcr</a>
+                    <a href="/lib/candy-git.html">candy-git</a>
+                    <a href="/lib/candy-sql.html">candy-sql</a>
+                    <a href="/lib/candy-codetime.html">candy-codetime</a>
+                    <a href="/lib/candy-minesweeper.html">candy-minesweeper</a>
+                    <a href="/lib/candy-gifview.html">candy-gifview</a>
+                    <a href="/lib/candy-image.html">candy-image</a>
+                    <a href="/lib/candy-top.html">candy-top</a>
+                    <a href="/lib/candy-flappy.html">candy-flappy</a>
+                </div>
+            </li>
+            <li class="nav-item nav-item-drop-right">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Docs <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop">
+                    <a href="/#architecture">Architecture</a>
+                    <a href="/#quickstart">Quickstart</a>
+                    <a href="/compare.html">Compare</a>
+                    <a href="/GETTING-STARTED.html">Getting Started</a>
+                    <a href="/GLOSSARY.html">Glossary</a>
+                    <a href="/KEYMAPS.html">Keymaps</a>
+                    <a href="/cookbook/index.html">Cookbook</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="/#demos">Demos</a></li>
+            <li class="nav-item"><a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub <span aria-hidden="true">→</span></a></li>
+        </ul>
     </div>
 </div></nav>
+<!--nav:end-->
+
+<main id="main">
 
 <section class="section">
   <div class="container">
-    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../#libraries">← All 40 libraries</a></p>
+    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../libraries.html"><span aria-hidden="true">←</span> All 47 libraries</a></p>
 
     <div class="detail-header">
-      <img class="detail-icon" src="../img/icons/sugar-testing.png" alt="SugarTesting">
+      <img class="detail-icon" src="../img/icons/sugar-testing.png" alt="" aria-hidden="true">
       <div>
-        <h2>🍬 SugarTesting</h2>
-        <p class="detail-sub">Test harness for SugarCraft apps</p>
+        <h2><span aria-hidden="true">🍬</span> SugarTesting</h2>
+        <p class="detail-sub">Test harness for SugarCraft programs</p>
         <div class="detail-meta">
           <span class="tag-chip accent">original — no 1:1 Go counterpart</span>
           <span class="tag-chip">testing</span>
@@ -53,74 +154,136 @@
     </div>
     <p class="detail-badge" style="margin: 16px 0 0;"><a href="https://app.codecov.io/gh/detain/sugarcraft?flags%5B0%5D=sugar-testing"><img src="https://codecov.io/gh/detain/sugarcraft/branch/master/graph/badge.svg?flag=sugar-testing" alt="SugarTesting code coverage" loading="lazy"></a></p>
 
-    <p class="lede" style="margin-top: 28px;">The test harness SugarCraft pioneered: <code>ProgramSimulator</code> for driving SugarCraft apps with scripted input, <code>Assertions</code> for golden-file and cell-grid snapshots, and <code>TapeRecorder</code> for VHS demo capture.</p>
+    <nav class="doc-toc" aria-label="On this page">
+        <ul class="doc-toc-list">
+            <li class="toc-h3"><a href="#install">Install</a></li>
+            <li class="toc-h3"><a href="#quickstart">Quickstart</a></li>
+            <li class="toc-h3"><a href="#programsimulator">ProgramSimulator</a></li>
+            <li class="toc-h3"><a href="#scriptedinput">ScriptedInput</a></li>
+            <li class="toc-h3"><a href="#assertions">Assertions</a></li>
+            <li class="toc-h3"><a href="#graphics-stream-assertions">Graphics stream assertions</a></li>
+            <li class="toc-h3"><a href="#taperecorder">TapeRecorder</a></li>
+            <li class="toc-h3"><a href="#use-it-for">Use it for</a></li>
+            <li class="toc-h3"><a href="#source-demos">Source &amp; demos</a></li>
+            <li class="toc-h3"><a href="#api">API</a></li>
+        </ul>
+    </nav>
 
-    <h3 style="margin-top: 32px;">Install</h3>
-    <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-testing:@dev</code></pre>
+    <div class="docs-body">
+<p class="lede" style="margin-top: 28px;">The test harness SugarCraft pioneered: <code>ProgramSimulator</code> for driving SugarCraft apps with scripted input, <code>Assertions</code> for golden-file and cell-grid snapshots, and <code>TapeRecorder</code> for composing VHS demo scripts.</p>
 
-    <h3 style="margin-top: 32px;">Quickstart</h3>
-    <pre class="code"><code class="language-php">use SugarCraft\Testing\ProgramSimulator;
+    <h3 id="install" style="margin-top: 32px;">Install</h3>
+    <pre class="code"><code class="language-shell">composer require --dev sugarcraft/sugar-testing:@dev</code></pre>
+    <p>This is a PHPUnit test harness: it belongs in <code>require-dev</code> and must not enter runtime dependencies.</p>
+
+    <h3 id="quickstart" style="margin-top: 32px;">Quickstart</h3>
+    <p>This block runs exactly as copy-pasted — the lib's own test suite executes it as a test.</p>
+    <pre class="code"><code class="language-php">use SugarCraft\Core\Msg;
+use SugarCraft\Core\Msg\KeyMsg;
 use SugarCraft\Testing\Input\ScriptedInput;
+use SugarCraft\Testing\ProgramSimulator;
 use SugarCraft\Testing\Snapshot\Assertions;
+use SugarCraft\Testing\Snapshot\GoldenFile;
 
-// Script terminal input: keys, plus a bracketed paste decoded by sugar-core's
-// real InputReader (sanitised by default, as at runtime).
-$script = ScriptedInput::new()
-    -&gt;key('+')
-    -&gt;key('+')
-    -&gt;paste("hello\n")
-    -&gt;enter();
+// The smallest drivable counter — inline so this block is self-contained.
+// A real suite hands the simulator its own app's Model (or Program).
+$counter = new class implements \SugarCraft\Core\Model {
+    public function __construct(private int $count = 0)
+    {
+    }
 
-$sim = ProgramSimulator::for(new Counter());   // a Model or a Program
-foreach ($script-&gt;build() as $msg) {
-    $sim-&gt;send($msg);
+    public function init(): ?\Closure
+    {
+        return null;
+    }
+
+    public function update(Msg $msg): array
+    {
+        if ($msg instanceof KeyMsg &amp;&amp; $msg-&gt;rune === 'a') {
+            return [new self($this-&gt;count + 1), null];
+        }
+
+        return [$this, null];
+    }
+
+    public function view(): string
+    {
+        return 'count: ' . $this-&gt;count;
+    }
+
+    public function subscriptions(): ?\SugarCraft\Core\Subscriptions
+    {
+        return null;
+    }
+};
+
+$result = ProgramSimulator::for($counter)
+    -&gt;addMsgs(...ScriptedInput::new()-&gt;key('a')-&gt;key('q')-&gt;build())
+    -&gt;run();
+
+// Real suites COMMIT the golden file; a missing golden then fails loudly (see
+// Assertions). The guarded save() below just stands in for that first seeding.
+$golden = sys_get_temp_dir() . '/sugar-testing-quickstart.golden';
+if (GoldenFile::load($golden) === null) {
+    GoldenFile::save($golden, $result-&gt;view);
 }
-$result = $sim-&gt;run();                         // TestResult: model, view, cmds, output
 
-Assertions::assertGoldenAnsi(__DIR__ . '/fixtures/counter.golden', $result-&gt;view);
-echo "Final count: " . $result-&gt;model-&gt;count();</code></pre>
+Assertions::assertGoldenAnsi($golden, $result-&gt;view);</code></pre>
 
-    <h3 style="margin-top: 32px;">ProgramSimulator</h3>
+    <h3 id="programsimulator" style="margin-top: 32px;">ProgramSimulator</h3>
     <div class="feature-grid">
       <div class="feature"><strong>for(Model|Program)</strong><span>Factory: wrap a Program, or a bare Model in a default Program, for deterministic testing.</span></div>
       <div class="feature"><strong>send(Msg)</strong><span>Fluent message enqueue — chain multiple sends.</span></div>
       <div class="feature"><strong>withFakeCmdRunner()</strong><span>Decide the message injected for each Cmd; the real closure still runs unless you also call withRealCmdRunner(false).</span></div>
-      <div class="feature"><strong>run()</strong><span>Drain the queue, return TestResult with model/view/cmds/output. Subscription output is delivered right after the message that triggered it, none is dropped, and run() can be called again.</span></div>
+      <div class="feature"><strong>run()</strong><span>Drain the queue, return TestResult with model/view/cmds/output. Subscription output is delivered right after the message that triggered it; messages still queued when a QuitMsg/InterruptMsg halts the drain are skipped and counted in <code>droppedAfterStop</code>. run() can be called again.</span></div>
+      <div class="feature"><strong>withWindowSize() / withEnvironment() / withColorProfile()</strong><span>Arm the startup <code>WindowSizeMsg</code>/<code>EnvMsg</code>/<code>ColorProfileMsg</code> exactly as a real Program dispatches them — before <code>init()</code>. Each returns a clone.</span></div>
     </div>
 
-    <h3 style="margin-top: 32px;">ScriptedInput</h3>
+    <h3 id="scriptedinput" style="margin-top: 32px;">ScriptedInput</h3>
     <div class="feature-grid">
       <div class="feature"><strong>key() / namedKey() / enter() / arrow() / mouse() / resize() / ticks()</strong><span>Fluent builders for the messages a session produces; <code>build()</code> returns the list.</span></div>
       <div class="feature"><strong>bytes(...$reads)</strong><span>Raw terminal input parsed by sugar-core's real <code>InputReader</code>, one argument per read (split into 4096-byte reads like the runtime), with the runtime's idle recovery afterwards: a lone ESC becomes an Escape key and an unterminated paste is closed.</span></div>
       <div class="feature"><strong>paste(content)</strong><span>A bracketed paste sent through <code>bytes()</code>, so the model sees the same PasteStartMsg, PasteEndMsg, PasteMsg sequence as at runtime (longer pastes arrive in several PasteMsg chunks).</span></div>
-      <div class="feature"><strong>withSanitizePaste(bool)</strong><span>Pasted payloads are sanitised by default, as at runtime; pass <code>false</code> to deliver them verbatim. Call it before <code>bytes()</code>.</span></div>
+      <div class="feature"><strong>withSanitizePaste(bool)</strong><span>Pasted payloads are sanitized by default, as at runtime; pass <code>false</code> to deliver them verbatim. Call it before <code>bytes()</code>.</span></div>
     </div>
 
-    <h3 style="margin-top: 32px;">Assertions</h3>
+    <h3 id="assertions" style="margin-top: 32px;">Assertions</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>assertGoldenAnsi</strong><span>Byte-exact snapshot test — UPDATE_GOLDENS=1 creates a missing golden (create-only; a mismatch never rewrites).</span></div>
+      <div class="feature"><strong>assertGoldenAnsi</strong><span>Byte-exact snapshot test — set <code>SUGAR_TESTING_UPDATE_GOLDENS=1</code> (legacy alias: <code>UPDATE_GOLDENS=1</code>) to create a missing golden; creation is one-way and a mismatch never rewrites, so to re-baseline, delete the file and rerun with it set.</span></div>
       <div class="feature"><strong>assertCellGrid</strong><span>Cell-by-cell diff for Buffer-based renderers.</span></div>
       <div class="feature"><strong>assertAnsiEquals</strong><span>Byte-exact ANSI comparison with readable ESC diff.</span></div>
+      <div class="feature"><strong>assertViewIdempotent</strong><span>Render-purity check — a second <code>view()</code> must return identical bytes; catches models that mutate state while rendering. The model-unchanged leg uses a shallow clone: nested mutation by reference is out of its reach — output idempotence is the guarantee, not deep-state purity.</span></div>
     </div>
 
-    <h3 style="margin-top: 32px;">TapeRecorder</h3>
+    <h3 id="graphics-stream-assertions" style="margin-top: 32px;">Graphics stream assertions</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>to(path)</strong><span>Factory: create a tape recorder writing to the given path.</span></div>
-      <div class="feature"><strong>header()</strong><span>Write VHS header (theme, font size, width, height).</span></div>
-      <div class="feature"><strong>type() / enter() / sleep()</strong><span>Record keypresses and delays for demo playback.</span></div>
-      <div class="feature"><strong>save()</strong><span>Write the completed .tape file.</span></div>
+      <div class="feature"><strong>GraphicsAssertions</strong><span><code>assertRendersTo()</code> decodes a protocol byte stream and compares it to a pixel grid, <code>assertInlineImageDimensions()</code> checks placement and size, <code>assertProtocolRoundTrip()</code> re-encodes what it decoded, <code>renderGrid()</code> exposes the grid directly.</span></div>
+      <div class="feature"><strong>Mode::detect()</strong><span>Sniff whether a stream speaks Sixel, Kitty, or iTerm2 inline images.</span></div>
+      <div class="feature"><strong>KittyStream / SixelStream / Iterm2Stream</strong><span>Per-protocol decoders returning value objects — <code>KittyImage</code> (PNG payload, placements, z-index), sixel raster (width, height, palette, grid), iTerm2 file keys.</span></div>
+      <div class="feature"><strong>PixelGrid</strong><span>The RGBA grid behind every comparison: <code>fromRgbGrid()</code>/<code>transparent()</code> constructors, <code>uniformColor()</code> and <code>toGdImage()</code> escape hatches (ext-gd).</span></div>
+      <div class="feature"><strong>DecodeLimits</strong><span>Hard caps on hostile streams — raster cells, number digits, decompressed bytes, image pixels — enforced with <code>MalformedGraphicsException</code>.</span></div>
     </div>
 
-    <h3 style="margin-top: 40px;">Use it for</h3>
+    <h3 id="taperecorder" style="margin-top: 32px;">TapeRecorder</h3>
+    <div class="feature-grid">
+      <div class="feature"><strong>to(path)</strong><span>Factory: start a script builder whose <code>save()</code> writes the tape to the given path.</span></div>
+      <div class="feature"><strong>header()</strong><span>Write VHS header (theme, font size, width, height).</span></div>
+      <div class="feature"><strong>type() / enter() / sleep()</strong><span>Append the demo's choreography — Type/Enter/Sleep directive lines; nothing is captured from a running program and there is no playback API.</span></div>
+      <div class="feature"><strong>save()</strong><span>Write the completed .tape file.</span></div>
+      <div class="feature"><strong>keyMsgToVhs(KeyMsg)</strong><span>Static: map a decoded key message back to VHS <code>Type</code> syntax (null when unsupported), so scripted sessions turn into directives.</span></div>
+    </div>
+
+    <h3 id="use-it-for" style="margin-top: 40px;">Use it for</h3>
     <ul>
       <li><strong>Deterministic Model–Update–View testing</strong> — ProgramSimulator drives Programs without real I/O.</li>
       <li><strong>Snapshot regression testing</strong> — Golden files for ANSI output.</li>
       <li><strong>Cell-grid assertions</strong> — assertCellGrid for Buffer-based renderers.</li>
-      <li><strong>Demo capture</strong> — TapeRecorder emits VHS-compatible .tape files.</li>
-      <li><strong>Foundation for sugar-forms + sugar-forms</strong> — both build their test support on it.</li>
+      <li><strong>Inline-image protocol tests</strong> — the <code>Graphics</code> namespace decodes real kitty/sixel/iTerm2 streams to pixel grids with no terminal attached.</li>
+      <li><strong>Demo script building</strong> — TapeRecorder emits VHS-compatible .tape files; CI renders them into GIFs.</li>
+      <li><strong>Test-infra hub for 22 sibling packages</strong> — incl. sugar-forms and sugar-widgets, which build their test support on it (census: sibling composer.json require/require-dev at commit time).</li>
     </ul>
 
-    <h3 style="margin-top: 40px;">Source &amp; demos</h3>
+    <h3 id="source-demos" style="margin-top: 40px;">Source &amp; demos</h3>
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-testing">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-testing/blob/master/README.md">Full README</a></li>
@@ -128,39 +291,68 @@ echo "Final count: " . $result-&gt;model-&gt;count();</code></pre>
       <li>Original SugarCraft design — no 1:1 Go counterpart.</li>
     </ul>
 
-    <p style="margin-top: 48px;"><a href="../#quickstart" class="btn btn-primary">Try the quickstart →</a></p>
+    <p style="margin-top: 48px;"><a href="../#quickstart" class="btn btn-primary">Try the quickstart <span aria-hidden="true">→</span></a></p>
 
-    <h3 style="margin-top: 32px;">API</h3>
+    <h3 id="api" style="margin-top: 32px;">API</h3>
 <table class="api-table">
-<tr><th>Class</th><th>Method</th><th>Description</th></tr>
+<caption>sugar-testing public API — every class, method, and constant named above, verified against the shipped source.</caption>
+<thead>
+<tr><th scope="col">Class</th><th scope="col">Method</th><th scope="col">Description</th></tr>
+</thead>
+<tbody>
 <tr><td>ProgramSimulator</td><td>for(Model|Program): self</td><td>Factory: wrap a Program or a bare Model</td></tr>
-<tr><td>ProgramSimulator</td><td>send(Msg): self</td><td>Fluent message enqueue</td></tr>
-<tr><td>ProgramSimulator</td><td>withFakeCmdRunner(callable): self</td><td>Per-Cmd injected-message hook (execution unchanged)</td></tr>
+<tr><td>ProgramSimulator</td><td>send(Msg ...$msgs): self</td><td>Fluent message enqueue</td></tr>
+<tr><td>ProgramSimulator</td><td>withRealCmdRunner(bool): self</td><td>Pass false to capture Cmds without executing them (the default executes)</td></tr>
+<tr><td>ProgramSimulator</td><td>withFakeCmdRunner(\Closure $runner): self</td><td>Per-Cmd injected-message hook (execution unchanged)</td></tr>
 <tr><td>ProgramSimulator</td><td>run(): TestResult</td><td>Drain queue, return result</td></tr>
-<tr><td>ScriptedInput</td><td>new() / key() / namedKey() / enter() / paste(string) / bytes(string ...$reads) / withSanitizePaste(bool) / build()</td><td>Scripted terminal input</td></tr>
+<tr><td>ProgramSimulator</td><td>withWindowSize(int cols, int rows): self</td><td>Arm the startup WindowSizeMsg (dispatched before init(), like Program)</td></tr>
+<tr><td>ProgramSimulator</td><td>withEnvironment(array vars): self</td><td>Arm the startup EnvMsg (dispatched before init(), like Program)</td></tr>
+<tr><td>ProgramSimulator</td><td>withColorProfile(ColorProfile): self</td><td>Arm the startup ColorProfileMsg — the message color vetoes key off</td></tr>
+<tr><td>ScriptedInput</td><td>new() / key(char, shift:, ctrl:, alt:) / namedKey(KeyType, rune, shift:, ctrl:, alt:) / enter() / arrow(dir, shift:, ctrl:, alt:) / escape() / backspace() / tab() / quit() / ticks(count, seconds:, factory:) / resize(cols, rows) / mouse(button, action, x, y) / wheel(button, x, y) / push(Msg) / paste(string) / bytes(string ...$reads) / clipboard(string, selection:) / keyboardEnhancements(flags) / withSanitizePaste(bool) / build(): list&lt;Msg&gt;</td><td>Scripted terminal input — the key builders take optional modifier flags; paste payloads are sanitized by default, as at runtime</td></tr>
+<tr><td>ScriptedInput</td><td>count(): int; constants READ_SIZE, PASTE_START, PASTE_END</td><td>Queued message count; the 4096-byte read chunk size and bracketed-paste sentinels</td></tr>
 <tr><td>TestResult</td><td>model: object</td><td>Final model after all messages</td></tr>
 <tr><td>TestResult</td><td>view: string</td><td>Last view() output</td></tr>
 <tr><td>TestResult</td><td>cmds: list&lt;Closure&gt;</td><td>Captured commands</td></tr>
-<tr><td>TestResult</td><td>output: string</td><td>Raw accumulated ANSI bytes</td></tr>
+<tr><td>TestResult</td><td>output: string</td><td>Concatenated view() output across the run plus RawMsg/PrintMsg side-channel writes</td></tr>
+<tr><td>TestResult</td><td>frames: list&lt;string&gt;</td><td>Every view() render, in order</td></tr>
+<tr><td>TestResult</td><td>droppedAfterStop: int</td><td>Messages skipped when a QuitMsg/InterruptMsg ended the drain early</td></tr>
+<tr><td>TestResult</td><td>assertCmdCount(int): void / assertCmdContains(callable, ?string): void / assertNoCmds(): void</td><td>Cmd-list assertions; failure messages name how many cmds were captured</td></tr>
 <tr><td>Assertions</td><td>assertGoldenAnsi(string, string): void</td><td>Golden file snapshot assertion</td></tr>
 <tr><td>Assertions</td><td>assertCellGrid(array, Buffer): void</td><td>Cell-by-cell buffer comparison</td></tr>
 <tr><td>Assertions</td><td>assertAnsiEquals(string, string): void</td><td>Byte-exact ANSI diff</td></tr>
+<tr><td>Assertions</td><td>assertViewIdempotent(Model): void</td><td>Render-purity check — view() twice must return identical bytes</td></tr>
 <tr><td>GoldenFile</td><td>load(string): ?string</td><td>Load golden file contents</td></tr>
 <tr><td>GoldenFile</td><td>save(string, string): void</td><td>Save golden file</td></tr>
-<tr><td>TapeRecorder</td><td>to(string): self</td><td>Factory: create recorder</td></tr>
-<tr><td>TapeRecorder</td><td>header(...): self</td><td>Write VHS header</td></tr>
-<tr><td>TapeRecorder</td><td>type(string): self</td><td>Record keypress</td></tr>
-<tr><td>TapeRecorder</td><td>enter(): self</td><td>Record Enter key</td></tr>
-<tr><td>TapeRecorder</td><td>sleep(float): self</td><td>Record delay</td></tr>
+<tr><td>GoldenFile</td><td>create(string, string): void</td><td>One-time seed write; refuses an existing golden (no-clobber enforced by link semantics)</td></tr>
+<tr><td>GoldenFile</td><td>update(string, string): void</td><td>Deliberate overwrite — the re-baseline path, stated as intent</td></tr>
+<tr><td>GoldenFile</td><td>resolve(string baseDir, string relative): string</td><td>Absolute path inside baseDir/fixtures; refuses traversal out of the fixtures base</td></tr>
+<tr><td>TapeRecorder</td><td>to(string): self</td><td>Factory: start composing the tape saved to that path</td></tr>
+<tr><td>TapeRecorder</td><td>header(...): self</td><td>Emit the VHS Set directives</td></tr>
+<tr><td>TapeRecorder</td><td>type(string): self</td><td>Append a Type directive (escaped)</td></tr>
+<tr><td>TapeRecorder</td><td>enter(): self</td><td>Append an Enter directive</td></tr>
+<tr><td>TapeRecorder</td><td>sleep(float): self</td><td>Append a Sleep directive</td></tr>
 <tr><td>TapeRecorder</td><td>save(): void</td><td>Write .tape file</td></tr>
-<tr><td>ScriptedInput</td><td>new(): self</td><td>Factory: empty input builder</td></tr>
-<tr><td>ScriptedInput</td><td>key(string): self</td><td>Append character key</td></tr>
-<tr><td>ScriptedInput</td><td>enter(): self</td><td>Append Enter key</td></tr>
-<tr><td>ScriptedInput</td><td>arrow(string): self</td><td>Append arrow key</td></tr>
-<tr><td>ScriptedInput</td><td>build(): list&lt;Msg&gt;</td><td>Return message sequence</td></tr>
+<tr><td>TapeRecorder</td><td>resize(int cols, int rows): self / comment(string): self / line(string): self</td><td>Resize and #comment directives; line() appends one raw directive verbatim</td></tr>
+<tr><td>TapeRecorder</td><td>keyMsgToVhs(KeyMsg): ?string</td><td>Static: map a decoded key back to VHS Type syntax, null when unsupported</td></tr>
+<tr><td>Graphics\GraphicsAssertions</td><td>assertRendersTo(string, Mode, PixelGrid|array, int tolerance = 0, string message = ''): void</td><td>Static: decode an inline-image stream and compare it to the expected pixels</td></tr>
+<tr><td>Graphics\GraphicsAssertions</td><td>assertInlineImageDimensions(string, Mode, ?int, ?int): void / assertProtocolRoundTrip(string, Mode): void / renderGrid(string, Mode): PixelGrid</td><td>Static: dimension checks, decode/re-encode round trip, direct grid access</td></tr>
+<tr><td>Graphics\Mode</td><td>enum Sixel | Kitty | Iterm2; detect(string): self</td><td>Which inline-image protocol a byte stream speaks</td></tr>
+<tr><td>Graphics\KittyStream</td><td>decode(string): self; images(): array; image(): KittyImage; count(): int; id() / action() / cols() / rows() / png()</td><td>kitty graphics parser — one or more images carried on the stream</td></tr>
+<tr><td>Graphics\KittyImage</td><td>png(): string / cols() / rows() / action() / id() / number() / zIndex() / format() / compressed() / pixelDimensions(): array / toGdImage()</td><td>Decoded kitty image: PNG payload plus placement and encoding metadata</td></tr>
+<tr><td>Graphics\SixelStream</td><td>decode(string): self; width() / height(): int / palette(): array / grid(): PixelGrid / pixel(int, int): ?array / toGdImage()</td><td>Sixel raster decoder</td></tr>
+<tr><td>Graphics\Iterm2Stream</td><td>decode(string): self; command(): string / params(): array / payload(): string / hasPayload(): bool / png(): string / cellsWidth() / cellsHeight(): ?int / toGdImage()</td><td>iTerm2 inline-file (OSC 1337) decoder</td></tr>
+<tr><td>Graphics\PixelGrid</td><td>fromRgbGrid(array): self / transparent(int, int): self; pixel(int, int): ?array / paintedPixels(): array / uniformColor(): ?array / toGdImage()</td><td>RGBA comparison grid; toGdImage() requires ext-gd</td></tr>
+<tr><td>Graphics\DecodeLimits</td><td>MAX_RASTER_CELLS / MAX_NUMBER_DIGITS / MAX_DECOMPRESSED_BYTES / MAX_IMAGE_PIXELS; assertMaterializablePng(string, string): void</td><td>Hostile-input caps shared by the decoders; PNG materialization guard</td></tr>
+<tr><td>Graphics\MalformedGraphicsException</td><td>extends RuntimeException</td><td>Thrown by all three decoders and the limit guards on malformed or over-cap streams</td></tr>
+<tr><td>LoopPin</td><td>pinStableClock(): LoopInterface</td><td>Static: stop and replace the shared loop so arm-time deadlines compute correctly; process-wide (see README caveats)</td></tr>
+<tr><td>LoopPin</td><td>hasStaleClockRisk(LoopInterface): bool</td><td>Static: fail-closed check — StreamSelectLoop is safe; extension-backed and unknown loops are reported at risk</td></tr>
+<tr><td>TemporaryDirectoryTrait</td><td>setUpTemporaryDirectory() / tearDownTemporaryDirectory() / getTempDirSuffix()</td><td>Protected trait: a private 0700 scratch directory under the system temp dir, created in setUp and removed in tearDown</td></tr>
+</tbody>
 </table>
+    </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
     <div class="container">
@@ -176,15 +368,15 @@ echo "Final count: " . $result-&gt;model-&gt;count();</code></pre>
 </footer>
 
 <script src="../js/main.js"></script>
-<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries" aria-hidden="true">
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries and apps" aria-hidden="true">
     <div class="search-backdrop"></div>
     <div class="search-dialog">
         <div class="search-input-wrap">
             <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" aria-autocomplete="list" aria-controls="search-results">
+            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="Search libraries and apps">
             <kbd class="search-kbd">esc</kbd>
         </div>
-        <ul id="search-results" class="search-results" role="listbox"></ul>
+        <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
         <div class="search-footer">
             <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
             <span><kbd>↵</kbd> open</span>
@@ -193,5 +385,6 @@ echo "Final count: " . $result-&gt;model-&gt;count();</code></pre>
     </div>
 </div>
 <script src="../js/search.js" defer></script>
+<script src="../js/nav.js" defer></script>
 </body>
 </html>

@@ -12,36 +12,137 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sugarcraft.github.io/lib/sugar-toast.html">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <link rel="icon" type="image/png" href="../img/icons/sugar-toast.png">
 <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/search.css">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body>
 
-<nav class="nav"><div class="nav-inner">
-    <a class="brand" href="../"><span class="logo-mark"></span>SugarCraft</a>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!--nav:start-->
+<nav class="nav" aria-label="Main navigation"><div class="nav-inner">
+    <a class="brand" href="/"><span class="logo-mark" aria-label="SugarCraft logo"></span>SugarCraft</a>
     <div class="nav-links">
         <button id="search-trigger" class="search-trigger" type="button" aria-haspopup="dialog">
             <svg class="search-trigger-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <span>Search</span>
         </button>
-        <a href="../#libraries">Libraries</a>
-        <a href="../#apps">Apps</a>
-        <a href="../#demos">Demos</a>
-        <a href="../#quickstart">Quickstart</a>
-        <a href="../compare.html">Compare</a>
-        <a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub →</a>
+        <ul class="nav-items">
+            <li class="nav-item"><a href="/">Home</a></li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Libraries <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/libraries.html">All libraries →</a>
+                    <a href="/lib/sugar-core.html">sugar-core</a>
+                    <a href="/lib/sugar-style.html">sugar-style</a>
+                    <a href="/lib/sugar-cellbuffer.html">sugar-cellbuffer</a>
+                    <a href="/lib/sugar-async.html">sugar-async</a>
+                    <a href="/lib/sugar-spring.html">sugar-spring</a>
+                    <a href="/lib/sugar-mouse.html">sugar-mouse</a>
+                    <a href="/lib/sugar-widgets.html">sugar-widgets</a>
+                    <a href="/lib/sugar-charts.html">sugar-charts</a>
+                    <a href="/lib/sugar-forms.html">sugar-forms</a>
+                    <a href="/lib/sugar-markdown.html">sugar-markdown</a>
+                    <a href="/lib/sugar-cli.html">sugar-cli</a>
+                    <a href="/lib/sugar-ssh-server.html">sugar-ssh-server</a>
+                    <a href="/lib/sugar-metrics.html">sugar-metrics</a>
+                    <a href="/lib/sugar-log.html">sugar-log</a>
+                    <a href="/lib/sugar-image.html">sugar-image</a>
+                    <a href="/lib/sugar-animation.html">sugar-animation</a>
+                    <a href="/lib/sugar-video.html">sugar-video</a>
+                    <a href="/lib/sugar-colorprofile.html">sugar-colorprofile</a>
+                    <a href="/lib/sugar-ansi-parser.html">sugar-ansi-parser</a>
+                    <a href="/lib/sugar-vterm.html">sugar-vterm</a>
+                    <a href="/lib/sugar-pty.html">sugar-pty</a>
+                    <a href="/lib/sugar-focus.html">sugar-focus</a>
+                    <a href="/lib/sugar-gallery.html">sugar-gallery</a>
+                    <a href="/lib/sugar-treelist.html">sugar-treelist</a>
+                    <a href="/lib/sugar-constraints.html">sugar-constraints</a>
+                    <a href="/lib/sugar-panels.html">sugar-panels</a>
+                    <a href="/lib/sugar-overlay.html">sugar-overlay</a>
+                    <a href="/lib/sugar-navstack.html">sugar-navstack</a>
+                    <a href="/lib/sugar-dashboard.html">sugar-dashboard</a>
+                    <a href="/lib/sugar-quickpick.html">sugar-quickpick</a>
+                    <a href="/lib/sugar-input.html">sugar-input</a>
+                    <a href="/lib/sugar-fuzzy.html">sugar-fuzzy</a>
+                    <a href="/lib/sugar-flexbox.html">sugar-flexbox</a>
+                    <a href="/lib/sugar-toast.html">sugar-toast</a>
+                    <a href="/lib/sugar-datepicker.html">sugar-datepicker</a>
+                    <a href="/lib/sugar-readline.html">sugar-readline</a>
+                    <a href="/lib/sugar-table.html">sugar-table</a>
+                    <a href="/lib/sugar-diff.html">sugar-diff</a>
+                    <a href="/lib/sugar-mcp-client.html">sugar-mcp-client</a>
+                    <a href="/lib/sugar-releases.html">sugar-releases</a>
+                    <a href="/lib/sugar-ignore.html">sugar-ignore</a>
+                    <a href="/lib/sugar-serve-protocol.html">sugar-serve-protocol</a>
+                    <a href="/lib/sugar-ws-rpc.html">sugar-ws-rpc</a>
+                    <a href="/lib/sugar-jwt.html">sugar-jwt</a>
+                    <a href="/lib/sugar-codec.html">sugar-codec</a>
+                    <a href="/lib/sugar-clipboard.html">sugar-clipboard</a>
+                    <a href="/lib/sugar-testing.html">sugar-testing</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Apps <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop nav-drop-wide">
+                    <a class="nav-drop-all" href="/apps.html">All apps →</a>
+                    <a href="/lib/candy-starter.html">candy-starter</a>
+                    <a href="/lib/candy-scriptui.html">candy-scriptui</a>
+                    <a href="/lib/candy-codeshot.html">candy-codeshot</a>
+                    <a href="/lib/candy-mdview.html">candy-mdview</a>
+                    <a href="/lib/candy-ansi-inspect.html">candy-ansi-inspect</a>
+                    <a href="/lib/candy-ssh-launcher.html">candy-ssh-launcher</a>
+                    <a href="/lib/candy-kv.html">candy-kv</a>
+                    <a href="/lib/candy-mail.html">candy-mail</a>
+                    <a href="/lib/candy-git-server.html">candy-git-server</a>
+                    <a href="/lib/candy-tetris.html">candy-tetris</a>
+                    <a href="/lib/candy-files.html">candy-files</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                    <a href="/lib/candy-code-web.html">candy-code-web</a>
+                    <a href="/lib/candy-vcr.html">candy-vcr</a>
+                    <a href="/lib/candy-git.html">candy-git</a>
+                    <a href="/lib/candy-sql.html">candy-sql</a>
+                    <a href="/lib/candy-codetime.html">candy-codetime</a>
+                    <a href="/lib/candy-minesweeper.html">candy-minesweeper</a>
+                    <a href="/lib/candy-gifview.html">candy-gifview</a>
+                    <a href="/lib/candy-image.html">candy-image</a>
+                    <a href="/lib/candy-top.html">candy-top</a>
+                    <a href="/lib/candy-flappy.html">candy-flappy</a>
+                </div>
+            </li>
+            <li class="nav-item nav-item-drop-right">
+                <button class="nav-drop-toggle" type="button" aria-haspopup="true" aria-expanded="false">Docs <span class="nav-caret" aria-hidden="true">▾</span></button>
+                <div class="nav-drop">
+                    <a href="/#architecture">Architecture</a>
+                    <a href="/#quickstart">Quickstart</a>
+                    <a href="/compare.html">Compare</a>
+                    <a href="/GETTING-STARTED.html">Getting Started</a>
+                    <a href="/GLOSSARY.html">Glossary</a>
+                    <a href="/KEYMAPS.html">Keymaps</a>
+                    <a href="/cookbook/index.html">Cookbook</a>
+                    <a href="/lib/candy-code.html">candy-code</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="/#demos">Demos</a></li>
+            <li class="nav-item"><a href="https://github.com/sugarcraft" class="btn btn-ghost">GitHub <span aria-hidden="true">→</span></a></li>
+        </ul>
     </div>
 </div></nav>
+<!--nav:end-->
+
+<main id="main">
 
 <section class="section">
   <div class="container">
-    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../#libraries">← All 40 libraries</a></p>
+    <p style="color: var(--ink-2); margin: 0 0 16px 0;"><a href="../libraries.html"><span aria-hidden="true">←</span> All 47 libraries</a></p>
 
     <div class="detail-header">
-      <img class="detail-icon" src="../img/icons/sugar-toast.png" alt="SugarToast">
+      <img class="detail-icon" src="../img/icons/sugar-toast.png" alt="" aria-hidden="true">
       <div>
-        <h2>🔔 SugarToast</h2>
+        <h2><span aria-hidden="true">🔔</span> SugarToast</h2>
         <p class="detail-sub">Floating notification overlays</p>
         <div class="detail-meta">
           <span class="tag-chip accent">inspired by <a href="https://github.com/DaltonSW/bubbleup" style="color: inherit;">DaltonSW/bubbleup</a></span>
@@ -51,17 +152,32 @@
     </div>
     <p class="detail-badge" style="margin: 16px 0 0;"><a href="https://app.codecov.io/gh/detain/sugarcraft?flags%5B0%5D=sugar-toast"><img src="https://codecov.io/gh/detain/sugarcraft/branch/master/graph/badge.svg?flag=sugar-toast" alt="SugarToast code coverage" loading="lazy"></a></p>
 
-    <p class="lede" style="margin-top: 28px;">Non-blocking floating notifications at 9 screen positions. Info, Success, Warning, Error types. Auto-dismiss, an Escape-dismiss preference flag for hosts, and stacked multi-toast support.</p>
+    <nav class="doc-toc" aria-label="On this page">
+        <ul class="doc-toc-list">
+            <li class="toc-h3"><a href="#install">Install</a></li>
+            <li class="toc-h3"><a href="#quickstart">Quickstart</a></li>
+            <li class="toc-h3"><a href="#what-s-in-the-box">What&#039;s in the box</a></li>
+            <li class="toc-h3"><a href="#source-demos">Source &amp; demos</a></li>
+            <li class="toc-h3"><a href="#api">API</a></li>
+            <li class="toc-h3"><a href="#internationalization">Internationalization</a></li>
+            <li class="toc-h2"><a href="#demos">Demos.</a></li>
+            <li class="toc-h3"><a href="#types-demo">Types demo</a></li>
+            <li class="toc-h3"><a href="#basic-toast">Basic toast</a></li>
+        </ul>
+    </nav>
 
-    <h3 style="margin-top: 32px;">Install</h3>
+    <div class="docs-body">
+<p class="lede" style="margin-top: 28px;">Non-blocking floating notifications at 9 screen positions. Error, Warning, Info, Success types. Auto-dismiss, an Escape-dismiss preference flag for hosts, and stacked multi-toast support. Severity never rides color alone: each type carries a distinct symbol, <code>withAccessibleText()</code> adds the plain-text word, and the <code>REDUCE_MOTION</code>/<code>NO_COLOR</code> environment gates drop blink and color bytes while those text channels keep rendering.</p>
+
+    <h3 id="install" style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-toast</code></pre>
 
-    <h3 style="margin-top: 32px;">Quickstart</h3>
-    <pre class="code"><code class="language-php">use SugarCraft\Toast\{Toast, ToastType, Position};
+    <h3 id="quickstart" style="margin-top: 32px;">Quickstart</h3>
+    <pre class="code"><code class="language-php">use SugarCraft\Toast\{Position, Toast, ToastType};
 
 $toast = Toast::new(50)  // max width 50
-    -&gt;withPosition(Position::MiddleRight)
-    -&gt;withAllowEscToClose(true);
+    -&gt;withPosition(Position::TopRight)
+    -&gt;withDuration(10.0);  // seconds
 
 $toast = $toast-&gt;alert(ToastType::Success, 'File saved!');
 $toast = $toast-&gt;alert(ToastType::Error, 'Connection failed');
@@ -69,21 +185,23 @@ $toast = $toast-&gt;alert(ToastType::Error, 'Connection failed');
 $bg = str_repeat("background content\n", 20);
 echo $toast-&gt;view($bg);</code></pre>
 
-    <h3 style="margin-top: 32px;">What's in the box</h3>
+    <h3 id="what-s-in-the-box" style="margin-top: 32px;">What's in the box</h3>
     <div class="feature-grid">
-      <div class="feature"><strong>Four types</strong><span>Info, Success, Warning, Error — each with a distinct symbol and color.</span></div>
-            <div class="feature"><strong>Positions</strong><span>9 positions: TopLeft, TopCenter, TopRight, MiddleLeft, MiddleCenter, MiddleRight, BottomLeft, BottomCenter, BottomRight.</span></div>
-            <div class="feature"><strong>Auto-dismiss</strong><span>Configurable duration. Passing <code>null</code> $expiresAt at the alert()/progressToast() doors means &quot;use the configured duration&quot; — persistence is reached by keeping the toast duration unset or through the explicit sentinel (<code>withoutExpiry()</code>/<code>cancelAlert()</code>).</span></div>
-            <div class="feature"><strong>Symbol sets</strong><span>NerdFont, Unicode, or Ascii.</span></div>
+      <div class="feature"><strong>Four types</strong><span>Error, Warning, Info, Success — severity carried by icon + color; add <code>withAccessibleText()</code> for a plain-text severity word (box shape and border glyphs are the same across types, so color is never the sole carrier).</span></div>
+            <div class="feature"><strong>Positions</strong><span>9 positions: TopLeft, TopCenter, TopRight, BottomLeft, BottomCenter, BottomRight, MiddleLeft, MiddleCenter, MiddleRight.</span></div>
+            <div class="feature"><strong>Auto-dismiss</strong><span>Configurable duration. Passing <code>null</code> $expiresAt at the alert()/progressToast() doors means &quot;use the configured duration&quot; — persistence is reached by keeping the toast duration unset or through the explicit sentinel (<code>withCancelledExpiry()</code>, deprecated alias <code>withoutExpiry()</code>, or <code>cancelAlert()</code>).</span></div>
+            <div class="feature"><strong>Symbol sets</strong><span>NerdFont, Unicode, or Ascii — Ascii is plain text end to end (+ - | borders, # . bar).</span></div>
             <div class="feature"><strong>Overflow control</strong><span>DropOldest, DropNewest, or Enqueue when maxConcurrent is exceeded.</span></div>
-            <div class="feature"><strong>Progress toasts</strong><span>Inline progress bar (0–100%) beneath the message body.</span></div>
+            <div class="feature"><strong>Progress toasts</strong><span>Inline progress bar beneath the message body — by default the bar speaks in glyph and color; the numeric percentage (0–100%) prints only under <code>withAccessibleText()</code>.</span></div>
+            <div class="feature"><strong>Accessible text mode</strong><span><code>withAccessibleText()</code> names the severity in words and prints progress percentages — a text channel beside the frame's color/glyph language (WCAG 1.4.1) — recommended for any host whose output may be read as plain text (screen readers, copy-paste, log extraction). Default off keeps every frame byte-identical.</span></div>
+            <div class="feature"><strong>Accessibility environment variables</strong><span><code>REDUCE_MOTION</code>/<code>PREFERS_REDUCED_MOTION</code> drop blink; <code>NO_COLOR</code>/<code>CLICOLOR=0</code> drop all color bytes (renderer palette, custom alert colors, inline message SGR); <code>CLICOLOR_FORCE</code> overrides. The gates are deliberately not spec-literal: a literal <code>NO_COLOR=0</code> counts as unset (suppression off) and <code>CLICOLOR</code> must read exactly <code>0</code> to drop color; the divergence law lives in the color-decision docblock. Environment-only checks — sugar-toast composites for its host and never probes a TTY itself.</span></div>
             <div class="feature"><strong>Action buttons</strong><span>[Label] buttons with closure callbacks; their frame cells are exported by <code>actionRects()</code>/<code>actionAt()</code> for host-side mouse and keyboard dispatch.</span></div>
-            <div class="feature"><strong>History log</strong><span>Cumulative immutable record of dismissed and overflow-evicted alerts via <code>history()</code>; <code>clear()</code> never resets it.</span></div>
-            <div class="feature"><strong>Styled alerts</strong><span>Per-alert background, foreground, and border colour overrides via Color.</span></div>
+            <div class="feature"><strong>History log</strong><span>Cumulative immutable record of dismissed, overflow-evicted and refused (DropNewest) alerts via <code>history()</code>; <code>clear()</code> never resets it.</span></div>
+            <div class="feature"><strong>Styled alerts</strong><span>Per-alert background, foreground, and border color overrides via Color.</span></div>
 
     </div>
 
-    <h3 style="margin-top: 40px;">Source &amp; demos</h3>
+    <h3 id="source-demos" style="margin-top: 40px;">Source &amp; demos</h3>
     <ul>
       <li><a href="https://github.com/sugarcraft/sugar-toast">Source on GitHub</a></li>
       <li><a href="https://github.com/sugarcraft/sugar-toast/blob/master/README.md">Full README</a></li>
@@ -93,91 +211,119 @@ echo $toast-&gt;view($bg);</code></pre>
 
     <p style="margin-top: 48px;"><a href="../#quickstart" class="btn btn-primary">Try the quickstart →</a></p>
 
-    <h3 style="margin-top: 32px;">API</h3>
+    <h3 id="api" style="margin-top: 32px;">API</h3>
 <table class="api-table">
 <tr><th>Class</th><th>Method</th><th>Description</th></tr>
 <tr><td>Toast</td><td>new(int $maxWidth = 50)</td><td>Factory — max width in cells</td></tr>
 <tr><td>Toast</td><td>withPosition(Position)</td><td>Set screen position (9 positions)</td></tr>
-<tr><td>Toast</td><td>withDuration(?float $seconds)</td><td>Auto-dismiss after N seconds (null = no expiry is armed — alerts persist unless an explicit expiry is given)</td></tr>
+<tr><td>Toast</td><td>withDuration(?float $seconds)</td><td>Auto-dismiss after N seconds (null = no expiry is armed — alerts persist unless an explicit expiry is given; NAN/INF and values &lt;= 0 throw, the fail-fast door matching withMaxConcurrent)</td></tr>
 <tr><td>Toast</td><td>withAllowEscToClose(bool)</td><td>Set the Escape-dismiss preference flag (the renderer handles no input; the host reads it)</td></tr>
-<tr><td>Toast</td><td>withMaxWidth(int)</td><td>Set maximum alert width in cells</td></tr>
-<tr><td>Toast</td><td>withMinWidth(int)</td><td>Set minimum alert width in cells</td></tr>
-<tr><td>Toast</td><td>withSymbolSet(SymbolSet)</td><td>NerdFont, Unicode, or Ascii symbol sets</td></tr>
+<tr><td>Toast</td><td>withMaxWidth(int)</td><td>Set maximum alert width in cells; &lt;= 0 throws (positive cells are the cap; a non-positive width would floor silently to an unreadable 1-cell box)</td></tr>
+<tr><td>Toast</td><td>withMinWidth(int)</td><td>Minimum alert width in cells — a master switch: <code>0</code> is the FIXED-WIDTH sentinel (box holds its full width cap), any positive value engages fit-content between the floor and maxWidth; only negative throws</td></tr>
+<tr><td>Toast</td><td>withSymbolSet(SymbolSet)</td><td>Glyph set — Ascii also swaps the borders to + - | and the progress bar to # .</td></tr>
 <tr><td>Toast</td><td>withMaxConcurrent(?int)</td><td>Cap concurrent alerts (<code>null</code> = unlimited; values &lt; 1 throw)</td></tr>
 <tr><td>Toast</td><td>withOverflow(Overflow)</td><td>Strategy when cap exceeded: DropOldest, DropNewest, Enqueue</td></tr>
+<tr><td>Toast</td><td>withHostZoneCarry(bool $on = true)</td><td>Carry the host's U+E000..U+E001 zone markers through the composite: on (default) keeps every open marker paired (chrome shows holes where a marker was restored); off restores full chrome at the cost of the zone spans</td></tr>
 <tr><td>Toast</td><td>withHistoryLimit(?int $n)</td><td>Cap history log, oldest evicted first (default 100; <code>null</code> = unbounded)</td></tr>
-<tr><td>Toast</td><td>alert(ToastType|string, string, ?float $expiresAt = null, ?array $actions = null, ?string $id = null)</td><td>Add alert; string type = case-insensitive lookup; $expiresAt is an absolute epoch (duration-shaped values throw); <code>null</code> inherits the configured duration; an $id re-queue updates the live alert in place</td></tr>
-<tr><td>Toast</td><td>progressToast(ToastType|string, string, float $progress, ?float $expiresAt = null, ?array $actions = null, ?string $id = null)</td><td>Add alert with progress bar (finite 0.0–1.0; out-of-range clamps, NAN/INF throw); same expiry semantics as alert(); re-calling with the same $id advances one box instead of appending</td></tr>
+<tr><td>Toast</td><td>alert(ToastType|string, string, ?float $expiresAt = null, ?array $actions = null, ?string $id = null, ?float $ttlSeconds = null)</td><td>Add alert; string type = case-insensitive lookup; $expiresAt is an absolute epoch (duration-shaped and non-finite NAN/INF values throw); <code>null</code> inherits the configured duration; $ttlSeconds is a relative lifetime resolved at this door, mutually exclusive with $expiresAt; an $id re-queue updates the live alert in place</td></tr>
+<tr><td>Toast</td><td>progressToast(ToastType|string, string, float $progress, ?float $expiresAt = null, ?array $actions = null, ?string $id = null, ?float $ttlSeconds = null)</td><td>Add alert with progress bar (finite 0.0–1.0; out-of-range clamps, NAN/INF throw); same expiry and $ttlSeconds semantics as alert(); re-calling with the same $id advances one box instead of appending</td></tr>
 <tr><td>Toast</td><td>push(Alert $alert)</td><td>Enqueue a pre-built Alert (styled/actioned)</td></tr>
 <tr><td>Toast</td><td>cancelAlert(int $index)</td><td>Make a queued alert persistent (never auto-dismisses); $index addresses the <code>activeAlerts()</code> order</td></tr>
-<tr><td>Toast</td><td>extendAlert(int $index, float $additionalSeconds) / extendAll(float)</td><td>Push one (in <code>activeAlerts()</code> order) / every expiring alert's expiry later</td></tr>
+<tr><td>Toast</td><td>extendAlert(int $index, float $additionalSeconds) / extendAll(float)</td><td>Re-arm one (in <code>activeAlerts()</code> order) / every expiring alert's timer to <code>$additionalSeconds</code> from now — a reset, not a push-back</td></tr>
 <tr><td>Toast</td><td>allowEscToClose(): bool</td><td>Read the Escape-dismiss preference flag</td></tr>
-<tr><td>Toast</td><td>error(string), warning(string), info(string), success(string)</td><td>Convenience alert helpers</td></tr>
+<tr><td>Toast</td><td>error(string, ?float $expiresAt = null, ?array $actions = null, ?string $id = null, ?float $ttlSeconds = null), warning(same tail), info(same tail), success(same tail)</td><td>Convenience alert helpers — each carries the full alert() tail (message plus $expiresAt/$actions/$id/$ttlSeconds), delegated verbatim</td></tr>
 <tr><td>Toast</td><td>hasActiveAlert(): bool</td><td>Returns true if non-expired alerts are queued</td></tr>
 <tr><td>Toast</td><td>dismiss(), clear(), pruneExpired()</td><td>Manage alert lifecycle; <code>dismiss()</code> files EVERY queued alert (expired included) into history, <code>clear()</code> drops without recording, <code>pruneExpired()</code> is silent</td></tr>
-<tr><td>Toast</td><td>history(): list&lt;Alert&gt;</td><td>Return all recorded alerts — dismissed AND overflow-evicted; cumulative, <code>clear()</code> never resets it</td></tr>
-<tr><td>Toast</td><td>view(string $background, int $w = 80, int $h = 24): string</td><td>Composite the toast layer over the background frame; dimensions outside 1..10000 throw; content that cannot fit ellipsizes instead of vanishing</td></tr>
+<tr><td>Toast</td><td>history(): list&lt;Alert&gt;</td><td>Return all recorded alerts — dismissed, DropOldest evictees AND DropNewest refusals; cumulative, <code>clear()</code> never resets it</td></tr>
+<tr><td>Toast</td><td>view(string $background, int $viewportWidth = 80, int $viewportHeight = 24): string</td><td>Composite the toast layer over the background frame; both dimensions must lie in <code>1..Toast::MAX_VIEWPORT_DIMENSION</code> (4 096 per dimension) and fit <code>Toast::MAX_VIEWPORT_CELLS</code> (a 1 000 000-cell product cap) or an <code>InvalidArgumentException</code> is thrown before any allocation; content that cannot fit ellipsizes instead of vanishing</td></tr>
 <tr><td>Alert</td><td>new(ToastType $type, ?string $message = null, ?float $expiresAt = null, ?float $progress = null, array $actions = [], ?Color $backgroundColor = null, ?Color $foregroundColor = null, ?Color $borderColor = null, bool $persistent = false, ?string $id = null)</td><td>Factory mirroring the constructor</td></tr>
+<tr><td>Alert</td><td>$type: ToastType</td><td>Severity — drives icon, palette and the accessible label (public readonly)</td></tr>
+<tr><td>Alert</td><td>$message: ?string</td><td>User-visible message text (<code>null</code> renders as empty)</td></tr>
+<tr><td>Alert</td><td>$expiresAt: ?float</td><td>Absolute seconds-since-epoch instant the alert stops rendering; <code>null</code> means INHERIT — the queueing doors arm the configured <code>withDuration()</code> timer when one is set. Never-expiring is the <code>$persistent</code> sentinel, not <code>null</code> alone</td></tr>
+<tr><td>Alert</td><td>$progress: ?float</td><td>Progress 0.0–1.0 (non-finite throws; the constructor stores the value as given — <code>withProgress()</code> clamps on attach and render clamps again); <code>null</code> = no progress bar</td></tr>
+<tr><td>Alert</td><td>$actions: list&lt;Action&gt;</td><td>Clickable action buttons</td></tr>
+<tr><td>Alert</td><td>$backgroundColor: ?Color</td><td>Box background fill (<code>null</code> = no fill, plain render)</td></tr>
+<tr><td>Alert</td><td>$foregroundColor: ?Color</td><td>Message-text color (<code>null</code> = terminal default)</td></tr>
+<tr><td>Alert</td><td>$borderColor: ?Color</td><td>Box-glyph (border) color (<code>null</code> = terminal default)</td></tr>
+<tr><td>Alert</td><td>$persistent: bool</td><td>Explicit never-expire sentinel: the queueing doors skip duration inheritance while it is set, and <code>isExpired()</code> short-circuits on it — a companion <code>$expiresAt</code> accepted alongside is stored but unread while persistence stands</td></tr>
+<tr><td>Alert</td><td>$id: ?string</td><td>Stable identity for update-in-place: re-queuing an alert with the same id through <code>alert()</code>/<code>progressToast()</code>/<code>push()</code> REPLACES the live alert at its queue position instead of appending a second box; <code>null</code> = anonymous, always appends</td></tr>
 <tr><td>Alert</td><td>withProgress(float)</td><td>Attach progress bar (finite 0.0–1.0; out-of-range clamps, NAN/INF throw)</td></tr>
 <tr><td>Alert</td><td>withActions(list&lt;Action&gt;)</td><td>Attach action buttons</td></tr>
 <tr><td>Alert</td><td>isExpired(): bool</td><td>Check expiry</td></tr>
 <tr><td>Alert</td><td>withExpiry(float $duration)</td><td>Set expiry from now</td></tr>
-<tr><td>Alert</td><td>withoutExpiry() / withCancelledExpiry()</td><td>Make the alert persistent (never auto-dismisses)</td></tr>
-<tr><td>Alert</td><td>withExtendedExpiry(float)</td><td>Move the expiry later by N seconds</td></tr>
-<tr><td>Alert</td><td>withBackgroundColor(?Color) / withForegroundColor(?Color) / withBorderColor(?Color)</td><td>Per-alert colour overrides (<code>null</code> = type default)</td></tr>
+<tr><td>Alert</td><td>withoutExpiry() / withCancelledExpiry()</td><td>Make the alert persistent (never auto-dismisses) — withCancelledExpiry() is the canonical door, withoutExpiry() is a DEPRECATED forwarder kept working until 2.x</td></tr>
+<tr><td>Alert</td><td>withExtendedExpiry(float)</td><td>Reset the expiry to N seconds from NOW</td></tr>
+<tr><td>Alert</td><td>withBackgroundColor(?Color) / withForegroundColor(?Color) / withBorderColor(?Color)</td><td>Per-alert color overrides — <code>null</code> is unstyled (no fill / terminal default), not the type color; the type's color reaches only the icon</td></tr>
 <tr><td>Action</td><td>new(string $label, \Closure(): void $callback)</td><td>Factory</td></tr>
-<tr><td>Action</td><td>$label: non-empty-string</td><td>User-visible button label (readonly; normalised at construction — inline SGR kept, other control/escape constructs stripped, printable-empty refused)</td></tr>
+<tr><td>Action</td><td>$label: non-empty-string</td><td>User-visible button label (readonly; normalized at construction — inline SGR kept, other control/escape constructs stripped, printable-empty refused)</td></tr>
 <tr><td>Action</td><td>$callback: \Closure(): void</td><td>Invoked when action is triggered (readonly)</td></tr>
+<tr><td>Toast</td><td>withTypeRegistry(?AlertTypeRegistry): self</td><td>Register custom alert types; string types resolve registry-first, then the built-ins</td></tr>
+<tr><td>AlertTypeRegistry</td><td>new(): self / with(AlertTypeDefinition): self / resolve(string $key): ?AlertTypeDefinition / keys(): list&lt;string&gt;</td><td>Immutable registry of custom types (bubbleup RegisterNewAlertType, as a value)</td></tr>
+<tr><td>AlertTypeDefinition</td><td>new(string $key, string $prefix, ?Color $color = null, ToastType $base = Info, ?string $label = null, ?string $asciiPrefix = null): self</td><td>Custom type: key, header glyph/prefix, icon colour, base severity; validated at construction</td></tr>
+<tr><td>HistoryLog</td><td>new(array $entries = []): self</td><td>Factory mirroring the sibling ::new()s; seeds a log from a list&lt;Alert&gt; (garbage throws, same fail-fast door)</td></tr>
 <tr><td>HistoryLog</td><td>push(Alert, ?int $limit = null): self</td><td>Append alert (evicting oldest past $limit), return new immutable log</td></tr>
 <tr><td>HistoryLog</td><td>all(): list&lt;Alert&gt;</td><td>Return all recorded alerts</td></tr>
 <tr><td>HistoryLog</td><td>count(): int</td><td>Number of recorded entries</td></tr>
 <tr><td>Toast</td><td>activeAlerts(): list&lt;Alert&gt;</td><td>The live queue exactly as view() sees it (expired filtered)</td></tr>
 <tr><td>Toast</td><td>removeAlert(string $id): self</td><td>Retire the queued alert with this id, unrecorded</td></tr>
-<tr><td>Toast</td><td>actionRects(string $background = '', int $viewportWidth = 80, int $viewportHeight = 24): list&lt;array{action,alert,alertIndex,actionIndex,row,col,width}&gt;</td><td>Absolute frame cells of every painted button</td></tr>
-<tr><td>Toast</td><td>actionAt(int $col, int $row, string $background = '', int $viewportWidth = 80, int $viewportHeight = 24): ?Action</td><td>Which Action covers a frame position (first match in queue order)</td></tr>
-<tr><td>Toast</td><td>nextExpiry(): ?float / secondsUntilNextExpiry(): ?float</td><td>Absolute epoch / seconds of the soonest live expiry (null when none)</td></tr>
-<tr><td>Toast</td><td>withAccessibleText(bool $on = true) / accessibleText(): bool</td><td>Opt-in plain-text severity word + progress percentages beside the colour/glyph channel</td></tr>
-<tr><td>ToastType</td><td>Info, Success, Warning, Error</td><td>Toast type constants</td></tr>
-<tr><td>ToastType</td><td>label() / icon(SymbolSet) / nerdIcon() / unicodeIcon() / asciiPrefix() / color()</td><td>Translated label via Lang::t() (i18n-aware); per-set glyphs and the default ANSI colour</td></tr>
-<tr><td>Position</td><td>xOffset(int $alertWidth, int $viewportWidth): int / yOffset(int $alertHeight, int $frameHeight, int $stackedBefore = 0): int</td><td>Placement maths — xOffset can go negative when the box outgrows the viewport (view() clamps to 0)</td></tr>
-<tr><td>Position</td><td>TopLeft, TopCenter, TopRight, MiddleLeft, MiddleCenter, MiddleRight, BottomLeft, BottomCenter, BottomRight</td><td>9 screen positions</td></tr>
-<tr><td>Overflow</td><td>DropOldest, DropNewest, Enqueue</td><td>Overflow strategy when maxConcurrent is exceeded</td></tr>
-<tr><td>SymbolSet</td><td>NerdFont, Unicode, Ascii</td><td>Symbol set for alert icons</td></tr>
-<tr><td>Lang</td><td>t(key, params)</td><td>Translate a string: 'dismiss', 'count', 'type.*'</td></tr>
+<tr><td>Toast</td><td>actionRects(?string $background = null, ?int $viewportWidth = null, ?int $viewportHeight = null): list&lt;array{action,alert,alertIndex,actionIndex,row,col,width,fold}&gt;</td><td>Absolute frame cells of every painted button in the frame on screen — omitted arguments read the last <code>view()</code>'s memo; arguments differing from it throw <code>LogicException</code> instead of silently describing another frame. The expandable <code>[+N more]</code> fold row appears as one extra rect with a non-zero <code>fold</code> (hidden-button count)</td></tr>
+<tr><td>Toast</td><td>frame(?string $background = null, ?int $viewportWidth = null, ?int $viewportHeight = null): ?ToastFrame</td><td>The rendered frame as a value: composed <code>rows</code>, top-box <code>x</code>/<code>y</code>, <code>actionRects()</code>, <code>actionAt()</code>, <code>boxRows()</code>; null when nothing renders</td></tr>
+<tr><td>Toast</td><td>actionAt(int $col, int $row, ?string $background = null, ?int $viewportWidth = null, ?int $viewportHeight = null): ?Action</td><td>Which Action covers a position of the frame on screen — omitted args read the last render, mismatched args throw (see actionRects); where boxes share rows, the top-most (newest) one wins</td></tr>
+<tr><td>Toast</td><td>withActionsExpanded(int $alertIndex, bool $on = true): self</td><td>Expand (or collapse) one alert's [+N more] action fold — activeAlerts() index; out of range is a no-op</td></tr>
+<tr><td>Toast</td><td>expandAt(int $col, int $row, ?string $background = null, ?int $viewportWidth = null, ?int $viewportHeight = null): ?Toast</td><td>Mouse door for the fold: the Toast with that alert expanded when the cell is a [+N more] row, else null</td></tr>
+<tr><td>ToastFrame</td><td>foldAt(int $col, int $row): ?int</td><td>activeAlerts() index whose fold row covers the cell, or null</td></tr>
+<tr><td>ToastFrame</td><td>boxRows(): list&lt;string&gt;</td><td>The composed frame as lines (no trailing-newline artifact) — the full viewport-sized frame; <code>placeAt()</code> yields the box rectangle alone</td></tr>
+<tr><td>ToastFrame</td><td>placeAt(int $col, int $row): ToastFrame</td><td>Re-anchor the painted boxes at a host-chosen cell (inset): rows become the boxes' bounding rectangle only, with origin and every hit rect translated</td></tr>
+<tr><td>Toast</td><td>nextExpiry(): ?float / secondsUntilNextExpiry(): ?float</td><td>Absolute epoch / seconds until the soonest expiry among queued alerts that carry one (null when none). The scan reads the raw queue, so the instant may be in the PAST (an alert already due but not yet pruned); persistent alerts never appear.</td></tr>
+<tr><td>Toast</td><td>withAccessibleText(bool $on = true) / accessibleText(): bool</td><td>Opt-in plain-text severity word + progress percentages beside the color/glyph channel</td></tr>
+<tr><td>ToastType</td><td>Error, Warning, Info, Success</td><td>PHP enum cases — toast severity types</td></tr>
+<tr><td>ToastType</td><td>label() / icon(SymbolSet) / nerdIcon() / unicodeIcon() / asciiPrefix() / color()</td><td>Translated label via Lang::t() (i18n-aware); per-set glyphs and the default ANSI color</td></tr>
+<tr><td>Position</td><td>xOffset(int $alertWidth, int $viewportWidth): int / yOffset(int $alertHeight, int $viewportHeight, int $stackedHeightBefore = 0): int</td><td>Placement maths — xOffset can go negative when the box outgrows the viewport (view() clamps to 0); xOffsetClamped() is the floored form</td></tr>
+<tr><td>Position</td><td>xOffsetClamped(int $alertWidth, int $viewportWidth): int</td><td>xOffset() floored at column 0 — the exact column view() paints at</td></tr>
+<tr><td>Position</td><td>TopLeft, TopCenter, TopRight, BottomLeft, BottomCenter, BottomRight, MiddleLeft, MiddleCenter, MiddleRight</td><td>PHP enum cases — the 9 screen positions</td></tr>
+<tr><td>Overflow</td><td>DropOldest, DropNewest, Enqueue</td><td>PHP enum cases — strategy when maxConcurrent is exceeded</td></tr>
+<tr><td>SymbolSet</td><td>NerdFont, Unicode, Ascii</td><td>PHP enum cases — symbol set for alert icons</td></tr>
+<tr><td>Lang</td><td>t(key, params)</td><td>Translate a string: 'dismiss', 'count', 'more', 'truncated', 'hidden', 'type.*'. The library itself renders the <code>type.*</code> labels (via <code>ToastType::label()</code>) and the <code>more</code>/<code>truncated</code> fold markers; <code>dismiss</code>/<code>count</code> are convenience strings for host UI and are never emitted by <code>view()</code>.</td></tr>
 </table>
-    <p>Per-alert render size is bounded too: <code>Toast::MAX_MESSAGE_CELLS</code> truncates over-long messages with a visible marker and <code>Toast::MAX_ACTIONS_PER_ALERT</code> folds surplus buttons into a &quot;[+N more]&quot; row — the full text and action list still ride the Alert into history.</p>
+    <p>Per-alert render size is bounded too: <code>Toast::MAX_MESSAGE_CELLS</code> truncates over-long messages with a visible marker and <code>Toast::MAX_ACTIONS_PER_ALERT</code> folds surplus buttons into an expandable &quot;[+N more]&quot; row (<code>expandAt()</code>) — the full text and action list still ride the Alert into history.</p>
+    <p><strong>Trust boundary.</strong> In a TUI the terminal is a sink: alert text is composited through the cell grid, so raw ESC/OSC/BEL payloads in a message never reach the output stream — only SGR the renderer itself builds does. Inline SGR in a message is honored as styling, so sanitize attacker-authored text (<code>Sanitize::untrusted()</code>) before enqueueing. sugar-mouse PUA zone markers (U+E000/U+E001) in toast text pass through as ordinary glyphs — hosts parsing marked frames must sweep with <code>Sanitize::untrustedForMarkedFrames()</code>; the host's own markers on a marked background frame, and its OSC-8 link runs on rows the toast does not cover, survive compositing. Full contract: <code>docs/TRUST-BOUNDARY.md</code> §1.</p>
 
-    <h3 style="margin-top: 32px;">Internationalization</h3>
-    <p>User-facing strings use <code>SugarCraft\Toast\Lang::t()</code>. All keys are in <code>lang/en.php</code> under the <code>toast</code> namespace.</p>
+    <h3 id="internationalization" style="margin-top: 32px;">Internationalization</h3>
+    <p>Every user-facing string the renderer emits (type labels, the +N more fold, the truncation marker) uses <code>SugarCraft\Toast\Lang::t()</code>. All keys live as bare entries in <code>lang/en.php</code>; the <code>toast</code> lookup namespace is baked into <code>src/Lang.php</code>, not a nesting level inside the arrays.</p>
     <table class="api-table">
 <tr><th>Key</th><th>Default</th><th>Parameters</th></tr>
 <tr><td>type.info / type.warning / type.error / type.success</td><td>Info / Warning / Error / Success</td><td>—</td></tr>
 <tr><td>dismiss</td><td>Press any key to dismiss</td><td>—</td></tr>
 <tr><td>count</td><td>{count} notification(s)</td><td>{count}</td></tr>
+<tr><td>more</td><td>+{count} more</td><td>{count}</td></tr>
+<tr><td>truncated</td><td>…[truncated]</td><td>—</td></tr>
+<tr><td>hidden</td><td>+{count} hidden</td><td>{count}</td></tr>
 </table>
     <p>To localize, copy <code>lang/en.php</code> to <code>lang/&lt;code&gt;.php</code> and translate the values.</p>
+    </div>
   </div>
 </section>
 
 
 <section class="section" style="background: var(--card); border-block: 1px solid var(--line);">
     <div class="container">
-        <h2>Demos.</h2>
-        <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
+        <h2 id="demos">Demos.</h2>
+        <p class="lede">VHS-recorded GIFs of the flagship examples shipped with the library. Regenerated automatically on every push that touches the source.</p>
         <div class="demo-grid">
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-toast/.vhs/types.gif" alt="All toast types" onerror="this.parentElement.style.display='none'">
-                <h3>All toast types</h3>
-                <span class="demo-caption">Each type rendered as its own sequential full-viewport frame.</span>
+                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-toast/.vhs/types.gif" alt="Toast types, positions and symbol sets" onerror="this.parentElement.style.display='none'">
+                <h3 id="types-demo">Types demo</h3>
+                <span class="demo-caption">Every toast type as its own full-viewport frame, followed by position, configured-duration and symbol-set sections — the duration frames differ only in the printed label: expiry is behavior, not pixels.</span>
             </div>
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-toast/.vhs/basic.gif" alt="Basic toast" onerror="this.parentElement.style.display='none'">
-                <h3>Basic toast</h3>
+                <h3 id="basic-toast">Basic toast</h3>
                 <span class="demo-caption">Multiple queued toasts across three sections; no duration is set — nothing auto-dismisses, the host drives pruning.</span>
             </div>
         </div>
     </div>
 </section>
+</main>
 
 <footer class="footer">
     <div class="container">
@@ -193,15 +339,15 @@ echo $toast-&gt;view($bg);</code></pre>
 </footer>
 
 <script src="../js/main.js"></script>
-<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries" aria-hidden="true">
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search libraries and apps" aria-hidden="true">
     <div class="search-backdrop"></div>
     <div class="search-dialog">
         <div class="search-input-wrap">
             <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" aria-autocomplete="list" aria-controls="search-results">
+            <input type="search" id="search-input" class="search-input" placeholder="Search libraries and apps..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="Search libraries and apps">
             <kbd class="search-kbd">esc</kbd>
         </div>
-        <ul id="search-results" class="search-results" role="listbox"></ul>
+        <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
         <div class="search-footer">
             <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
             <span><kbd>↵</kbd> open</span>
@@ -210,5 +356,6 @@ echo $toast-&gt;view($bg);</code></pre>
     </div>
 </div>
 <script src="../js/search.js" defer></script>
+<script src="../js/nav.js" defer></script>
 </body>
 </html>

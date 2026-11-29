@@ -1,4 +1,4 @@
-<p class="lede" style="margin-top: 28px;">sugar-cli renders CLI output that matches the rest of the SugarCraft stack: <code>StatusLine</code>, <code>Banner</code>, <code>Section</code>, <code>Stage</code>, <code>HelpText</code>, <code>Frame</code> and <code>Logo</code>, all sharing one width budget and one theme. It is a library, not a framework: each presenter takes data and returns a string, so it drops into any Composer project without a Symfony Console or argv layer. The output shape follows <a href="https://github.com/charmbracelet/fang">charmbracelet/fang</a> (Go); the code is original PHP.</p>
+<p class="lede" style="margin-top: 28px;">sugar-cli renders CLI output that matches the rest of the SugarCraft stack: <code>StatusLine</code>, <code>Banner</code>, <code>Section</code>, <code>Stage</code>, <code>HelpText</code>, <code>Frame</code> and <code>Logo</code>, all sharing one width budget and one theme. It is a library, not a framework: each presenter takes data and returns a string, so it drops into any Composer project without a Symfony Console dependency; <code>CommandSpec</code> adds an optional argv parser that returns values or usage errors instead of exiting. The output shape follows <a href="https://github.com/charmbracelet/fang">charmbracelet/fang</a> (Go); the code is original PHP.</p>
 
     <h2 style="margin-top: 40px;">Install</h2>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-cli "@dev"</code></pre>
@@ -7,7 +7,7 @@
     <h2 style="margin-top: 40px;">Quickstart</h2>
     <pre class="code"><code class="language-php"><?php
 
-use SugarCraft\Cli\{StatusLine, Banner};
+use SugarCraft\Cli\{Banner, Frame, HelpText, Logo, Stage, StatusLine, Theme};
 
 echo Banner::title('MyApp', 'v0.1.0'), "\n\n";
 echo StatusLine::info   ('connecting to https://example.com'), "\n";
@@ -80,6 +80,8 @@ echo $logo->render(ColorProfile::detectTerminal(null, STDOUT));</code></pre>
 <tr><td>AutoWidth</td><td>Auto (enum case)</td><td>The shared width sentinel. <code>Auto</code> resolves <code>COLUMNS</code>, an <code>int</code> is exact, and <code>null</code> means no cap</td></tr>
 </table>
 
+        <!-- api-reference:generated -->
+
     <h2 style="margin-top: 40px;">Configuration</h2>
     <p>sugar-cli has no config file and no options object. Its behavior is set by the theme, color profile and width arguments you pass, and by these environment variables, which the default theme and width resolution read.</p>
 <table class="api-table">
@@ -140,7 +142,7 @@ vendor/bin/phpunit</code></pre>
 <tr><td>Help screen layout (usage, flag groups, description)</td><td><code>HelpText::render()</code>, <code>renderRows()</code>, <code>renderPage()</code></td></tr>
 <tr><td>Color profile detection (<code>colorprofile.Detect</code>)</td><td><code>Theme::detect()</code>, backed by sugar-core's <code>ColorProfile</code></td></tr>
 <tr><td>Styled title and status output</td><td><code>Banner</code>, <code>StatusLine</code>, <code>Section</code></td></tr>
-<tr><td>Not ported: the argv and cobra integration</td><td>Out of scope. sugar-cli takes data and returns strings</td></tr>
+<tr><td>Command, flag and argument parsing (cobra and pflag)</td><td><code>CommandSpec::parse()</code>, returning <code>ParsedArgs</code> or <code>UsageError</code>. Not ported: cobra itself, so sugar-cli does not run commands</td></tr>
 </table>
     <p style="margin-top: 12px;">The surface inventory is in <a href="https://github.com/sugarcraft/sugar-cli/blob/master/README.md">the README</a>. The port mapping is in <code>docs/MATCHUPS.md</code>.</p>
 

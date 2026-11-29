@@ -83,18 +83,12 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
     <p>The spawn routes through <code>bin/pty-shim.php</code>, which does <code>setsid()</code>, <code>ioctl(0, TIOCSCTTY, 0)</code> and <code>pcntl_exec()</code> between <code>proc_open</code> and the real command. It requires <code>ext-pcntl</code>. Each spawn pays a shim startup cost. The cost is opt-in because non-interactive spawns do not benefit from it.</p>
 
     <h2 style="margin-top: 40px;">API</h2>
-    <p>The table below lists the public classes a caller normally reaches. <code>Pty</code> is a deprecated facade kept for compatibility, and <code>PtySystemFactory</code> is the entry point to use. The contract types under <code>SugarCraft\Pty\Contract</code> carry no logic.</p>
+    <p>The table below lists the public classes a caller normally reaches. <code>PtySystemFactory</code> is the entry point to use. The contract types under <code>SugarCraft\Pty\Contract</code> carry no logic.</p>
 <table class="api-table">
 <tr><th>Class</th><th>Method</th><th>Description</th></tr>
-<tr><td>Pty <em>(deprecated facade; removed v2.0)</em></td><td>open(cols = 80, rows = 24)</td><td>Allocate master/slave PTY pair (FD_CLOEXEC master, winsize applied at open)</td></tr>
-<tr><td>Pty <em>(deprecated facade; removed v2.0)</em></td><td>spawn(cmd, env, cols = null, rows = null, controllingTerminal = false)</td><td>(facade) Spawn child with PTY; explicit geometry applied before the spawn and re-asserted after it, null keeps the pair's current size</td></tr>
-<tr><td>Pty <em>(deprecated facade; removed v2.0)</em></td><td>read(len, timeout = 0.05)</td><td>Read bytes from PTY; null timeout = mode-governed blocking</td></tr>
-<tr><td>Pty <em>(deprecated facade; removed v2.0)</em></td><td>write(data)</td><td>Write bytes to PTY</td></tr>
-<tr><td>Pty <em>(deprecated facade; removed v2.0)</em></td><td>resize(cols, rows) / size()</td><td>Resize the terminal window, and read its size back</td></tr>
-<tr><td>Pty <em>(deprecated facade; removed v2.0)</em></td><td>close()</td><td>Idempotent; always close(2)s the master fd and throws PtyException if that close (or the stream wrapper's fclose) fails</td></tr>
-<tr><td>PtySystemFactory</td><td>new()</td><td>Build the platform PtySystem, honoring SUGARCRAFT_PTY_BACKEND (default() is a deprecated alias)</td></tr>
+<tr><td>PtySystemFactory</td><td>new()</td><td>Build the platform PtySystem, honoring SUGARCRAFT_PTY_BACKEND</td></tr>
 <tr><td>PosixPtySystem / PosixPtyPair</td><td>open(cols, rows) / master() / slave()</td><td>POSIX implementation of the PtySystem contract; the pair hands out the master and slave ends</td></tr>
-<tr><td>PosixMasterPty</td><td>read(), write(), resize(), size(), stream()</td><td>POSIX implementation of the MasterPty contract; <code>Pty</code> delegates to the same path</td></tr>
+<tr><td>PosixMasterPty</td><td>read(), write(), resize(), size(), stream(), close()</td><td>POSIX implementation of the MasterPty contract; <code>read()</code> with a null timeout blocks per the stream's mode, and <code>close()</code> is idempotent and throws PtyException if the close fails</td></tr>
 <tr><td>PosixSlavePty</td><td>spawn(cmd, env, cols = null, rows = null, controllingTerminal = false)</td><td>Spawn on a pair from PtySystem::open(); explicit geometry applied on every spawn, null keeps the pair's current size</td></tr>
 <tr><td>Kernel32ConPty</td><td>(FFI binding)</td><td>FFI binding of the ConPtyApi surface to <code>kernel32.dll</code>, used by the Windows ConPTY backend</td></tr>
 <tr><td>Libc</td><td>lib(), kill(pid, signal)</td><td>Lazy FFI handle to the C library; <code>kill()</code> uses <code>posix_kill()</code> when ext-posix is loaded, libc <code>kill(2)</code> over FFI otherwise</td></tr>
@@ -106,14 +100,16 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <tr><td>Child</td><td>pid(), exited(), wait(), kill(signal)</td><td>Child process ID; non-blocking exit probe; idempotent await (signal deaths surface as 128+signo); signal the child (no-op once reaped)</td></tr>
 <tr><td>PosixPump</td><td>run(master, stdin, stdout, child?, opts?)</td><td>Byte pump with optional PumpOptions callbacks (blocking <code>stream_select</code> loop)</td></tr>
 <tr><td>ReactPump</td><td>start() / stop() / isRunning()</td><td>The byte pump driven by the ReactPHP event loop instead of a blocking select</td></tr>
-<tr><td>MultiPump</td><td>add(master, stdoutSink, child?, opts?) / tick() / run() / runAsync() / remove(id)</td><td>Multiplex many sessions on one loop; <code>tick()</code> delivers one keepalive pass, and the callbacks ride PosixPump or ReactPump</td></tr>
-<tr><td>PumpOptions</td><td>withOnIdle(fn), withOnSigwinch(fn(cols, rows)), withOnChildExit(fn(code)), withRecorder(recorder)</td><td>Pump callbacks and session recorder. <code>onSigwinch</code> is a polled size-diff observer on idle ticks, not a signal hook, and <code>MultiPump</code> never delivers it</td></tr>
-<tr><td>PtyPool</td><td>acquire(cols, rows) / release(pair) / drain()</td><td>Concurrency ceiling on live pairs; abandoned pairs free their slot</td></tr>
+<tr><td>MultiPump</td><td>add(master, stdoutSink, child?, opts?) / tick() / run() / runAsync() / remove(id)</td><td>Multiplex many sessions on one loop; <code>tick()</code> delivers one onIdle pass, and the callbacks ride PosixPump or ReactPump</td></tr>
+<tr><td>PumpOptions</td><td>withOnIdle(fn), withOnResize(fn(cols, rows)), withOnChildExit(fn(code)), withRecorder(recorder)</td><td>Pump callbacks and session recorder. <code>onResize</code> is a polled size-diff observer on idle ticks, not a signal hook, and <code>MultiPump</code> never delivers it</td></tr>
+<tr><td>PtyLimiter</td><td>acquire(cols, rows) / release(pair) / drain()</td><td>Concurrency ceiling on live pairs; abandoned pairs free their slot</td></tr>
 <tr><td>Expect</td><td>on(master) / send() / sendLine() / expect() / expectAny() / expectPattern() / expectEof()</td><td>Bounded scripted automation over a master: needles, regex, stall-protected sends</td></tr>
 <tr><td>PtyInputDecoder</td><td>readEvents(timeout) / readEventsBlocking(timeout?) / isEof() / remainder() / reset()</td><td>Master bytes to key and mouse events via sugar-input's EscapeDecoder; an empty <code>readEvents()</code> is ambiguous, so <code>isEof()</code> is the only end-of-stream signal</td></tr>
 <tr><td>AnsiOutputParser + SgrHandler</td><td>forMaster(master) / readChunk(timeout) / readChunkWithTransitions(timeout) / state() / drainTransitions() / reset()</td><td>Verbatim byte reads with optimistic SGR state tracking (OSC not tracked); <code>SgrHandler</code> keeps up to 1024 transitions in a drop-oldest ring</td></tr>
 <tr><td>PosixProcess</td><td>spawn() / wait() / kill() / stdoutBytes() / stderrBytes()</td><td>Plain proc_open child with pipe capture (no PTY)</td></tr>
 </table>
+
+        <!-- api-reference:generated -->
 
     <h2 style="margin-top: 40px;">Configuration</h2>
     <p>The library reads a small set of environment variables. <code>tests/EnvRosterTest.php</code> scans <code>src/</code>, <code>bin/</code> and <code>tests/</code>, and fails when a variable is read without a row in the README environment table, or a row names a variable nothing reads.</p>
@@ -123,7 +119,7 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
     <tr><th scope="col">Variable</th><th scope="col">Read by</th><th scope="col">Effect</th></tr>
     </thead>
     <tbody>
-    <tr><td><code>SUGARCRAFT_PTY_BACKEND</code></td><td><code>PtySystemFactory::new()</code></td><td>Backend to build: unset or <code>auto</code> (platform default), <code>posix-ffi</code> (hard pin, POSIX only), <code>conpty</code> (Windows only), <code>sidecar</code> and <code>pecl</code> (reserved, throw <code>UnsupportedPlatformException</code> in this release). Unrecognized values throw <code>InvalidArgumentException</code>.</td></tr>
+    <tr><td><code>SUGARCRAFT_PTY_BACKEND</code></td><td><code>PtySystemFactory::new()</code></td><td>Backend to build: unset or <code>auto</code> (platform default), <code>posix-ffi</code> (hard pin, POSIX only), <code>conpty</code> (Windows only). Unrecognized values, including the removed <code>sidecar</code> and <code>pecl</code> names, throw <code>InvalidArgumentException</code>.</td></tr>
     <tr><td><code>SUGARCRAFT_LIBC</code></td><td><code>Libc</code></td><td>Path to the C library to bind FFI against, instead of the per-platform default (<code>libc.so.6</code> on Linux, <code>/usr/lib/libSystem.B.dylib</code> on macOS). Use it for musl, Alpine or custom sysroots.</td></tr>
     <tr><td><code>SUGARCRAFT_TERMIOS</code></td><td><code>TermiosFactory</code></td><td><code>stty</code> forces the subprocess termios backend instead of the FFI one. Any other value keeps the default.</td></tr>
     <tr><td><code>SUGAR_PTY_HANG_BUDGET</code></td><td><code>tests/Support/HangWatchdog</code></td><td>Test suite only. Seconds a single test may run before the watchdog turns a wedged test into a named failure. The built-in budget is 90 s.</td></tr>
@@ -179,14 +175,14 @@ while (!$decoder-&gt;isEof()) {
     </table>
 
     <h2 style="margin-top: 40px;">Architecture</h2>
-    <p>The source is organized by family. <code>src/Contract/</code> holds the interfaces. <code>src/Posix/</code> holds the Linux and macOS implementation, and <code>src/Windows/</code> the ConPTY one. <code>src/Input/</code> and <code>src/Output/</code> hold the opt-in readers, and <code>src/Concerns/</code> holds the shared libc access. Everything else is a top-level factory, facade, pump-options or support class.</p>
+    <p>The source is organized by family. <code>src/Contract/</code> holds the interfaces. <code>src/Posix/</code> holds the Linux and macOS implementation, and <code>src/Windows/</code> the ConPTY one. <code>src/Input/</code> and <code>src/Output/</code> hold the opt-in readers, and <code>src/Concerns/</code> holds the shared libc access. Everything else is a top-level factory, pump-options or support class.</p>
     <h3 style="margin-top: 24px;">Backend selection</h3>
     <table class="api-table">
     <tr><th>Value</th><th>Behavior</th></tr>
     <tr><td><em>(unset)</em> / <code>auto</code></td><td>Platform default: <code>posix-ffi</code> on POSIX, <code>conpty</code> on Windows</td></tr>
     <tr><td><code>posix-ffi</code></td><td><code>PosixPtySystem</code>, FFI into libc <code>posix_openpt</code> and friends. Selecting it on Windows throws <code>UnsupportedPlatformException</code>.</td></tr>
     <tr><td><code>conpty</code></td><td><code>Windows\ConPtySystem</code>, FFI into the kernel32 pseudo-console APIs (Windows 10 1809+, PHP 8.4+) through <code>Kernel32ConPty</code>. On other hosts it throws.</td></tr>
-    <tr><td><code>sidecar</code>, <code>pecl</code></td><td>Not implemented in this release. Both throw <code>UnsupportedPlatformException</code>.</td></tr>
+    <tr><td>anything else</td><td>Throws <code>InvalidArgumentException</code>. That includes <code>sidecar</code> and <code>pecl</code>, reserved by earlier releases and never built.</td></tr>
     </table>
     <h3 style="margin-top: 24px;">Termios backends</h3>
     <p><code>TermiosFactory</code> picks between <code>PosixTermios</code>, which uses FFI <code>tcgetattr</code>, <code>tcsetattr</code> and <code>cfmakeraw</code>, and <code>SttyTermios</code>, which shells out to <code>stty(1)</code>. <code>SUGARCRAFT_TERMIOS=stty</code> forces the second. Otherwise FFI is tried first, and any failure is logged before falling back.</p>

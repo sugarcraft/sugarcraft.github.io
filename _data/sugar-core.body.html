@@ -171,7 +171,7 @@ return [$this, \Closure::fromCallable(new PushScreenCmd(new Screen($detail, titl
 return [$this, \Closure::fromCallable(new PopScreenCmd())];</code></pre>
 
     <h3 style="margin-top: 24px;">Map keys to actions</h3>
-    <p><code>Keys\KeyBindings</code> maps action names to key tokens, so one registry answers "did this press trigger this action", and user overrides hang off the registry rather than off each call site. Tokens are lowercase: a letter is its rune, a space is <code>space</code>, and other keys use their <code>KeyType</code> value, such as <code>up</code>. Matching looks at press events only and ignores case. Modifier chords are not part of the vocabulary, so a bare <code>q</code> binding also matches Ctrl+Q.</p>
+    <p><code>Keys\KeyBindings</code> maps action names to key tokens, so one registry answers "did this press trigger this action", and user overrides hang off the registry rather than off each call site. Tokens are lowercase: a letter is its rune, a space is <code>space</code>, and other keys use their <code>KeyType</code> value, such as <code>up</code>. Matching looks at press events only and ignores case. A token may carry modifiers in front, such as <code>ctrl+s</code> or <code>shift+tab</code>, and matching compares the whole chord, so a bare <code>q</code> binding does not match Ctrl+Q. Shift applies to named keys only, because a typed character already carries its shifted form. <code>KeyBindings::fromFile($path, $base)</code> folds a JSON file of user overrides onto a registry, <code>bind($id, $keys, $help)</code> stores the help text a generated help view shows, and <code>label($id)</code> renders the key column from the same map.</p>
     <pre class="code"><code class="language-php">use SugarCraft\Core\{Cmd, KeyType, Model, Msg, Subscriptions};
 use SugarCraft\Core\Keys\KeyBindings;
 use SugarCraft\Core\Msg\KeyMsg;
@@ -291,7 +291,7 @@ echo var_export($cmd !== null, true), "\n";</code></pre>
         <tr><td><code>MouseMode</code></td><td>Which mouse events the terminal reports</td><td><code>Off</code>, <code>CellMotion</code> (motion while a button is held), <code>AllMotion</code> (every motion)</td></tr>
         <tr><td><code>MouseButton</code>, <code>MouseAction</code></td><td>Button and action of a mouse event</td><td>Buttons <code>Left</code>, <code>Middle</code>, <code>Right</code>, <code>WheelUp</code>, <code>WheelDown</code>, <code>Backward</code>, <code>Forward</code>. Actions <code>Press</code>, <code>Release</code>, <code>Motion</code></td></tr>
         <tr><td><code>Modifiers</code></td><td>Shift, alt and ctrl as a value object</td><td><code>of(bool $shift, bool $alt, bool $ctrl)</code> · <code>fromXtermMod(int)</code> · <code>toBitfield()</code> · <code>has(int)</code></td></tr>
-        <tr><td><code>Keys\KeyBindings</code></td><td>Immutable action-to-token registry</td><td><code>fromMap(array)</code> · <code>defaults()</code> · <code>withOverride(string $id, string ...$tokens)</code> · <code>matches(KeyMsg, string $id)</code> · <code>tokenOf(KeyMsg)</code> · <code>label(string $id)</code></td></tr>
+        <tr><td><code>Keys\KeyBindings</code></td><td>Immutable action-to-chord registry with help text</td><td><code>new()</code> · <code>fromMap(array)</code> · <code>defaults()</code> · <code>fromFile(string $path, ?self $base)</code> · <code>bind(string $id, array|string $keys, string $help)</code> · <code>withOverride(string $id, string ...$tokens)</code> · <code>withOverrides(array)</code> · <code>withHelp(string $id, string $help)</code> · <code>matches(Msg, string $id)</code> · <code>actionFor(Msg)</code> · <code>parseChord(string)</code> · <code>chordOf(KeyMsg)</code> · <code>tokenOf(KeyMsg)</code> · <code>label(string $id, string $separator)</code></td></tr>
       </tbody>
     </table>
 
@@ -330,6 +330,9 @@ echo var_export($cmd !== null, true), "\n";</code></pre>
       </tbody>
     </table>
 
+    <p>The tables above group the runtime by concept. The listing below is generated from the PHPDoc of every public type under <code>src/</code>, grouped by namespace; types and methods marked <code>@internal</code> are left out.</p>
+    <!-- api-reference:generated -->
+
     <h2 style="margin-top: 40px;">Configuration</h2>
     <p>Every option is a constructor parameter of <code>ProgramOptions</code>, and every option is readonly. The defaults are the values in the table.</p>
     <table class="api-table">
@@ -351,7 +354,7 @@ echo var_export($cmd !== null, true), "\n";</code></pre>
         <tr><td><code>catchPanics</code></td><td>bool</td><td><code>true</code></td><td>Arm the terminal-release backstop for fatal errors and uncaught exceptions.</td></tr>
         <tr><td><code>openTty</code></td><td>bool</td><td><code>false</code></td><td>Open <code>/dev/tty</code> for input and output when neither <code>input</code> nor <code>output</code> is given.</td></tr>
         <tr><td><code>input</code>, <code>output</code></td><td>mixed</td><td><code>null</code></td><td>Streams to read keys from and write frames to. <code>null</code> means STDIN and STDOUT.</td></tr>
-        <tr><td><code>loop</code></td><td>?LoopInterface</td><td><code>null</code></td><td>The ReactPHP loop. <code>null</code> means <code>Loop::get()</code>.</td></tr>
+        <tr><td><code>loop</code></td><td>?LoopInterface</td><td><code>null</code></td><td>The ReactPHP loop. <code>null</code> means <code>\React\EventLoop\Loop::get()</code>.</td></tr>
         <tr><td><code>environment</code></td><td>?array</td><td><code>null</code></td><td>Environment snapshot for the startup <code>EnvMsg</code>. <code>null</code> reads the live environment.</td></tr>
         <tr><td><code>windowSize</code></td><td>?array</td><td><code>null</code></td><td>Forced initial size, <code>['cols' =&gt; N, 'rows' =&gt; N]</code>. Mostly for tests.</td></tr>
         <tr><td><code>colorProfile</code></td><td>?ColorProfile</td><td><code>null</code></td><td>Forces a color tier instead of detection.</td></tr>

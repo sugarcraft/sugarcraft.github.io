@@ -181,7 +181,6 @@
             <li class="toc-h3"><a href="#sugarcraft-widgets-progress">SugarCraft\Widgets\Progress</a></li>
             <li class="toc-h3"><a href="#sugarcraft-widgets-rule">SugarCraft\Widgets\Rule</a></li>
             <li class="toc-h3"><a href="#sugarcraft-widgets-stopwatch">SugarCraft\Widgets\Stopwatch</a></li>
-            <li class="toc-h3"><a href="#sugarcraft-widgets-table">SugarCraft\Widgets\Table</a></li>
             <li class="toc-h3"><a href="#sugarcraft-widgets-tabs">SugarCraft\Widgets\Tabs</a></li>
             <li class="toc-h3"><a href="#sugarcraft-widgets-timer">SugarCraft\Widgets\Timer</a></li>
             <li class="toc-h3"><a href="#sugarcraft-widgets-tree">SugarCraft\Widgets\Tree</a></li>
@@ -194,17 +193,8 @@
             <li class="toc-h3"><a href="#upstream-mapping">Upstream mapping</a></li>
             <li class="toc-h2"><a href="#changelog-and-versioning">Changelog and versioning</a></li>
             <li class="toc-h2"><a href="#demos">Demos.</a></li>
-            <li class="toc-h3"><a href="#spinner-gallery">Spinner gallery</a></li>
-            <li class="toc-h3"><a href="#textinput">TextInput</a></li>
-            <li class="toc-h3"><a href="#enhanced-textinput">Enhanced TextInput</a></li>
-            <li class="toc-h3"><a href="#textarea">TextArea</a></li>
-            <li class="toc-h3"><a href="#itemlist">ItemList</a></li>
-            <li class="toc-h3"><a href="#table">Table</a></li>
             <li class="toc-h3"><a href="#tree">Tree</a></li>
-            <li class="toc-h3"><a href="#viewport">Viewport</a></li>
-            <li class="toc-h3"><a href="#filepicker">FilePicker</a></li>
             <li class="toc-h3"><a href="#progress">Progress</a></li>
-            <li class="toc-h3"><a href="#cursor">Cursor</a></li>
             <li class="toc-h3"><a href="#help">Help</a></li>
             <li class="toc-h3"><a href="#paginator">Paginator</a></li>
             <li class="toc-h3"><a href="#stopwatch">Stopwatch</a></li>
@@ -213,7 +203,7 @@
     </nav>
 
     <div class="docs-body">
-<p class="lede" style="margin-top: 28px;">Table, Tabs, Tree, Progress, Paginator, Help, Key, Timer, Stopwatch, Button and Rule — first-party components — plus the btop render helpers <code>Input\TextEdit</code> and <code>Menu\OptionRow</code>, and the <em>deprecated alias</em> re-exports from <code>sugarcraft/sugar-forms</code> — the canonical counted inventory lives in the README: depend on <code>sugarcraft/sugar-forms</code> directly for those, the re-exports here exist only for migration. Everything you'd hand-roll on day one of a TUI project, ready to drop into your Model.</p>
+<p class="lede" style="margin-top: 28px;">Tabs, Tree, Progress, Paginator, Help, Key, Timer, Stopwatch, Button and Rule — first-party components — plus the btop render helpers <code>Input\TextEdit</code> and <code>Menu\OptionRow</code>. The text-input, list and viewport primitives live in canonical <code>sugarcraft/sugar-forms</code>. Everything you'd hand-roll on day one of a TUI project, ready to drop into your Model.</p>
 
     <h3 id="install" style="margin-top: 32px;">Install</h3>
     <pre class="code"><code class="language-shell">composer require sugarcraft/sugar-widgets</code></pre>
@@ -257,7 +247,6 @@ final class Search implements Model {
       <div class="feature"><strong>Progress</strong><span>Static <code>Progress</code> + spring-physics <code>AnimatedProgress</code> driven by SugarSpring.</span></div>
       <div class="feature"><strong>TextInput / TextArea</strong><span>Single + multi-line. Autocomplete, validators, <code>ValidateOn</code> timing control, keystroke <code>restrict</code> pattern filter, line numbers, soft-wrap, dynamic-height growth.</span></div>
       <div class="feature"><strong>ItemList</strong><span>Selectable, scrollable, filterable — status messages and cursor tracking included.</span></div>
-      <div class="feature"><strong>Table</strong><span>Selectable data table with Column DTOs, header highlight, vertical nav, per-cell <code>styleFunc(row, col) =&gt; Style</code>, multi-column sort with <code>withSort()</code> / <code>thenSortBy()</code> / <code>clearSort()</code>, filtering with <code>withFilterable()</code> / <code>withFilter()</code> / <code>withFilterPredicate()</code> (default: case-insensitive substring match over every cell of every row), and pagination with <code>withPageSize()</code> / <code>paginator()</code> / <code>withPage()</code> / <code>nextPage()</code> / <code>prevPage()</code> / <code>pageFirst()</code> / <code>pageLast()</code> — integrates with sort and filter.</span></div>
       <div class="feature"><strong>Tree</strong><span>Interactive tree view — cursor nav, expand / collapse, viewport scroll, <code>g</code> / <code>G</code> jump.</span></div>
       <div class="feature"><strong>Viewport</strong><span>Scrollable text region. Mouse wheel, scrollbar, keyboard nav.</span></div>
       <div class="feature"><strong>FilePicker</strong><span>Directory browser with icons, size, sort modes.</span></div>
@@ -286,47 +275,14 @@ echo OptionRow::renderRow('Update ms', TextEdit::new('2000', numeric: true),
     <p style="margin-top: 48px;"><a href="#quickstart" class="btn btn-primary">Try the quickstart →</a></p>
 
     <h3 id="concepts" style="margin-top: 32px;">Concepts</h3>
-    <p>Each component is an immutable value. Every <code>with*()</code> setter returns a changed copy and leaves the receiver as it was. The interactive components, such as <code>Table</code>, <code>Tabs</code>, <code>Paginator</code> and <code>Timer</code>, take input through <code>update()</code> and return the new state with any command, so they plug into a <code>Program</code> model the same way as a hand-written one.</p>
+    <p>Each component is an immutable value. Every <code>with*()</code> setter returns a changed copy and leaves the receiver as it was. The interactive components, such as <code>Tabs</code>, <code>Paginator</code> and <code>Timer</code>, take input through <code>update()</code> and return the new state with any command, so they plug into a <code>Program</code> model the same way as a hand-written one.</p>
 
     <h3 id="api-reference" style="margin-top: 32px;">API reference</h3>
 <table class="api-table">
 <tr><th>Class</th><th>Method</th><th>Description</th></tr>
-<tr><td>TextInput</td><td>new()</td><td>Create a new text input instance <em>(deprecated alias — depend on sugarcraft/sugar-forms)</em></td></tr>
-<tr><td>TextInput</td><td>update(Msg)</td><td>Handle input events</td></tr>
-<tr><td>TextInput</td><td>withValidateOn(ValidateOn)</td><td>Set validation timing — None (default) and Change validate on every edit; Blur and Submit defer validation</td></tr>
-<tr><td>TextInput</td><td>withRestrict(string $pattern)</td><td>PCRE regex filter — only matching keystrokes are accepted</td></tr>
-<tr><td>ValidateOn</td><td>enum</td><td>Cases: None (default) / Change — validate on every edit; Blur / Submit — deferred until focus loss or submit</td></tr>
-<tr><td>TextArea</td><td>new()</td><td>Create a multi-line text area <em>(deprecated alias — depend on sugarcraft/sugar-forms)</em></td></tr>
-<tr><td>Spinner</td><td>new(?Style $style = null)</td><td>Create spinner; style optional (defaults to line) <em>(deprecated alias — depend on sugarcraft/sugar-forms)</em></td></tr>
-<tr><td>Spinner</td><td>tick()</td><td>Return tick command for animation</td></tr>
-<tr><td>Table</td><td>new(headers, rows)</td><td>Create data table</td></tr>
-<tr><td>Table</td><td>withSort(string $column, SortDirection $dir = Asc)</td><td>Set primary sort column and direction — clears prior sort chain</td></tr>
-<tr><td>Table</td><td>thenSortBy(string $column, SortDirection $dir = Asc)</td><td>Add secondary (or further) sort tiebreaker</td></tr>
-<tr><td>Table</td><td>clearSort()</td><td>Remove all sort criteria, restoring insertion order</td></tr>
-<tr><td>Table</td><td>sortState(): SortState</td><td>Return current sort criteria (readonly)</td></tr>
-<tr><td>Table</td><td>styleFunc(?Closure)</td><td>Per-cell style composer <code>fn(int $row, int $col): Style</code> (row -1 = header). Each returned style is merged <em>under</em> the row's selection/header style via <code>Style::inherit()</code>, so the cursor inversion always wins over cell decoration</td></tr>
-<tr><td>Table</td><td>getStyleFunc(): ?Closure</td><td>Return the current composer (seam for host-side re-composition)</td></tr>
-<tr><td>Table</td><td>withFilterable(bool)</td><td>Enable or disable the filter feature</td></tr>
-<tr><td>Table</td><td>withFilter(string $query)</td><td>Set filter query string — default: case-insensitive substring match on all visible columns</td></tr>
-<tr><td>Table</td><td>withFilterPredicate(?Closure(list&lt;string&gt;): bool)</td><td>Custom filter callable — null restores the default</td></tr>
-<tr><td>Table</td><td>filterable(): bool</td><td>Return whether filtering is enabled</td></tr>
-<tr><td>Table</td><td>filter(): string</td><td>Return the current filter query string</td></tr>
-<tr><td>Table</td><td>filterPredicate(): ?Closure</td><td>Return the current custom filter predicate</td></tr>
-<tr><td>SortDirection</td><td>enum</td><td>Cases: Asc / Desc — use toggle() to flip direction</td></tr>
-<tr><td>SortState</td><td>DTO</td><td>Immutable list of (column index, SortDirection) pairs</td></tr>
-<tr><td>Table</td><td>withPageSize(int $size)</td><td>Set rows per page — 0 disables pagination, ≥1 enables it</td></tr>
-<tr><td>Table</td><td>withPage(int $page)</td><td>Navigate to a zero-based page (clamps to valid range)</td></tr>
-<tr><td>Table</td><td>nextPage()</td><td>Advance one page — returns new Table</td></tr>
-<tr><td>Table</td><td>prevPage()</td><td>Retreat one page — returns new Table</td></tr>
-<tr><td>Table</td><td>pageFirst()</td><td>Jump to the first page — returns new Table</td></tr>
-<tr><td>Table</td><td>pageLast()</td><td>Jump to the last page — returns new Table</td></tr>
-<tr><td>Table</td><td>pageSize(): int</td><td>Return rows per page (0 = pagination disabled)</td></tr>
-<tr><td>Table</td><td>currentPage(): int</td><td>Return the current zero-based page</td></tr>
 <tr><td>Paginator</td><td>totalPages(): int</td><td>Return total page count (via the table's paginator)</td></tr>
-<tr><td>Table</td><td>paginator(): Paginator</td><td>Return a Paginator wired to the table's current page state</td></tr>
 <tr><td>Tree</td><td>new(Node ...$roots)</td><td>Create tree view from root nodes via the <code>Tree::new()</code> factory — immutable-fluent; the constructor itself is private</td></tr>
 <tr><td>Tree</td><td>withStyle(...)</td><td>Immutable override of the chrome knobs — cursorPrefix / unselectedPrefix / expandedGlyph / collapsedGlyph / leafGlyph (sanitized to single-line)</td></tr>
-<tr><td>Viewport</td><td>new(width = 80, height = 24)</td><td>Create scrollable viewport; content arrives via <code>setContent(string)</code> <em>(deprecated alias — depend on sugarcraft/sugar-forms)</em></td></tr>
 <tr><td>Progress</td><td>new(ratio)</td><td>Create progress bar from a 0.0–1.0 ratio (clamped; NaN renders 0%)</td></tr>
 <tr><td>Progress</td><td>withPercent(float)</td><td>Return a new bar at the given ratio (same clamp; accepts NaN → 0%)</td></tr>
 <tr><td>Progress</td><td>withColorFunc(?Closure)</td><td>Per-filled-cell color <code>fn(int $i, int $filledCells, float $percent, int $barWidth): Color</code> — the 4th arg (true bar width) enables btop position-colored ramps; 3-arg closures still work</td></tr>
@@ -359,16 +315,12 @@ echo OptionRow::renderRow('Update ms', TextEdit::new('2000', numeric: true),
 <tr><td>TextEdit</td><td>withNumeric(bool)</td><td>Digits-only mode — strips existing non-digits</td></tr>
 <tr><td>TextEdit</td><td>view(int $limit = 0)</td><td>Render with SGR 4 underline caret, windowed to $limit display cells</td></tr>
 <tr><td>OptionRow</td><td>render(name, value, selected, editing, hasArrows, …)</td><td>btop options-menu two-line row (bold centered name + <code>← value →</code> / <code>↵</code>) <em>(deprecated — use <code>renderRow()</code> for the width-correct single-line row)</em></td></tr>
-<tr><td>FilePicker</td><td>new(?string $cwd = null, int $height = 10)</td><td>Create file picker — cwd optional (defaults to the process cwd), height in rows <em>(deprecated alias — depend on sugarcraft/sugar-forms)</em></td></tr>
-<tr><td>ItemList</td><td>new(items)</td><td>Create selectable item list; items are <code>Item</code>/<code>StringItem</code> values <em>(deprecated alias — depend on sugarcraft/sugar-forms)</em></td></tr>
 </table>
 
     <h3 id="configuration" style="margin-top: 32px;">Configuration</h3>
     <p>Constructor defaults and the setters that change them. Values are the ones the classes ship with.</p>
     <ul>
       <li><code>Timer::new(float $duration, float $interval)</code>: seconds, default <code>$interval = 1.0</code>. Sets the countdown length and the tick interval. <code>withInterval()</code> changes the tick interval later.</li>
-      <li><code>Table::new(headers, rows, $width, $height)</code>: int, default <code>$width = 0</code>, <code>$height = 10</code>. Initial size of the table. <code>withSize()</code> changes it.</li>
-      <li><code>Table::withStyles(?Styles)</code>: <code>?Styles</code>, default no override. Replaces the table's style set. <code>null</code> is accepted.</li>
       <li><code>Paginator::withType(Type)</code>: <code>Type</code>, default set on <code>Paginator::new()</code>. Chooses how the page position is drawn.</li>
       <li><code>Paginator::withDots(string $active, string $inactive)</code>: string, default <code>●</code> active and <code>○</code> inactive, set by <code>Paginator::new()</code>. The glyphs for the active and inactive dots when the dot style is used.</li>
     </ul>
@@ -377,22 +329,14 @@ echo OptionRow::renderRow('Update ms', TextEdit::new('2000', numeric: true),
     <p><code>Tabs</code> binds <code>Tab</code> to the next tab and <code>Shift+Tab</code> to the previous one. Each binding is a <code>Key\Binding</code> with its keys and a <code>Key\Help</code> entry, so the bar can show the key hints. <code>Key\Binding::any()</code> tests a key message against a set of bindings, and <code>withEnabled()</code> turns a binding off without removing it.</p>
 
     <h3 id="theming" style="margin-top: 32px;">Theming</h3>
-    <p>Components are styled through <code>sugar-style</code> values. <code>Help\Styles::uniform(Style $s)</code> gives every part of the help line the same style. <code>Table::withStyles()</code> takes a <code>Table\Styles</code> set, and <code>Table::withUnfocusedSelection(?Style)</code> sets the muted style drawn on the cursor row while the table is blurred. <code>null</code> restores the default dim.</p>
+    <p>Components are styled through <code>sugar-style</code> values. <code>Help\Styles::uniform(Style $s)</code> gives every part of the help line the same style.</p>
 
     <h3 id="examples" style="margin-top: 32px;">Examples</h3>
-    <p><code>examples/</code> holds 17 files, one per component, plus a timer that runs on a real event loop. Each runs with <code>php examples/&lt;name&gt;.php</code>.</p>
+    <p><code>examples/</code> holds 9 files, one per component, plus a timer that runs on a real event loop. Each runs with <code>php examples/&lt;name&gt;.php</code>.</p>
     <ul>
-      <li><code>spinner.php</code>: Runs every spinner style for a short time each.</li>
-      <li><code>text-input.php</code>: Every TextInput state side by side: empty with a placeholder, and the others.</li>
-      <li><code>text-input-enhanced.php</code>: The enhanced TextInput features, including custom placeholder styling.</li>
-      <li><code>text-area.php</code>: A static snapshot of the multi-line text area.</li>
-      <li><code>item-list.php</code>: A scrollable list with a title and a selection.</li>
       <li><code>table.php</code>: A styled table with headers, rows and custom styling.</li>
       <li><code>tree.php</code>: The tree component.</li>
-      <li><code>viewport.php</code>: A scrollable region rendered at three Y offsets.</li>
-      <li><code>file-picker.php</code>: The file picker over a known directory.</li>
       <li><code>progress.php</code>: An animated bar from 0% to 100%, then a static showcase.</li>
-      <li><code>cursor.php</code>: The cursor in each of its three modes.</li>
       <li><code>help.php</code>: The short and full help views built from a sample set of bindings.</li>
       <li><code>paginator.php</code>: Dot-style and Arabic-style pagination at three positions.</li>
       <li><code>stopwatch.php</code>: Starts the stopwatch, lets it tick, then shows the elapsed time.</li>
@@ -459,6 +403,11 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>prompt(): string</code></td><td></td></tr>
 <tr><td><code>typedConfirm(): string</code></td><td>The word that must be typed to confirm, or <code>&#039;&#039;</code> in single-key mode.</td></tr>
 <tr><td><code>typed(): string</code></td><td>The text typed so far in typed-word mode.</td></tr>
+<tr><td><code>answer(): ?bool</code></td><td>The resolution result: true once confirmed, false once cancelled, null while pending. The way to read the answer in silent-resolution mode, where the resolving key returns no Cmd.</td></tr>
+<tr><td><code>affirmatives(): array</code></td><td>The keys that confirm in single-key mode, lower-cased; <code>[&#039;y&#039;]</code> by default, which matches <code>y</code> and <code>Y</code>.</td></tr>
+<tr><td><code>cancelsOnOtherKey(): bool</code></td><td>True in cancel-on-other-key mode.</td></tr>
+<tr><td><code>showsHint(): bool</code></td><td>True while view() adds the <code> [y/n]</code> hint in single-key mode (the default).</td></tr>
+<tr><td><code>sendsResolvedCmd(): bool</code></td><td>True while the resolving key returns a ConfirmResolvedMsg Cmd (the default).</td></tr>
 <tr><td><code>isConfirmed(): bool</code></td><td></td></tr>
 <tr><td><code>isCancelled(): bool</code></td><td></td></tr>
 <tr><td><code>isPending(): bool</code></td><td></td></tr>
@@ -466,11 +415,15 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>withTypedConfirm(string $word): self</code></td><td>Require <code>$word</code> to be typed and submitted with Enter before the prompt confirms. Clears any typed text and makes an answered prompt pending again, since the new word was never typed. A word that is empty once sanitized throws rather than silently falling back to a single <code>y</code>.</td></tr>
 <tr><td><code>withoutTypedConfirm(): self</code></td><td>Back to single-key mode; clears any typed text and makes an answered prompt pending again.</td></tr>
 <tr><td><code>withPrompt(string $prompt): self</code></td><td>A new prompt is a new question, so an answered prompt becomes pending again with no typed text; a pending prompt keeps what was typed.</td></tr>
+<tr><td><code>withAffirmatives(array $keys): self</code></td><td>Affirmative-set mode: the keys that confirm in single-key mode, matched case-insensitively and multibyte-safe, for a locale&#039;s taught affirmative (<code>[&#039;y&#039;, &#039;j&#039;]</code> for German, <code>[&#039;y&#039;, &#039;д&#039;]</code> for Russian). The set replaces the default <code>[&#039;y&#039;]</code>, so keep <code>&#039;y&#039;</code> in it to go on accepting <code>y</code>. Each key is sanitized like the prompt and lower-cased; duplicates collapse. An affirmative wins over <code>n</code>/<code>N</code>. Typed-word mode ignores the set. An answered prompt becomes pending again.</td></tr>
+<tr><td><code>withCancelOnOtherKey(bool $cancel = true): self</code></td><td>Cancel-on-other-key mode: in single-key mode, any key press that is not an affirmative cancels (Enter, Space, <code>x</code>, Ctrl and Alt chords such as Ctrl+Y) instead of leaving the prompt pending; <code>false</code> restores the default. Key releases and non-key messages are still ignored, and typed-word mode is unaffected. An answered prompt becomes pending again.</td></tr>
+<tr><td><code>withHint(bool $show = true): self</code></td><td>No-hint mode: <code>false</code> makes view() print the single-key prompt without the <code> [y/n]</code> suffix, for a host whose localized prompt teaches its own keys; <code>true</code> (the default) restores it. Typed-word mode shows no hint either way. An answered prompt becomes pending again.</td></tr>
+<tr><td><code>withResolvedCmd(bool $send = true): self</code></td><td>Silent-resolution mode: <code>false</code> makes the resolving key return a null Cmd instead of the ConfirmResolvedMsg Cmd, so a host that handles the key synchronously reads the result from the returned model through answer(); <code>true</code> (the default) restores the Cmd. An answered prompt becomes pending again.</td></tr>
 <tr><td><code>reset(): self</code></td><td>Pending again, with no typed text, keeping the prompt and the word.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-widgets-confirm-confirmresolvedmsg"><code>ConfirmResolvedMsg</code> <small>final class</small></h4>
-<p>Sent through a Cmd when a key resolves a pending Confirm: <code>true</code> after the confirm key (or the exact typed word, submitted), <code>false</code> after a cancel. Only the resolving key sends it; every key before and after returns a null Cmd, so a host can treat each message as the single edge from pending to answered.</p>
+<p>Sent through a Cmd when a key resolves a pending Confirm: <code>true</code> after the confirm key (or the exact typed word, submitted), <code>false</code> after a cancel. Only the resolving key sends it; every key before and after returns a null Cmd, so a host can treat each message as the single edge from pending to answered. In silent-resolution mode (<code>Confirm::withResolvedCmd(false)</code>) it is not sent at all, and the host reads <code>Confirm::answer()</code> from the returned model instead.</p>
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
@@ -550,7 +503,7 @@ vendor/bin/phpunit</code></pre>
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>static new(string $separator = &#039; • &#039;, string $keyDescGap = &#039; &#039;, string $columnGap = &#039;    &#039;, bool $showAll = false, int $maxWidth = 0, string $ellipsis = &#039;…&#039;, string $fullSeparator = &quot;\n&quot;, ?Styles $styles = null, bool $showDisabled = false): self</code></td><td>House factory and sole constructor door; forwards every promoted default.</td></tr>
+<tr><td><code>static new(string $separator = &#039; • &#039;, string $keyDescGap = &#039; &#039;, string $columnGap = &#039;    &#039;, bool $showAll = false, int $maxWidth = 0, string $ellipsis = &#039;…&#039;, string $fullSeparator = &quot;\n&quot;, ?Styles $styles = null, bool $showDisabled = false, ?int $keyColumn = null): self</code></td><td>House factory and sole constructor door; forwards every promoted default.</td></tr>
 <tr><td><code>withStyles(?Styles $styles): self</code></td><td>Override the rendered colour / styling of every visible help element. Mirrors charmbracelet/bubbles <code>help.Styles</code> struct. Default null means &quot;no styling&quot; (every binding rendered verbatim) so existing callers / snapshots are unchanged.</td></tr>
 <tr><td><code>getStyles(): ?Styles</code></td><td>Read-only accessor; the bare name <code>styles()</code> is taken by the fluent setter below.</td></tr>
 <tr><td><code>withSeparator(string $s): self</code></td><td></td></tr>
@@ -568,6 +521,7 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>separator(string $s): self</code></td><td></td></tr>
 <tr><td><code>ellipsis(string $glyph): self</code></td><td></td></tr>
 <tr><td><code>fullSeparator(string $s): self</code></td><td></td></tr>
+<tr><td><code>withKeyColumn(?int $cells): self</code></td><td>Pad every FULL-view binding&#039;s key cell to this many cells before the key/description gap is applied (CC2-CHAT: the in-app key reference aligns its key column through the widget instead of post-composing the row by hand). Null — the default — never pads, so every existing snapshot renders byte-identical.</td></tr>
 <tr><td><code>update(Msg $msg): self</code></td><td>Pass-through update — returns <code>$this</code> for every message unchanged.</td></tr>
 <tr><td><code>updateWithBinding(Msg $msg, Binding $toggle): self</code></td><td>Variant of update() that takes the toggle binding directly — useful for KeyMaps that expose a custom toggle binding outside the canonical short/full pair. The returned instance has its <code>showAll</code> flag flipped when the message matches the binding.</td></tr>
 <tr><td><code>view(KeyMap|KeyBindings $map): string</code></td><td>Unified entry: render short or full according to $showAll. Mirrors charmbracelet/bubbles <code>Help.View(KeyMap)</code>.</td></tr>
@@ -698,21 +652,29 @@ vendor/bin/phpunit</code></pre>
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>static new(array $tree): self</code></td><td></td></tr>
+<tr><td><code>static new(array $tree, ?MenuOptions $options = null): self</code></td><td></td></tr>
 <tr><td><code>init(): ?\Closure</code></td><td></td></tr>
 <tr><td><code>subscriptions(): ?Subscriptions</code></td><td></td></tr>
 <tr><td><code>update(Msg $msg): array</code></td><td></td></tr>
+<tr><td><code>step(Msg $msg): MenuStep</code></td><td>The consumed-key result: update() with the answer it cannot give, whether the menu consumed the key. The key map, the next menu and the Cmd are the same as update()&#039;s.</td></tr>
 <tr><td><code>view(): string</code></td><td></td></tr>
 <tr><td><code>__toString(): string</code></td><td></td></tr>
 <tr><td><code>items(): array</code></td><td></td></tr>
 <tr><td><code>cursor(): MenuCursor</code></td><td></td></tr>
+<tr><td><code>options(): MenuOptions</code></td><td>The opt-in modes; every mode is off unless set through new() or withOptions().</td></tr>
 <tr><td><code>isDropdown(): bool</code></td><td>True when view() draws the root level as a bar with dropdowns.</td></tr>
 <tr><td><code>depth(): int</code></td><td>0 on the root level, 1 inside the first cascade, and so on.</td></tr>
-<tr><td><code>isOpen(): bool</code></td><td>True while a cascade is open.</td></tr>
+<tr><td><code>isOpen(): bool</code></td><td>True while a cascade is open (never while the menu is closed).</td></tr>
+<tr><td><code>isClosed(): bool</code></td><td>True when the menu is closed: the closed-state mode is on and either a key or closeAll() closed it, or the tree is empty. Always false with the mode off.</td></tr>
+<tr><td><code>preview(): ?array</code></td><td>The hover preview: the cursor path of the branch whose cascade is shown without being entered, or null when nothing is previewed. Only hover() under the hover-preview mode starts one.</td></tr>
 <tr><td><code>level(): array</code></td><td></td></tr>
 <tr><td><code>current(): ?MenuItem</code></td><td>The item under the cursor, or null for an empty menu.</td></tr>
-<tr><td><code>withItems(array $tree): self</code></td><td>A new tree, with the cursor back on the first root item and every cascade closed, since the old path may not exist in the new tree.</td></tr>
+<tr><td><code>withItems(array $tree): self</code></td><td>A new tree, with the cursor back on the first root item and every cascade closed, since the old path may not exist in the new tree. Any hover preview ends.</td></tr>
 <tr><td><code>withDropdown(bool $dropdown = true): self</code></td><td>Draw the root level as a menu bar and the open cascade as a dropdown below it.</td></tr>
+<tr><td><code>withOptions(MenuOptions $options): self</code></td><td>Set the opt-in modes. The cursor stays where it is unless the new modes skip its row: a row before the active level&#039;s first landing row, or a separator or disabled row the skip modes no longer let it rest on, re-lands it on that level&#039;s landing row, as if the level had just opened. Turning the closed state off reopens a closed menu, and turning the hover preview off ends a preview.</td></tr>
+<tr><td><code>openAt(int $index): self</code></td><td>Open the root item at $index (0-based): the cursor moves to it, and when it is a branch its cascade opens, landing on its first row (or, under the skip modes, its first row the cursor may rest on). This reopens a closed menu; an index outside the root level returns closeAll() instead, and a root row the skip modes never let the cursor rest on (a separator or a disabled row) returns the same instance.</td></tr>
+<tr><td><code>closeAll(): self</code></td><td>Close every cascade and end any preview, the cursor back on its root item. Under the closed-state mode the menu is closed as well.</td></tr>
+<tr><td><code>hover(array $path): self</code></td><td>The hover preview, as a pointer hovering a row would drive it: the cursor moves to $path (a full index path from the root level, the shape of MenuCursor::path()), and when that row is a branch its cascade is previewed without being entered. Right and Enter enter the preview; Up and Down end it; Left and Escape end it before any level closes.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-widgets-menu-menucursor"><code>MenuCursor</code> <small>final class</small></h4>
@@ -737,14 +699,56 @@ vendor/bin/phpunit</code></pre>
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
 <tr><td><code>static new(string $label, ?string $id = null, array $children = []): self</code></td><td></td></tr>
+<tr><td><code>static separator(): self</code></td><td>A divider row: no label, no id, never opened or chosen.</td></tr>
+<tr><td><code>static toggle(string $label, ?string $id = null, bool $checked = false): self</code></td><td>A leaf with a checked flag, drawn with a check column.</td></tr>
 <tr><td><code>label(): string</code></td><td></td></tr>
 <tr><td><code>id(): ?string</code></td><td></td></tr>
 <tr><td><code>children(): array</code></td><td></td></tr>
 <tr><td><code>hasChildren(): bool</code></td><td>True when the item opens a cascade rather than being selectable.</td></tr>
+<tr><td><code>kind(): MenuItemKind</code></td><td></td></tr>
+<tr><td><code>isSeparator(): bool</code></td><td></td></tr>
+<tr><td><code>isToggle(): bool</code></td><td></td></tr>
+<tr><td><code>isEnabled(): bool</code></td><td>False for a disabled row, which is never opened or chosen. True by default.</td></tr>
+<tr><td><code>isChecked(): bool</code></td><td>The checked flag; only a MenuItemKind::Toggle row draws it.</td></tr>
+<tr><td><code>isSelectable(): bool</code></td><td>True when the row may be opened or chosen: not a separator and not disabled. A leaf or a branch, it says nothing about which.</td></tr>
+<tr><td><code>withEnabled(bool $enabled = true): self</code></td><td></td></tr>
+<tr><td><code>withChecked(bool $checked = true): self</code></td><td></td></tr>
 <tr><td><code>withLabel(string $label): self</code></td><td></td></tr>
 <tr><td><code>withId(?string $id): self</code></td><td></td></tr>
 <tr><td><code>withChildren(array $children): self</code></td><td></td></tr>
 <tr><td><code>static listOf(array $items): array</code></td><td>Reindexes to a list and lets the variadic type check reject anything that is not a MenuItem with a \TypeError naming the bad argument.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-widgets-menu-menuitemkind"><code>MenuItemKind</code> <small>enum</small></h4>
+<p>What a MenuItem row is to a Menu. Every row built by MenuItem::new() is an MenuItemKind::Item, so a tree that never names a kind behaves exactly as it did before kinds existed.</p>
+<p>Cases: <code>Item</code> · <code>Separator</code> · <code>Toggle</code></p>
+<p>PHP also provides <code>cases()</code>.</p>
+<h4 id="api-sugarcraft-widgets-menu-menuoptions"><code>MenuOptions</code> <small>final class</small></h4>
+<p>The opt-in modes of a Menu. new() turns every mode off, and a menu with every mode off behaves exactly as Menu always has; each <code>with*()</code> turns one mode on (or, given false, off again). The modes:</p>
+<p>Not listed: the methods of <code>SugarCraft\Core\Concerns\Mutable</code>, a trait declared outside src/.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(): self</code></td><td>Every mode off: the behavior of a plain Menu.</td></tr>
+<tr><td><code>static menuBar(): self</code></td><td>Every mode on: an application menu bar.</td></tr>
+<tr><td><code>skipSeparators(): bool</code></td><td></td></tr>
+<tr><td><code>skipDisabled(): bool</code></td><td></td></tr>
+<tr><td><code>skipLeadingSeparator(): bool</code></td><td></td></tr>
+<tr><td><code>barWalk(): bool</code></td><td></td></tr>
+<tr><td><code>closable(): bool</code></td><td></td></tr>
+<tr><td><code>vimKeys(): bool</code></td><td></td></tr>
+<tr><td><code>toggleRows(): bool</code></td><td></td></tr>
+<tr><td><code>hoverPreview(): bool</code></td><td></td></tr>
+<tr><td><code>rootTitle(): bool</code></td><td></td></tr>
+<tr><td><code>withSkipSeparators(bool $on = true): self</code></td><td>Separator skip: Up, Down and an opening level never rest on a separator.</td></tr>
+<tr><td><code>withSkipDisabled(bool $on = true): self</code></td><td>Disabled skip: Up, Down and an opening level never rest on a disabled row.</td></tr>
+<tr><td><code>withSkipLeadingSeparator(bool $on = true): self</code></td><td>Leading-separator skip: an opening level lands past its leading separators.</td></tr>
+<tr><td><code>withBarWalk(bool $on = true): self</code></td><td>Bar walk: Right on a row that opens nothing and Left on the first level move along the bar.</td></tr>
+<tr><td><code>withClosable(bool $on = true): self</code></td><td>Closed state: Escape on the first level closes the menu, and an empty tree is closed.</td></tr>
+<tr><td><code>withVimKeys(bool $on = true): self</code></td><td>Vim keys: k, j, l, h, o and q act as Up, Down, Right, Left, Enter and Escape.</td></tr>
+<tr><td><code>withToggleRows(bool $on = true): self</code></td><td>Toggle rows: choosing a toggle row flips it and keeps the menu open.</td></tr>
+<tr><td><code>withHoverPreview(bool $on = true): self</code></td><td>Hover preview: Menu::hover() previews a branch&#039;s cascade without entering it.</td></tr>
+<tr><td><code>withRootTitle(bool $on = true): self</code></td><td>Root title: the selection message carries the root item&#039;s label.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-widgets-menu-menuselectedmsg"><code>MenuSelectedMsg</code> <small>final class</small></h4>
@@ -752,7 +756,19 @@ vendor/bin/phpunit</code></pre>
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>__construct(public readonly ?string $id, public readonly string $label, public readonly array $path)</code></td><td></td></tr>
+<tr><td><code>__construct(public readonly ?string $id, public readonly string $label, public readonly array $path, public readonly ?string $rootTitle = null, public readonly ?bool $checked = null)</code></td><td></td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-widgets-menu-menustep"><code>MenuStep</code> <small>final class</small></h4>
+<p>The result of feeding one message to Menu::step(): the next menu, the Cmd the key returned (only a choice returns one), and whether the menu consumed the key.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(Menu $menu, ?\Closure $cmd, bool $consumed, bool $changed): self</code></td><td></td></tr>
+<tr><td><code>menu(): Menu</code></td><td></td></tr>
+<tr><td><code>cmd(): ?\Closure</code></td><td></td></tr>
+<tr><td><code>consumed(): bool</code></td><td>True when the menu answered the key, even when nothing changed.</td></tr>
+<tr><td><code>changed(): bool</code></td><td>True when the key produced a new menu instance.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-widgets-menu-optionrow"><code>OptionRow</code> <small>final class</small></h4>
@@ -929,104 +945,6 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>__construct(public readonly int $id, public readonly int $epoch = 0)</code></td><td></td></tr>
 </tbody>
 </table>
-<h3 id="sugarcraft-widgets-table">SugarCraft\Widgets\Table</h3>
-<h4 id="api-sugarcraft-widgets-table-column"><code>Column</code> <small>final class</small></h4>
-<p>Header column for Table::setColumns(). <code>$width = 0</code> lets the table auto-size the column to fit its widest cell; any positive value forces that cell width (truncating longer values).</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>__construct(public readonly string $title, public readonly int $width = 0)</code></td><td></td></tr>
-</tbody>
-</table>
-<h4 id="api-sugarcraft-widgets-table-sortdirection"><code>SortDirection</code> <small>enum</small></h4>
-<p>Sort direction for a table column.</p>
-<p>Cases: <code>Asc</code> · <code>Desc</code></p>
-<p>PHP also provides <code>cases()</code>, <code>from()</code> and <code>tryFrom()</code>.</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>toggle(): self</code></td><td>Return the opposite direction.</td></tr>
-<tr><td><code>marker(): string</code></td><td>The header glyph for this direction (M5 sort indicator). Mirrors charmbracelet/bubbles table&#039;s default arrow pair; U+2191/U+2193 are single-cell everywhere (Width::string = 1).</td></tr>
-</tbody>
-</table>
-<h4 id="api-sugarcraft-widgets-table-sortstate"><code>SortState</code> <small>final readonly class</small></h4>
-<p>Immutable list of sort criteria — each entry is a (column index, direction) pair. Applied in order: first entry is primary sort, second is tiebreaker, etc.</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>__construct(public array $criteria = [])</code></td><td></td></tr>
-<tr><td><code>withCriterion(int $column, SortDirection $direction): self</code></td><td>Add a new sort criterion at the end of the chain.</td></tr>
-<tr><td><code>static empty(): self</code></td><td>Return a new SortState with no sort criteria.</td></tr>
-<tr><td><code>withoutColumnsBeyond(int $columnCount): self</code></td><td>Drop criteria whose column index is out of range for a table that now has $columnCount columns (M4: setHeaders()/setColumns() replace the header vector, and a stale index silently sorts the wrong column — or none — once the table shrinks and later widens again).</td></tr>
-<tr><td><code>isEmpty(): bool</code></td><td></td></tr>
-</tbody>
-</table>
-<h4 id="api-sugarcraft-widgets-table-styles"><code>Styles</code> <small>final class</small></h4>
-<p>Styles for Table: one slot per visible table element.</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>__construct(?Style $header = null, ?Style $cell = null, ?Style $selected = null, ?Style $unfocusedSelection = null)</code></td><td></td></tr>
-</tbody>
-</table>
-<h4 id="api-sugarcraft-widgets-table-table"><code>Table</code> <small>final class</small></h4>
-<p>Selectable, scrollable data table.</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>static new(array $headers = [], array $rows = [], int $width = 0, int $height = 10): self</code></td><td></td></tr>
-<tr><td><code>withColumns(array $columns): self</code></td><td>Replace headers + per-column explicit widths in one call. Each <code>Column</code> carries a title and an optional fixed width; passing <code>width=0</code> lets the column auto-size. Mirrors charmbracelet/bubbles <code>WithColumns</code>.</td></tr>
-<tr><td><code>setColumns(array $columns): self</code></td><td></td></tr>
-<tr><td><code>columns(): array</code></td><td></td></tr>
-<tr><td><code>init(): ?\Closure</code></td><td>Bubble-Tea Init — returns the bootstrap Cmd (cursor blink, first tick, etc.) or null.</td></tr>
-<tr><td><code>update(Msg $msg): array</code></td><td></td></tr>
-<tr><td><code>view(): string</code></td><td>Render the component as a multi-line ANSI string.</td></tr>
-<tr><td><code>rowsList(): array</code></td><td>Read-only accessor for the rows. Mirrors charmbracelet/bubbles <code>Rows()</code>.</td></tr>
-<tr><td><code>headersList(): array</code></td><td>Read-only accessor for the headers.</td></tr>
-<tr><td><code>cursor(): int</code></td><td>Cursor position (0-indexed) within the visible (sorted → filtered) row projection. Mirrors charmbracelet/bubbles <code>Cursor()</code>.</td></tr>
-<tr><td><code>withCursor(int $row): self</code></td><td>Move the cursor to a specific row, clamped.</td></tr>
-<tr><td><code>setCursor(int $row): self</code></td><td></td></tr>
-<tr><td><code>withStyles(?Styles $styles): self</code></td><td>Apply the supplied Styles to header / cell / selected rendering. Pass null to fall back to the default reverse-video highlight + underlined header. Mirrors charmbracelet/bubbles <code>SetStyles</code>.</td></tr>
-<tr><td><code>withUnfocusedSelection(?Style $style): self</code></td><td>Set the muted style drawn on the cursor row while the table is blurred (W-15/017). Passing null restores the default dim. The loud <code>selected</code> invert remains the focused-only signal; partial Styles keep working — the slot rides the composed object.</td></tr>
-<tr><td><code>styles(): ?Styles</code></td><td></td></tr>
-<tr><td><code>styleFunc(?\Closure $fn): self</code></td><td>Per-cell styling callback. The closure receives <code>(int $row, int $col)</code> and returns the \SugarCraft\Style\Style to apply to that cell. The header row is reported as <code>$row === Table::HEADER_ROW</code>.</td></tr>
-<tr><td><code>getStyleFunc(): ?\Closure</code></td><td>Accessor for the styling callback. The bare name <code>styleFunc()</code> is taken by the fluent setter above (AGENTS factory/setter convention), so this getter keeps the <code>get</code> prefix to avoid a signature collision.</td></tr>
-<tr><td><code>selectedRow(): array</code></td><td></td></tr>
-<tr><td><code>index(): int</code></td><td>Cursor position (0-indexed) within the visible (sorted → filtered) row projection. Matches what <code>view()</code> highlights and what <code>selectedRow()</code> returns.</td></tr>
-<tr><td><code>focus(): self</code></td><td>Take focus; companion to blur() — a pure value verb.</td></tr>
-<tr><td><code>blur(): self</code></td><td>Release focus; companion to focus().</td></tr>
-<tr><td><code>withRows(array $rows): self</code></td><td></td></tr>
-<tr><td><code>setRows(array $rows): self</code></td><td></td></tr>
-<tr><td><code>withHeaders(array $headers): self</code></td><td></td></tr>
-<tr><td><code>setHeaders(array $headers): self</code></td><td></td></tr>
-<tr><td><code>withSize(int $width, int $height): self</code></td><td>Viewport in cells; negatives throw. Zero contracts (W-35): <code>width 0</code> = auto — each column takes the widest of its cells; <code>height 0</code> = unbounded: every row paints (the one law shared with \SugarCraft\Widgets\Tree\Tree::withSize() and Tabs width — 0 means auto/unbounded, negatives throw). The README dimension table enumerates every surface. The sane width minimum is (cols − 1) gutters plus at least one cell per column; below that the gutters collapse to &#039;&#039; so no rendered line ever exceeds the configured width (W-36/056).</td></tr>
-<tr><td><code>setSize(int $width, int $height): self</code></td><td></td></tr>
-<tr><td><code>gotoTop(): self</code></td><td>Move the cursor to row 0. Mirrors charmbracelet/bubbles <code>GotoTop</code>.</td></tr>
-<tr><td><code>gotoBottom(): self</code></td><td>Move the cursor to the last row. Mirrors charmbracelet/bubbles <code>GotoBottom</code>.</td></tr>
-<tr><td><code>moveUp(int $n = 1): self</code></td><td>Move cursor up <code>$n</code> rows. Default 1.</td></tr>
-<tr><td><code>moveDown(int $n = 1): self</code></td><td>Move cursor down <code>$n</code> rows.</td></tr>
-<tr><td><code>withSort(string $column, SortDirection $dir = SortDirection::Asc): self</code></td><td>Set the primary sort column and direction. Clears any prior sort chain.</td></tr>
-<tr><td><code>thenSortBy(string $column, SortDirection $dir = SortDirection::Asc): self</code></td><td>Add a secondary (or further) sort criterion. The chain is applied in order — first <code>withSort()</code> is primary, each <code>thenSortBy()</code> is a tiebreaker.</td></tr>
-<tr><td><code>clearSort(): self</code></td><td>Remove all sort criteria, restoring insertion order.</td></tr>
-<tr><td><code>withFilterable(bool $filterable): self</code></td><td>Enable or disable filtering. When enabled and $filter is non-empty, rows that don&#039;t match are hidden from the view.</td></tr>
-<tr><td><code>filterable(): bool</code></td><td></td></tr>
-<tr><td><code>withFilter(string $query): self</code></td><td>Set the filter query string. A non-empty string enables implicit case-insensitive substring matching across all visible columns. Use withFilterPredicate() to override with a custom callable.</td></tr>
-<tr><td><code>filter(): string</code></td><td></td></tr>
-<tr><td><code>withFilterPredicate(?\Closure $predicate): self</code></td><td>Provide a custom filter predicate. The callable receives a row (list&lt;string&gt;) and returns true to keep the row or false to hide it. Overrides the default substring-match behaviour when set. Pass null to restore the default.</td></tr>
-<tr><td><code>filterPredicate(): ?\Closure</code></td><td></td></tr>
-<tr><td><code>withPageSize(int $size): self</code></td><td>Set the number of rows displayed per page. When &gt; 0, the table is paginated and only rows for the current page are visible. When 0 (the default), all rows are shown (no pagination). The painted window never exceeds the height set via withSize() — with both set, effectively <code>min(pageSize, height)</code> rows render (page advance stays pageSize-sized); height 0 means auto/unbounded, so pageSize rules.</td></tr>
-<tr><td><code>pageSize(): int</code></td><td></td></tr>
-<tr><td><code>currentPage(): int</code></td><td></td></tr>
-<tr><td><code>paginator(): Paginator</code></td><td>Return a Paginator initialized with the current row state. The Paginator can drive page navigation; call withPage() to apply a new page to the table.</td></tr>
-<tr><td><code>withPage(int $page): self</code></td><td>Return a new Table with a different active page. The page is clamped to the valid range so this method is always safe to call.</td></tr>
-<tr><td><code>pageFirst(): self</code></td><td>Move the cursor to the FIRST row of the visible list (m15: the old body jumped to page 0 while the docblock claimed &quot;first row of the current page&quot; — one of the two had to be wrong; upstream Bubbles <code>GotoStart</code> means start-of-list, so the docblock was). With a page window set, the cursor&#039;s page follows automatically (M2).</td></tr>
-<tr><td><code>pageLast(): self</code></td><td>Move the cursor to the LAST row of the visible list (<code>GotoEnd</code>).</td></tr>
-<tr><td><code>nextPage(): self</code></td><td>Advance to the next page. No-op when already on the last page or when pagination is disabled.</td></tr>
-<tr><td><code>prevPage(): self</code></td><td>Go to the previous page. No-op when already on the first page or when pagination is disabled.</td></tr>
-<tr><td><code>sortState(): SortState</code></td><td></td></tr>
-<tr><td><code>subscriptions(): ?\SugarCraft\Core\Subscriptions</code></td><td></td></tr>
-</tbody>
-</table>
 <h3 id="sugarcraft-widgets-tabs">SugarCraft\Widgets\Tabs</h3>
 <h4 id="api-sugarcraft-widgets-tabs-scrollwindow"><code>ScrollWindow</code> <small>enum</small></h4>
 <p>How a width-bounded Tabs bar picks the first tab of its scroll window (Tabs::withScrollWindow()).</p>
@@ -1179,7 +1097,7 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>focus(): self</code></td><td>Take focus.</td></tr>
 <tr><td><code>blur(): self</code></td><td>Release focus; companion to focus().</td></tr>
 <tr><td><code>setRoots(Node ...$roots): self</code></td><td>Replace the root list.</td></tr>
-<tr><td><code>withSize(int $width, int $height): self</code></td><td>Render window in cells; negatives throw. ZERO contract (W-35): <code>width 0</code> = unbounded (labels are never truncated) and <code>height 0</code> = ALL rows render — the same law as \SugarCraft\Widgets\Table\Table::withSize() (0 = unbounded). See the README dimension table.</td></tr>
+<tr><td><code>withSize(int $width, int $height): self</code></td><td>Render window in cells; negatives throw. ZERO contract (W-35): <code>width 0</code> = unbounded (labels are never truncated) and <code>height 0</code> = ALL rows render — the same law as the canonical table port (0 = unbounded). See the README dimension table.</td></tr>
 <tr><td><code>cursorUp(int $n = 1): self</code></td><td></td></tr>
 <tr><td><code>cursorDown(int $n = 1): self</code></td><td></td></tr>
 <tr><td><code>selectedNode(): ?Node</code></td><td>The Node the cursor is currently on, or null when the tree is empty.</td></tr>
@@ -1251,7 +1169,6 @@ $bottom = $template-&gt;withLabels(['Logs', 'Stats'])-&gt;withZoneKey('bottom');
     <h3 id="upstream-mapping" style="margin-top: 32px;">Upstream mapping</h3>
     <p>Most component classes cite the bubbles component they mirror, written as <code>Mirrors charmbracelet/bubbles</code> in the docblock.</p>
     <ul>
-      <li><code>Table\Table</code>, <code>Table\Column</code>, <code>Table\Styles</code>: bubbles <code>table</code> and its <code>Column</code> struct</li>
       <li><code>Paginator\Paginator</code>: bubbles <code>paginator</code></li>
       <li><code>Help\Help</code>, <code>Help\Styles</code>: bubbles <code>help</code> and <code>help.Styles</code></li>
       <li><code>Key\Binding</code>: bubbles <code>key.NewBinding</code></li>
@@ -1262,7 +1179,7 @@ $bottom = $template-&gt;withLabels(['Logs', 'Stats'])-&gt;withZoneKey('bottom');
     </ul>
 
     <h2 id="changelog-and-versioning" style="margin-top: 40px;">Changelog and versioning</h2>
-    <p>The package has no separate changelog file and no release tag yet, so it publishes only <code>dev-master</code>. Its history is the commit log of the <code>sugar-widgets/</code> directory in the monorepo, at <a href="https://github.com/detain/sugarcraft/commits/master/sugar-widgets">github.com/detain/sugarcraft/commits/master/sugar-widgets</a>. The re-exports from sugar-forms, such as <code>Spinner</code>, <code>TextArea</code> and <code>FilePicker</code>, are deprecated in their docblocks. None of them names a removal version yet, so do not plan their removal for a fixed release. Depend on <code>sugarcraft/sugar-forms</code> directly for new code.</p>
+    <p>The package has no separate changelog file and no release tag yet, so it publishes only <code>dev-master</code>. Its history is the commit log of the <code>sugar-widgets/</code> directory in the monorepo, at <a href="https://github.com/detain/sugarcraft/commits/master/sugar-widgets">github.com/detain/sugarcraft/commits/master/sugar-widgets</a>. The former sugar-forms alias re-exports (TextInput, TextArea, ItemList, Viewport, FilePicker, Scrollbar, Spinner, Cursor and their message types) were removed on 2026-12-09; depend on <code>sugarcraft/sugar-forms</code> directly for those components.</p>
     </div>
   </div>
 </section>
@@ -1273,59 +1190,14 @@ $bottom = $template-&gt;withLabels(['Logs', 'Stats'])-&gt;withZoneKey('bottom');
         <p class="lede">VHS-recorded GIFs of every example shipped with the library. Regenerated automatically on every push that touches the source.</p>
         <div class="demo-grid">
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/spinners.gif" alt="Spinner gallery" onerror="this.parentElement.style.display='none'">
-                <h3 id="spinner-gallery">Spinner gallery</h3>
-                <span class="demo-caption">All 12 spinner styles ticking in parallel.</span>
-            </div>
-            <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/text-input.gif" alt="TextInput" onerror="this.parentElement.style.display='none'">
-                <h3 id="textinput">TextInput</h3>
-                <span class="demo-caption">Single-line input with autocomplete + placeholder.</span>
-            </div>
-            <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/text-input-enhanced.gif" alt="text-input-enhanced" onerror="this.parentElement.style.display='none'">
-                <h3 id="enhanced-textinput">Enhanced TextInput</h3>
-                <span class="demo-caption">Custom placeholder styling, prefix and suffix variants.</span>
-            </div>
-            <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/text-area.gif" alt="TextArea" onerror="this.parentElement.style.display='none'">
-                <h3 id="textarea">TextArea</h3>
-                <span class="demo-caption">Multi-line editor with line numbers + soft-wrap.</span>
-            </div>
-            <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/item-list.gif" alt="ItemList" onerror="this.parentElement.style.display='none'">
-                <h3 id="itemlist">ItemList</h3>
-                <span class="demo-caption">Filterable scrollable list with status messages.</span>
-            </div>
-            <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/table.gif" alt="Table" onerror="this.parentElement.style.display='none'">
-                <h3 id="table">Table</h3>
-                <span class="demo-caption">Selectable data table with per-cell styleFunc + sort/filter/pagination.</span>
-            </div>
-            <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/tree.gif" alt="Tree" onerror="this.parentElement.style.display='none'">
                 <h3 id="tree">Tree</h3>
                 <span class="demo-caption">Interactive tree — cursor, expand / collapse, scroll.</span>
             </div>
             <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/viewport.gif" alt="Viewport" onerror="this.parentElement.style.display='none'">
-                <h3 id="viewport">Viewport</h3>
-                <span class="demo-caption">Scrollable text region with mouse wheel + scrollbar.</span>
-            </div>
-            <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/file-picker.gif" alt="FilePicker" onerror="this.parentElement.style.display='none'">
-                <h3 id="filepicker">FilePicker</h3>
-                <span class="demo-caption">Directory browser with icons + size + sort.</span>
-            </div>
-            <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/progress.gif" alt="Progress" onerror="this.parentElement.style.display='none'">
                 <h3 id="progress">Progress</h3>
                 <span class="demo-caption">Progress bars driven by the example loop — percent labels, gradients and render modes (<code>AnimatedProgress</code> adds the spring physics).</span>
-            </div>
-            <div class="demo-card">
-                <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/cursor.gif" alt="Cursor" onerror="this.parentElement.style.display='none'">
-                <h3 id="cursor">Cursor</h3>
-                <span class="demo-caption">Animated text cursor with BlinkMsg tick.</span>
             </div>
             <div class="demo-card">
                 <img loading="lazy" src="https://raw.githubusercontent.com/detain/sugarcraft/master/sugar-widgets/.vhs/help.gif" alt="Help" onerror="this.parentElement.style.display='none'">

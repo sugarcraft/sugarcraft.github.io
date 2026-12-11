@@ -558,6 +558,14 @@ $ansi = $mosaic->render($image, 60);      // explicit width wins; height from as
 <tr><td><code>resize(int $w, int $h): self</code></td><td>Return a new ImageSource resized to the given pixel dimensions using bicubic (high-quality) resampling.</td></tr>
 </tbody>
 </table>
+<h4 id="api-sugarcraft-image-imagetoolargeexception"><code>ImageTooLargeException</code> <small>final class</small></h4>
+<p>Thrown by PngPixels::verify() when a PNG&#039;s headers declare more than the check&#039;s budget: a pixel count over the pixel ceiling, image data that would inflate past PngPixels::MAX_RAW_BYTES, or an APNG with too many frames or too many pixels across them.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>__construct(string $message = &#039;&#039;, public readonly bool $bodyChecked = true, ?\Throwable $previous = null)</code></td><td></td></tr>
+</tbody>
+</table>
 <h4 id="api-sugarcraft-image-kittyoptions"><code>KittyOptions</code> <small>final class</small></h4>
 <p>Options for the Kitty graphics protocol renderer.</p>
 <table class="api-table">
@@ -719,8 +727,12 @@ $ansi = $mosaic->render($image, 60);      // explicit width wins; height from as
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
 <tr><td><code>static decode(string $bytes, int $maxPixels = self::MAX_PIXELS): ?RawRgba</code></td><td>Decode the base image of a PNG stream to straight-alpha RGBA8.</td></tr>
+<tr><td><code>static verify(string $bytes, int $maxPixels = self::MAX_PIXELS): void</code></td><td>Check a PNG stream end to end without building any pixels.</td></tr>
+<tr><td><code>static verifyStream($handle, int $maxPixels = self::MAX_PIXELS, ?\Closure $interrupted = null): void</code></td><td>verify() a PNG read from a seekable stream, from its start, with the same checks, ceilings and exceptions. Only one slice of the file is held at a time, so a file too large to read into memory is still checked; each chunk is read twice, once for its CRC and once for its image data. With $interrupted given, the probe and the process&#039;s own signal handlers are consulted between image-data slices, and a signal that arrives mid-attach refuses the verify at the next slice boundary (PngVerifyInterrupted) instead of letting the decode run to the end of the stream in silence.</td></tr>
 </tbody>
 </table>
+<h4 id="api-sugarcraft-image-pngverifyinterrupted"><code>PngVerifyInterrupted</code> <small>final class</small></h4>
+<p>The refusal of a streamed PNG verify whose image-data attach was torn down because a signal arrived while it was still running.</p>
 <h4 id="api-sugarcraft-image-precomputedimage"><code>PrecomputedImage</code> <small>final class</small></h4>
 <p>A precomputed rendered image — holds the encoded ANSI bytes and the target cell dimensions so the caller knows the layout.</p>
 <table class="api-table">
@@ -1405,6 +1417,7 @@ $ansi = $mosaic->render($image, 60);      // explicit width wins; height from as
     <tbody>
     <tr><td><code>ImageSource::MAX_BYTES</code></td><td>64 MiB</td><td>The file, animated-file, URL and <code>fromString()</code> reads. Oversized payloads are refused before GD sees them.</td></tr>
     <tr><td><code>ImageSource::MAX_PIXELS</code></td><td>50,000,000 px</td><td>The per-decode pixel budget. <code>withMaxPixels()</code> tunes it per source.</td></tr>
+    <tr><td><code>PngPixels::MAX_RAW_BYTES</code></td><td>64 MiB of RGBA (16 Mi pixels)</td><td>The RGBA an APNG decode keeps, per frame and summed over every frame, checked from the headers before any canvas is allocated. A non-positive <code>$maxPixels</code> does not lift it, so a 2-frame 5000×5000 gray APNG is refused instead of ending in a <code>memory_limit</code> fatal. Still PNGs decoded by <code>PngPixels::decode()</code> meet the same ceiling; the GD still path (<code>ImageSource::fromFile()</code>, <code>fromString()</code>) is not held to it, so a large still is bounded only by the pixel budget and <code>memory_limit</code>.</td></tr>
     <tr><td><code>DecodedImageCache::BYTE_BUDGET</code></td><td>32 MiB, eight slots at most</td><td>The process-wide decode LRU. A handle larger than the budget is never kept.</td></tr>
     <tr><td><code>Animation::MAX_FRAMES</code></td><td>10,000 frames</td><td>The frame-list length. <code>new Animation(...)</code> and <code>withFrame()</code> refuse a longer sequence.</td></tr>
     </tbody>
@@ -1455,7 +1468,7 @@ php examples/inline-image.php examples/fixture-gradient.png 40</code></pre>
     <p>The probe chose a graphic tier, but the terminal does not render it. Force a text tier with <code>Mosaic::halfBlock()</code> or <code>Mosaic::symbols()</code>, and report the terminal to the probe tables if it should have been detected.</p>
 
     <h3 id="graphics-vanish-inside-tmux" style="margin-top: 24px;">Graphics vanish inside tmux</h3>
-    <p>tmux swallows graphics escapes unless <code>allow-passthrough</code> is on for the pane. Leave <code>TmuxPassthrough</code> in its default auto mode, which turns the option on during the render and restores it afterwards. If you manage tmux yourself, set <code>SUGAR_IMAGE_TMUX_PASSTHROUGH_TTL=0</code> to re-check on every frame, or call <code>Detect::setAutoPassthrough(false)</code>.</p>
+    <p>tmux swallows graphics escapes unless <code>allow-passthrough</code> is on for the pane. Leave <code>TmuxPassthrough</code> in its default auto mode, which turns the option on during the render and restores it afterwards. If you manage tmux yourself, set <code>SUGAR_IMAGE_TMUX_PASSTHROUGH_TTL=0</code> to re-check on every frame, or call <code>Detect::setAutoPassthrough(false)</code>. <code>Mosaic::fromEnv()</code> and <code>Mosaic::fromModeString('auto', false)</code> never turn the option on, because that path must not spawn a tmux process: with tmux's default (<code>allow-passthrough</code> off) a Kitty, iTerm2 or Sixel frame then draws nothing and raises no error. Run <code>set -g allow-passthrough on</code> yourself, or use <code>Mosaic::probe()</code> or <code>Mosaic::auto()</code>, which turn it on for the process.</p>
 
     <h3 id="a-render-refuses-with-a-message-about-gd" style="margin-top: 24px;">A render refuses with a message about GD</h3>
     <p>Without <code>ext-gd</code>, every pure-PHP tier refuses with a readable message. Install the extension and check it with <code>php -m</code>.</p>

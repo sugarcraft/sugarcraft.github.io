@@ -207,7 +207,7 @@
     </nav>
 
     <div class="docs-body">
-<p class="lede" style="margin-top: 28px;">candy-git-server is a self-hostable Git server in PHP 8.3+. It is a port of parts of charmbracelet/soft-serve. The smart-HTTP transport is live: <code>serve --http</code> runs a listener that real <code>git clone</code>, <code>git fetch</code> and authenticated <code>git push</code> work against, with the Git LFS batch and object routes beside it. The SSH and git-daemon transports exist as classes that a host has to wire up. There is no terminal UI.</p>
+<p class="lede" style="margin-top: 28px;">candy-git-server is a self-hostable Git server in PHP 8.3+. It is a port of parts of charmbracelet/soft-serve. The smart-HTTP transport is live: <code>serve --http</code> runs a listener that real <code>git clone</code>, <code>git fetch</code> and authenticated <code>git push</code> work against, with the Git LFS batch and object routes beside it. The SSH transport ships as the <code>serve --ssh</code> <code>ForceCommand</code> dispatcher — host sshd routes git commands into it (sshd recipe in the README); the git-daemon transport remains a class a host can wire up. There is no terminal UI.</p>
 
     <h2 id="install" style="margin-top: 40px;">Install</h2>
     <pre class="code"><code class="language-shell">composer require sugarcraft/candy-git-server
@@ -441,7 +441,7 @@ $puller-&gt;runOnce();                  // from cron: pull every due mirror now
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>__construct(?string $persistPath = null, int $flushIntervalSeconds = 60)</code></td><td></td></tr>
+<tr><td><code>__construct(?string $persistPath = null, int $flushIntervalSeconds = 60, ?string $promPath = null)</code></td><td></td></tr>
 <tr><td><code>static instance(): self</code></td><td></td></tr>
 <tr><td><code>static setInstance(self $stats): void</code></td><td></td></tr>
 <tr><td><code>recordConnection(): void</code></td><td>A transport (git daemon or HTTP) handled a connection/request.</td></tr>
@@ -459,8 +459,11 @@ $puller-&gt;runOnce();                  // from cron: pull every due mirror now
 <tr><td><code>uptimeSeconds(): float</code></td><td></td></tr>
 <tr><td><code>snapshot(): array</code></td><td></td></tr>
 <tr><td><code>toJson(): string</code></td><td></td></tr>
-<tr><td><code>reset(): void</code></td><td>Zero every counter and restart the uptime clock (test isolation). On a PERSISTING instance this is still a live-plane reset, but the merge discipline means the next flush pulls the file&#039;s higher counters back up — history never un-happens; use a fresh volatile instance for test isolation.</td></tr>
-<tr><td><code>flushNow(): bool</code></td><td>Force a merge-and-write regardless of the cadence (stop path, tests).</td></tr>
+<tr><td><code>registry(): Registry</code></td><td>The shared metrics registry behind the exposition. Hosts that want to register their own instruments on the same scrape surface use this; the six git-server counters ride it already.</td></tr>
+<tr><td><code>exposition(): HttpExposition</code></td><td>The Prometheus exposition builder over this instance&#039;s backend. StatsServer serves <code>GET /metrics</code> from <code>$stats-&gt;exposition()-&gt;content()</code>; the bytes are code-fixed metric names and integers — nothing an attacker controls reaches them.</td></tr>
+<tr><td><code>promPath(): string</code></td><td>Where the textfile surface lives (operator-visible, test-pinned).</td></tr>
+<tr><td><code>reset(): void</code></td><td>Zero every counter and restart the uptime clock (test isolation). On a PERSISTING instance this is still a live-plane reset, but the merge discipline means the next flush pulls the file&#039;s higher counters back up — history never un-happens; use a fresh volatile instance for test isolation. The Prometheus plane is rebuilt in lockstep so the two planes never disagree about what happened.</td></tr>
+<tr><td><code>flushNow(): bool</code></td><td>Force a merge-and-write of both persisted surfaces — the JSON history and its <code>&lt;persist&gt;.prom</code> textfile sibling — regardless of the cadence (stop path, tests).</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-gitserver-statsserver"><code>StatsServer</code> <small>final class</small></h4>
@@ -624,7 +627,7 @@ $puller-&gt;runOnce();                  // from cron: pull every due mirror now
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>__construct(private readonly string $stateFile, private readonly int $capacity, private readonly int $refillSeconds, ?callable $clock = null)</code></td><td></td></tr>
+<tr><td><code>__construct(private readonly string $ledgerDir, private readonly int $capacity, private readonly int $refillSeconds, ?callable $clock = null, private readonly string $legacyStateFile = &#039;&#039;)</code></td><td></td></tr>
 <tr><td><code>charge(string $peer, string $username): ?int</code></td><td>Charge one authentication attempt against the peer AND username buckets. Returns null when the attempt may proceed (tokens were consumed), or the seconds the client must wait when either bucket is empty — in which case nothing was consumed and nothing hashed.</td></tr>
 <tr><td><code>refund(string $peer, string $username): void</code></td><td>Give the token back after a verify actually succeeded: correct credentials must never drain a bucket, or a long clone session (which re-sends Basic auth per request) would rate-limit itself. A verify that succeeded but yields no identity (deactivated account) also counts as honest work paid for, and refunds.</td></tr>
 </tbody>
@@ -913,9 +916,9 @@ stats:
     <tr><td><code>--config F</code></td><td>The YAML config, whose directory is the data path.</td><td>defaults applied</td></tr>
     <tr><td><code>--daemon</code>, <code>--pid-file</code>, <code>--verbose</code></td><td>Refused on this path, because the listener always stays in the foreground.</td><td>n/a</td></tr>
     </table>
-    <p>The bare command <code>serve</code> refuses with exit 1 and an honest message, because the SSH and git-daemon transports are not wired. The exit codes are <code>0</code> for success and graceful shutdown, and <code>1</code> for any refusal. A refusal covers a bad flag, a bind failure, an unknown user or repo, an existing admin, a corrupt store and a bare <code>serve</code>.</p>
+    <p>The bare command <code>serve</code> refuses with exit 1 and an honest message, because no embedded ssh or git-daemon listener ships (<code>serve --ssh</code> rides host sshd instead; <code>GitDaemon</code> stays a library-level class). The exit codes are <code>0</code> for success and graceful shutdown, and <code>1</code> for any refusal. A refusal covers a bad flag, a bind failure, an unknown user or repo, an existing admin, a corrupt store and a bare <code>serve</code>.</p>
     <pre class="code"><code class="language-shell">candy-git-server serve
-candy-git-server: 'serve' refuses to start: the ssh and git listeners are not wired yet, only 'serve --http' runs (see the README, Known gaps)
+candy-git-server: 'serve' refuses to start: the embedded ssh and git listeners are not wired yet; only 'serve --http' and 'serve --ssh' run (see the README, Known gaps)
 $ echo $?
 1</code></pre>
 
@@ -1007,7 +1010,7 @@ php examples/repo.php &lt; /dev/null</code></pre>
 
     <h2 id="changelog-and-versioning" style="margin-top: 40px;">Changelog and versioning</h2>
     <p>The version is the <code>VERSION</code> constant in <code>bin/candy-git-server</code>, <code>0.1.0</code>. Inside a phar, the build stamp replaces it, as <code>Support\Version::resolve()</code> reads it. The package was published as <code>sugarcraft/candy-serve</code> until the 2026-10 rename, and its namespace moved from <code>SugarCraft\Serve\</code> to <code>SugarCraft\GitServer\</code>. The <code>CANDY_SERVE_*</code> environment names still work through <code>LegacyEnv</code>, with a stderr notice. Known gaps are listed in the README, and they are the authority on what is not yet built.</p>
-    <p>The gaps in short. <code>git://</code> completes no fetch past the advertisement, no shipped SSH deployment recipe exists, nothing starts the mirror job or the stats endpoint on its own, and there is no TLS termination. Locale coverage is machine-assisted and not reviewed by a native speaker.</p>
+    <p>The gaps in short. <code>git://</code> completes no fetch past the advertisement, no embedded SSH listener exists (the <code>serve --ssh</code> dispatcher ships and the sshd recipe is documented), nothing starts the mirror job or the stats endpoint on its own, and there is no TLS termination. Locale coverage is machine-assisted and not reviewed by a native speaker.</p>
 
     <h2 id="related" style="margin-top: 40px;">Related</h2>
     <ul>

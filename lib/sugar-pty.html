@@ -173,7 +173,6 @@
             <li class="toc-h3"><a href="#sugarcraft-pty-contract">SugarCraft\Pty\Contract</a></li>
             <li class="toc-h3"><a href="#sugarcraft-pty-exception">SugarCraft\Pty\Exception</a></li>
             <li class="toc-h3"><a href="#sugarcraft-pty-input">SugarCraft\Pty\Input</a></li>
-            <li class="toc-h3"><a href="#sugarcraft-pty-output">SugarCraft\Pty\Output</a></li>
             <li class="toc-h3"><a href="#sugarcraft-pty-posix">SugarCraft\Pty\Posix</a></li>
             <li class="toc-h3"><a href="#sugarcraft-pty-windows">SugarCraft\Pty\Windows</a></li>
             <li class="toc-h2"><a href="#configuration">Configuration</a></li>
@@ -248,7 +247,7 @@ SignalForwarder::attachSigwinchToFd(
 
     <h2 id="concepts" style="margin-top: 40px;">Concepts</h2>
     <p>A PTY is a pair of file descriptors. The <em>master</em> is the end the host holds: bytes written to it arrive as keystrokes on the child, and bytes the child prints come back out of it. The <em>slave</em> is the end the child sees as its terminal, so the child's stdin, stdout and stderr all point at it. Cooked mode (the default line discipline) echoes input and rewrites <code>\n</code> to <code>\r\n</code>, which is why a needle that contains a bare newline can fail to match. The <a href="https://github.com/sugarcraft/sugar-pty/blob/master/docs/CONCEPTS.md">concepts guide</a> covers master versus slave, termios modes, the controlling terminal and SIGWINCH in more depth.</p>
-    <p>The library keeps bytes opaque. The pump moves them without interpreting them. Interpretation is opt-in: <code>Expect</code> matches needles, <code>PtyInputDecoder</code> turns master bytes into key and mouse events, and <code>AnsiOutputParser</code> tracks SGR state.</p>
+    <p>The library keeps bytes opaque. The pump moves them without interpreting them. Interpretation is opt-in: <code>Expect</code> matches needles, <code>PtyInputDecoder</code> turns master bytes into key and mouse events; SGR-state inspection lives in the fleet canonical, sugar-vterm's <code>Sgr::applyParams</code>.</p>
 
     <h2 id="tasks" style="margin-top: 40px;">Tasks</h2>
     <h3 id="use-it-for" style="margin-top: 24px;">Use it for</h3>
@@ -306,7 +305,6 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <tr><td>PtyLimiter</td><td>acquire(cols, rows) / release(pair) / drain()</td><td>Concurrency ceiling on live pairs; abandoned pairs free their slot</td></tr>
 <tr><td>Expect</td><td>on(master) / send() / sendLine() / expect() / expectAny() / expectPattern() / expectEof()</td><td>Bounded scripted automation over a master: needles, regex, stall-protected sends</td></tr>
 <tr><td>PtyInputDecoder</td><td>readEvents(timeout) / readEventsBlocking(timeout?) / isEof() / remainder() / reset()</td><td>Master bytes to key and mouse events via sugar-input's EscapeDecoder; an empty <code>readEvents()</code> is ambiguous, so <code>isEof()</code> is the only end-of-stream signal</td></tr>
-<tr><td>AnsiOutputParser + SgrHandler</td><td>forMaster(master) / readChunk(timeout) / readChunkWithTransitions(timeout) / state() / drainTransitions() / reset()</td><td>Verbatim byte reads with optimistic SGR state tracking (OSC not tracked); <code>SgrHandler</code> keeps up to 1024 transitions in a drop-oldest ring</td></tr>
 <tr><td>PosixProcess</td><td>spawn() / wait() / kill() / stdoutBytes() / stderrBytes()</td><td>Plain proc_open child with pipe capture (no PTY)</td></tr>
 </table>
 
@@ -422,12 +420,13 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>__construct(int $chunkBytes = self::DEFAULT_CHUNK_BYTES, int $selectTimeoutUs = self::DEFAULT_SELECT_TIMEOUT_US, float $flushDeadlineSec = self::DEFAULT_FLUSH_DEADLINE_SEC, float $stdinEofGraceSec = self::DEFAULT_STDIN_EOF_GRACE_SEC, string $veof = self::DEFAULT_VEOF, null $removedKeepalive = null, ?\Closure $onIdle = null, ?\Closure $onResize = null, ?\Closure $onChildExit = null, ?\SugarCraft\Core\Recorder $recorder = null, ?int $pumpDeadlineUs = null, null $removedOnSigwinch = null)</code></td><td></td></tr>
-<tr><td><code>static sshDefault(): self</code></td><td>SSH-session-tuned preset — historically the values hardcoded in InProcessTransport. Those values BECAME the class defaults, so this is now an alias for <code>new self()</code>: every field equals its <code>DEFAULT_*</code> constant. Kept as a named entry point for call sites that mean &quot;pump an interactive SSH session&quot; rather than &quot;whatever the defaults happen to be&quot;.</td></tr>
+<tr><td><code>__construct(int $chunkBytes = self::DEFAULT_CHUNK_BYTES, int $selectTimeoutUs = self::DEFAULT_SELECT_TIMEOUT_US, float $flushDeadlineSec = self::DEFAULT_FLUSH_DEADLINE_SEC, float $stdinEofGraceSec = self::DEFAULT_STDIN_EOF_GRACE_SEC, string $veof = self::DEFAULT_VEOF, null $removedKeepalive = null, ?\Closure $onIdle = null, ?\Closure $onResize = null, ?\Closure $onChildExit = null, ?\SugarCraft\Core\Recorder $recorder = null, ?int $pumpDeadlineUs = null, null $removedOnSigwinch = null, bool $outputRestartsEofGrace = true)</code></td><td></td></tr>
+<tr><td><code>static sshDefault(): self</code></td><td>SSH-session-tuned preset — historically the values hardcoded in InProcessTransport. Those values BECAME the class defaults, so every numeric field equals its <code>DEFAULT_*</code> constant. The one difference from <code>new self()</code> is $outputRestartsEofGrace = false: an SSH session keeps its kill-on-stdin-EOF policy, so a child that goes on printing after the client closed its input is still handed back at the grace for the transport to kill.</td></tr>
 <tr><td><code>withChunkBytes(int $v): self</code></td><td></td></tr>
 <tr><td><code>withSelectTimeoutUs(int $v): self</code></td><td></td></tr>
 <tr><td><code>withFlushDeadlineSec(float $v): self</code></td><td></td></tr>
 <tr><td><code>withStdinEofGraceSec(float $v): self</code></td><td></td></tr>
+<tr><td><code>withOutputRestartsEofGrace(bool $v): self</code></td><td>See $outputRestartsEofGrace.</td></tr>
 <tr><td><code>withVEOF(string $v): self</code></td><td>Replace the EOF byte (default \x04). Named after the termios spelling of the concept; the backing property is <code>$veof</code>.</td></tr>
 <tr><td><code>withOnIdle(?\Closure $v): self</code></td><td></td></tr>
 <tr><td><code>withOnResize(?\Closure $v): self</code></td><td>Register the polled size-diff observer. See the onResize docblock: it fires on an idle tick after the consumer&#039;s SignalForwarder has resized the master — and never on a session that opened at 0x0 until a real size is established.</td></tr>
@@ -561,7 +560,7 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>run(MasterPty $master, $stdinStream, $stdoutStream, ?Child $child = null): int</code></td><td>Run the byte pump until pump conditions trigger: child exits, STDOUT hits EPIPE, or STDIN reaches EOF and the post-EOF grace window elapses. Does NOT block on Child::wait() when the child is still alive — the caller is responsible for kill / PTY close / final wait() so supervisors can enforce kill-on- STDIN-EOF policy without the pump holding them hostage.</td></tr>
+<tr><td><code>run(MasterPty $master, $stdinStream, $stdoutStream, ?Child $child = null): int</code></td><td>Run the byte pump until pump conditions trigger: child exits, STDOUT hits EPIPE, or STDIN reaches EOF and the child then stays silent for the post-EOF grace window (output restarts it unless \SugarCraft\Pty\PumpOptions::$outputRestartsEofGrace is off). Does NOT block on Child::wait() when the child is still alive — the caller is responsible for kill / PTY close / final wait() so supervisors can enforce kill-on-STDIN-EOF policy without the pump holding them hostage.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-pty-contract-slavepty"><code>SlavePty</code> <small>interface</small></h4>
@@ -616,6 +615,16 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <tr><td><code>static atCapacity(int $maxSize): self</code></td><td></td></tr>
 </tbody>
 </table>
+<h4 id="api-sugarcraft-pty-exception-pumpdeadlineexceededexception"><code>PumpDeadlineExceededException</code> <small>final class</small></h4>
+<p>Raised when \SugarCraft\Pty\Posix\PosixPump::run() is given an exit deadline and the child has not exited when it lapses, or when \SugarCraft\Pty\Posix\MultiPump::run() is given one and a session is still not done when it lapses.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>__construct(string $message, public readonly float $deadlineSec, public readonly float $elapsedSec, public readonly int $readBytes, public readonly bool $childRunning)</code></td><td></td></tr>
+<tr><td><code>static forChild(float $deadlineSec, float $elapsedSec, int $readBytes, bool $childRunning): self</code></td><td>Build the exception for a run whose exit deadline lapsed.</td></tr>
+<tr><td><code>static forSessions(float $deadlineSec, float $elapsedSec, int $readBytes, bool $childRunning, int $liveSessions): self</code></td><td>Build the exception for a \SugarCraft\Pty\Posix\MultiPump::run() whose exit deadline lapsed with sessions still not done.</td></tr>
+</tbody>
+</table>
 <h4 id="api-sugarcraft-pty-exception-unsupportedplatformexception"><code>UnsupportedPlatformException</code> <small>final class</small></h4>
 <p>Raised when \SugarCraft\Pty\PtySystemFactory::new() can not return a PTY system for the current host — today that means a platform outside both backends (neither of the POSIX families nor Windows), or a Windows host the ConPTY probe refuses.</p>
 <table class="api-table">
@@ -640,48 +649,6 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <tr><td><code>reset(): void</code></td><td>Reset the decoder state (clears partial sequence buffer and the latched EOF verdict).</td></tr>
 </tbody>
 </table>
-<h3 id="sugarcraft-pty-output">SugarCraft\Pty\Output</h3>
-<h4 id="api-sugarcraft-pty-output-ansioutputparser"><code>AnsiOutputParser</code> <small>final class</small></h4>
-<p>High-level PTY output reader that parses ANSI sequences via the VT500 parser.</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>__construct(private readonly MasterPty $master, private readonly Parser $parser, private readonly SgrHandler $handler, private int $readChunk = 8192)</code></td><td></td></tr>
-<tr><td><code>static forMaster(MasterPty $master): self</code></td><td>Create a new parser for the given master PTY.</td></tr>
-<tr><td><code>readChunk(float $timeout = 0.05): string</code></td><td>Read and parse the next chunk of output bytes.</td></tr>
-<tr><td><code>readChunkWithTransitions(float $timeout = 0.05): array</code></td><td>Read and parse with SGR transition tracking.</td></tr>
-<tr><td><code>state(): SgrState</code></td><td>Current SGR state after the last readChunk call. The state object itself is replaced wholesale by the handler on each chunk, so the value returned here is a snapshot; it is not a language-level readonly member (@readonly belongs on declarations, not methods).</td></tr>
-<tr><td><code>isEof(): bool</code></td><td>Latched once a read observed master EOF (<code>&#039;&#039;</code>). Cleared only by reset().</td></tr>
-<tr><td><code>reset(): void</code></td><td>Reset to ground state: clears the VT parser, the tracked SGR state, the pending transition log, and the latched EOF verdict — after this call the parser behaves as if it had never consumed any bytes.</td></tr>
-</tbody>
-</table>
-<h4 id="api-sugarcraft-pty-output-sgrhandler"><code>SgrHandler</code> <small>final class</small></h4>
-<p>ANSI parser Handler that tracks SGR (Select Graphic Rendition) state.</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>__construct(?SgrState $initialState = null)</code></td><td></td></tr>
-<tr><td><code>printChar(string $rune): void</code></td><td>Called for each printable UTF-8 rune in the stream. No-op for SGR tracking — we only care about escape sequences.</td></tr>
-<tr><td><code>execute(int $byte): void</code></td><td>Execute a C0/C1 control character (BEL, LF, FF, CR, etc.). No-op for SGR tracking.</td></tr>
-<tr><td><code>csiDispatch(int $final, array $params, int $prefix, int $intermediate): void</code></td><td>Dispatch a completed CSI sequence.</td></tr>
-<tr><td><code>escDispatch(int $final, int $intermediate): void</code></td><td>Dispatch a completed ESC sequence. No-op for SGR tracking.</td></tr>
-<tr><td><code>oscDispatch(string $data): void</code></td><td>Dispatch a completed OSC (Operating System Command) sequence.</td></tr>
-<tr><td><code>dcsDispatch(int $final, array $params, int $prefix, int $intermediate, string $data): void</code></td><td>Dispatch a completed DCS sequence. No-op for SGR tracking.</td></tr>
-<tr><td><code>sosPmApcDispatch(string $kind, string $data): void</code></td><td>Dispatch a completed SOS/PM/APC string. No-op for SGR tracking.</td></tr>
-<tr><td><code>drainTransitions(): array</code></td><td>Drain and reset the transition log accumulated since the last drain.</td></tr>
-<tr><td><code>reset(): void</code></td><td>Clear the tracked SGR state to a fresh default and drop the pending transition log. Used by AnsiOutputParser::reset() so a reset really does mean &quot;from a clean slate&quot; for both the parser and the style model.</td></tr>
-</tbody>
-</table>
-<h4 id="api-sugarcraft-pty-output-sgrstate"><code>SgrState</code> <small>final readonly class</small></h4>
-<p>Immutable snapshot of the current SGR (Select Graphic Rendition) state.</p>
-<table class="api-table">
-<thead><tr><th>Method</th><th>Summary</th></tr></thead>
-<tbody>
-<tr><td><code>__construct(public int $foreground = self::COLOR_DEFAULT, public int $background = self::COLOR_DEFAULT, public bool $bold = false, public bool $italic = false, public bool $underline = false, public bool $reverse = false, public bool $strike = false, public bool $dim = false, public bool $invisible = false, public bool $blink = false, public int $foreground256 = self::COLOR_256, public int $background256 = self::COLOR_256, public int $foregroundRgb = 0, public int $backgroundRgb = 0)</code></td><td></td></tr>
-<tr><td><code>equals(self $other): bool</code></td><td>Returns true when $this represents the same visual style as $other. Used to detect SGR transitions in output tests.</td></tr>
-<tr><td><code>describe(): string</code></td><td>Describe the state as a human-readable string for debugging.</td></tr>
-</tbody>
-</table>
 <h3 id="sugarcraft-pty-posix">SugarCraft\Pty\Posix</h3>
 <h4 id="api-sugarcraft-pty-posix-multipump"><code>MultiPump</code> <small>final class</small></h4>
 <p>Supervises N master-PTY → stdout pumps from a single <code>stream_select</code> so a host process (split-pane viewer, tmux-style supervisor, parallel test harness) can demux output from many children without spinning a pump-per-thread or polling each master in turn.</p>
@@ -692,7 +659,10 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <tr><td><code>remove(int $id): bool</code></td><td>Drop a session from the multiplexer. Does NOT close the master — the caller owns its lifecycle. Returns false when the id is not registered (idempotent, safe in finally blocks).</td></tr>
 <tr><td><code>size(): int</code></td><td>Number of sessions currently registered.</td></tr>
 <tr><td><code>has(int $id): bool</code></td><td>Whether session $id is registered.</td></tr>
-<tr><td><code>run(?int $pumpDeadlineUs = null): array</code></td><td>Run the multiplexer until every registered session is done (child exited or master EOF&#039;d). Returns a map of session-id → exit code (null when there was no child or the child had not captured an exit code at teardown).</td></tr>
+<tr><td><code>readBytes(): int</code></td><td>Cumulative bytes read from every managed master by the SYNC path (run() / tick()) since construction. run()&#039;s deadline exception reports only the current call&#039;s share; this is the lifetime total the caller can diff across runs. Bytes owed in a pendingSink are already counted here (they were read); bytes that never reached a sink are additionally reported by droppedBytes().</td></tr>
+<tr><td><code>pendingBytes(?int $id = null): int</code></td><td>Back-pressure leftovers: bytes already read from the master that sit in the per-session <code>pendingSink</code> awaiting a writable sink. With an id, that session&#039;s owed count; with null, the total across every session. Before this counter existed, bytes a sink could not yet take were visible only inside the multiplexer.</td></tr>
+<tr><td><code>droppedBytes(): int</code></td><td>Bytes read from a master that never reached a sink: an EPIPE write failure (the reader vanished mid-run) or the final flush cutoff after the child exited. Same law as PosixPump::droppedBytes() and ReactPump::droppedBytes() — recorded output = delivered + dropped once every session is done and nothing is owed. The async path keeps its own count on each ReactPump this method cannot see.</td></tr>
+<tr><td><code>run(?int $pumpDeadlineUs = null, ?float $exitDeadlineSec = null): array</code></td><td>Run the multiplexer until every registered session is done (child exited or master EOF&#039;d). Returns a map of session-id → exit code (null when there was no child or the child had not captured an exit code at teardown).</td></tr>
 <tr><td><code>runAsync(?LoopInterface $loop = null): PromiseInterface</code></td><td>Non-blocking variant of run(): drives every registered session through the React event loop (one ReactPump per session, master → stdoutSink, no stdin — same output-only model as the sync multiplexer) and returns a promise that resolves with the same session-id → exit-code map once every child has exited / every master has EOF&#039;d.</td></tr>
 <tr><td><code>tick(): int</code></td><td>Single iteration of the multiplexer: select across every live master (and every owed sink), drain bytes from those that are ready, fire idle callbacks otherwise. Returns the number of ready masters that were drained on this tick (0 on idle / no live sessions).</td></tr>
 <tr><td><code>allDone(): bool</code></td><td>Returns true when every session has reached its <code>done</code> flag. Sessions whose child has exited stay live until the flush deadline lapses inside tick() — that&#039;s where the post-child master drain happens.</td></tr>
@@ -788,7 +758,7 @@ $pair-&gt;master()-&gt;write("\x03");  // Ctrl+C → SIGINT to the child</code><
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
 <tr><td><code>droppedBytes(): int</code></td><td>How many bytes the most recent run() read from the master and then had to drop instead of delivering to STDOUT.</td></tr>
-<tr><td><code>run(MasterPty $master, $stdinStream, $stdoutStream, ?Child $child = null, ?PumpOptions $opts = null): int</code></td><td>Run the byte pump until pump conditions trigger: child exits, STDOUT hits EPIPE, or STDIN reaches EOF and the post-EOF grace window elapses.</td></tr>
+<tr><td><code>run(MasterPty $master, $stdinStream, $stdoutStream, ?Child $child = null, ?PumpOptions $opts = null, ?float $exitDeadlineSec = null): int</code></td><td>Run the byte pump until pump conditions trigger: child exits, STDOUT hits EPIPE, or STDIN reaches EOF and the post-EOF grace window elapses.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-pty-posix-posixslavepty"><code>PosixSlavePty</code> <small>final class</small></h4>
@@ -1046,7 +1016,7 @@ while (!$decoder-&gt;isEof()) {
 }</code></pre>
 
     <h2 id="styling-and-sgr-state" style="margin-top: 40px;">Styling and SGR state</h2>
-    <p><code>AnsiOutputParser</code> reads the master and returns the child's output verbatim, while tracking the SGR state (bold, color and the rest) the child has set. Use it to inspect styling without consuming the bytes. <code>SgrHandler</code> records each style transition, and <code>drainTransitions()</code> returns them. Because the tracking is optimistic, OSC sequences are not tracked. The parser never rewrites output, so color decisions stay with the child.</p>
+    <p>The SGR inspection copies that lived under <code>src/Output/</code> were duplicates of the canonical walk in sugar-vterm's <code>Sgr::applyParams</code> and were retired after folding onto it (plan item P3-1c-pty): a parity probe over a 69-case corpus confirmed the canonical agrees on every non-divergence family, and the residual families were pty-local choices on dead code. Inspect SGR state with <code>Sgr::applyParams</code>; the pump layer stays byte-opaque.</p>
 
     <h2 id="examples" style="margin-top: 40px;">Examples</h2>
     <ul>

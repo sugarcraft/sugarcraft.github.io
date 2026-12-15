@@ -468,7 +468,7 @@ never loses the good lines that follow it.</p>
 <tr><td><code>static retry(callable $operation, int $attempts = 3, float $baseBackoffSeconds = 0.1, ?CancellationToken $token = null, ?float $maxTotalSeconds = null, float $jitter = 0.0, ?LoopInterface $loop = null, ?callable $now = null, ?callable $onRetry = null): PromiseInterface</code></td><td>Retry a callable $attempts times in total with exponential backoff.</td></tr>
 <tr><td><code>static all(iterable $promises): PromiseInterface</code></td><td>Fan-in: resolve with every value once ALL promises resolve, preserving keys; reject with the FIRST error the moment one arrives. Non-promise entries are treated as already-resolved values. An empty set resolves with []. These combinators are the package&#039;s own promise vocabulary: callers need all() and race() here and never reach past this package for a fan-in primitive.</td></tr>
 <tr><td><code>static race(iterable $promises): PromiseInterface</code></td><td>Fan-in: settle with whichever settles first — value or error. The empty set is a refusal, not a forever-pending promise — that shape renders as a screen frozen with no error to show.</td></tr>
-<tr><td><code>static pendingNotice(PromiseInterface $promise, float $seconds, callable $onPending, ?LoopInterface $loop = null): PromiseInterface</code></td><td>Announce slowness without interrupting the wait. If $promise is still pending after $seconds, $onPending runs ONCE (a &quot;taking longer than expected&quot; spinner hint). The returned promise tracks the inner one — the notice neither cancels nor abandons the work, and the E646 rule holds: this is an advisory tick, never a wall-clock killer of user-paced operations. A hook that throws is logged, never propagated.</td></tr>
+<tr><td><code>static pendingNotice(PromiseInterface $promise, float $seconds, callable $onPending, ?LoopInterface $loop = null): PromiseInterface</code></td><td>Announce slowness without interrupting the wait. If $promise is still pending after $seconds, $onPending runs ONCE (a &quot;taking longer than expected&quot; spinner hint). The returned promise tracks the inner one — the notice neither cancels nor abandons the work, and the timeout-ban rule holds: this is an advisory tick, never a wall-clock killer of user-paced operations. A hook that throws is logged, never propagated.</td></tr>
 <tr><td><code>static boundWait(PromiseInterface $promise, float $seconds, ?LoopInterface $loop = null, ?string $label = null): PromiseInterface</code></td><td>Bound the wait without stopping the work. If $promise is still pending after $seconds, the returned promise rejects with a TimeoutException whose message names (still pending) — the inner operation keeps running, like under withTimeout(). These are the bounded-wait semantics for user-paced operations: this library puts no blanket wall-clock timeout on operations whose pace belongs to the user. To announce a slow wait instead of ending it, use pendingNotice().</td></tr>
 <tr><td><code>static debounce(callable $fn, float $seconds, ?LoopInterface $loop = null, ?CancellationSource $source = null): Debounced</code></td><td>Wrap a callable with debounce — only the last call within the window fires, and only after $seconds have elapsed since it.</td></tr>
 <tr><td><code>static throttle(callable $fn, float $seconds, ?LoopInterface $loop = null, bool $trailing = false): Throttled</code></td><td>Wrap a callable with throttle — the function fires at most once every $seconds, regardless of call frequency. Leading-edge by default: calls inside the window answer null. With $trailing true, the LAST suppressed call fires when the window closes instead, and that fire consumes a fresh window — the cap holds at every edge.</td></tr>
@@ -744,7 +744,7 @@ never loses the good lines that follow it.</p>
 <table class="api-table">
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
-<tr><td><code>static pendingNotice(PromiseInterface $promise, float $seconds, callable $onPending, ?LoopInterface $loop = null): PromiseInterface</code></td><td>Announce slowness without interrupting the wait. If $promise is still pending after $seconds, $onPending runs ONCE (a &quot;taking longer than expected&quot; spinner hint). The returned promise tracks the inner one — the notice neither cancels nor abandons the work, and the E646 rule holds: this is an advisory tick, never a wall-clock killer of user-paced operations. A hook that throws is logged, never propagated.</td></tr>
+<tr><td><code>static pendingNotice(PromiseInterface $promise, float $seconds, callable $onPending, ?LoopInterface $loop = null): PromiseInterface</code></td><td>Announce slowness without interrupting the wait. If $promise is still pending after $seconds, $onPending runs ONCE (a &quot;taking longer than expected&quot; spinner hint). The returned promise tracks the inner one — the notice neither cancels nor abandons the work, and the timeout-ban rule holds: this is an advisory tick, never a wall-clock killer of user-paced operations. A hook that throws is logged, never propagated.</td></tr>
 <tr><td><code>static boundWait(PromiseInterface $promise, float $seconds, ?LoopInterface $loop = null, ?string $label = null): PromiseInterface</code></td><td>Bound the wait without stopping the work. If $promise is still pending after $seconds, the returned promise rejects with a TimeoutException whose message names (still pending) — the inner operation keeps running, like under withTimeout(). These are the bounded-wait semantics for user-paced operations: this library puts no blanket wall-clock timeout on operations whose pace belongs to the user. To announce a slow wait instead of ending it, use pendingNotice().</td></tr>
 </tbody>
 </table>
@@ -790,6 +790,21 @@ never loses the good lines that follow it.</p>
 <tr><td><code>static nap(int $owedMicros, ?callable $sleeper = null, ?callable $now = null, ?callable $onBeat = null): void</code></td><td>Sleep $owedMicros against a DEADLINE, not one usleep(): a usleep() is a wait until the next signal (EINTR), so it is re-armed from the clock until the debt is paid. A handler that takes time is paid out of the wait instead of added to it.</td></tr>
 <tr><td><code>static reconnect(callable $dial, Backoff $backoff, ?CancellationToken $token = null, ?LoopInterface $loop = null, ?callable $onRetry = null): PromiseInterface</code></td><td>Redial until $dial succeeds. Each failure waits <code>$backoff-&gt;forAttempt(n)</code> and tries again; with <code>$backoff-&gt;withAttempts(null)</code> (the default) that is forever, until the token fires. A bounded Backoff rejects with the last failure once Backoff::allows() says no.</td></tr>
 <tr><td><code>static retry(callable $operation, int $attempts = 3, float $baseBackoffSeconds = 0.1, ?CancellationToken $token = null, ?float $maxTotalSeconds = null, float $jitter = 0.0, ?LoopInterface $loop = null, ?callable $now = null, ?callable $onRetry = null): PromiseInterface</code></td><td>Retry a callable $attempts times in total with exponential backoff.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-async-semaphore"><code>Semaphore</code> <small>final class</small></h4>
+<p>A counting semaphore whose WAITERS ride the event loop — the &quot;semaphore on the loop&quot; leg its sibling candy-core Util\Semaphore could never fill: that one is a synchronous fork-budget counter (sugar-core must NOT depend on sugar-async, ruling lineage D19), while this is the promise-native gate for single-loop applications.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(int $permits = 1, ?LoopInterface $loop = null): self</code></td><td></td></tr>
+<tr><td><code>acquire(?string $label = null): PromiseInterface</code></td><td>Take a permit: resolves with null as soon as one is free. With capacity left the resolution still lands on the next tick — the handout is never on the caller&#039;s stack, so both paths behave identically.</td></tr>
+<tr><td><code>tryAcquire(): bool</code></td><td>Take a permit only if one is free right now; consumes it when it does.</td></tr>
+<tr><td><code>release(): void</code></td><td>Give a permit back. The count is guarded: releasing what was never held is refused loudly instead of minting permits out of thin air.</td></tr>
+<tr><td><code>with(callable $use, ?string $label = null): PromiseInterface</code></td><td>acquire(), run $use (a factory returning a PromiseInterface), release on either settle — the try/finally shape for gated work. The callback runs only after the permit actually lands, so a rejected acquire never fires side effects.</td></tr>
+<tr><td><code>held(): int</code></td><td>Permits currently held.</td></tr>
+<tr><td><code>waiting(): int</code></td><td>Waiters queued behind the permit count.</td></tr>
+<tr><td><code>permits(): int</code></td><td></td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-async-ssereader"><code>SseReader</code> <small>final class</small></h4>
@@ -879,6 +894,18 @@ never loses the good lines that follow it.</p>
 <tr><td><code>futureTick($listener)</code></td><td></td></tr>
 <tr><td><code>addSignal($signal, $listener)</code></td><td></td></tr>
 <tr><td><code>removeSignal($signal, $listener)</code></td><td></td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-async-taskpool"><code>TaskPool</code> <small>final class</small></h4>
+<p>A bounded-concurrency task pool: run at most <code>limit</code> closures at a time, queue the overflow FIFO, and drain it whenever a slot frees.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(int $limit, ?LoopInterface $loop = null): self</code></td><td></td></tr>
+<tr><td><code>submit(callable $task): PromiseInterface</code></td><td>Queue a task factory for execution. The factory is invoked when a slot frees (never earlier); its returned promise&#039;s settlement becomes the returned promise&#039;s settlement — value, reason, and cancel pass-through.</td></tr>
+<tr><td><code>running(): int</code></td><td>Number of tasks currently executing.</td></tr>
+<tr><td><code>queued(): int</code></td><td>Number of submissions waiting for a slot.</td></tr>
+<tr><td><code>limit(): int</code></td><td></td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-async-throttled"><code>Throttled</code> <small>final class</small></h4>

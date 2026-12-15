@@ -172,6 +172,7 @@
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-feedback">SugarCraft\Dashboard\Components\Feedback</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-form">SugarCraft\Dashboard\Components\Form</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-gridtable">SugarCraft\Dashboard\Components\GridTable</a></li>
+            <li class="toc-h3"><a href="#sugarcraft-dashboard-components-instruments">SugarCraft\Dashboard\Components\Instruments</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-media">SugarCraft\Dashboard\Components\Media</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-modal">SugarCraft\Dashboard\Components\Modal</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-modal-msg">SugarCraft\Dashboard\Components\Modal\Msg</a></li>
@@ -183,6 +184,7 @@
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-tabs">SugarCraft\Dashboard\Components\Tabs</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-toast">SugarCraft\Dashboard\Components\Toast</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-components-tree">SugarCraft\Dashboard\Components\Tree</a></li>
+            <li class="toc-h3"><a href="#sugarcraft-dashboard-data">SugarCraft\Dashboard\Data</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-foundation">SugarCraft\Dashboard\Foundation</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-keys">SugarCraft\Dashboard\Keys</a></li>
             <li class="toc-h3"><a href="#sugarcraft-dashboard-layout">SugarCraft\Dashboard\Layout</a></li>
@@ -1950,6 +1952,50 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>isSortedBy(string $key): bool</code></td><td></td></tr>
 </tbody>
 </table>
+<h3 id="sugarcraft-dashboard-components-instruments">SugarCraft\Dashboard\Components\Instruments</h3>
+<h4 id="api-sugarcraft-dashboard-components-instruments-deltaindicator"><code>DeltaIndicator</code> <small>final class</small></h4>
+<p>A one-cell trend readout: an arrow plus the signed percentage change between two samples.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(float $current = 0.0, float $previous = 0.0): self</code></td><td></td></tr>
+<tr><td><code>current(): float</code></td><td></td></tr>
+<tr><td><code>previous(): float</code></td><td></td></tr>
+<tr><td><code>neutralThreshold(): float</code></td><td></td></tr>
+<tr><td><code>riseStyle(): ?Style</code></td><td></td></tr>
+<tr><td><code>fallStyle(): ?Style</code></td><td></td></tr>
+<tr><td><code>neutralStyle(): ?Style</code></td><td></td></tr>
+<tr><td><code>withCurrent(float $current): self</code></td><td></td></tr>
+<tr><td><code>withPrevious(float $previous): self</code></td><td></td></tr>
+<tr><td><code>withNeutralThreshold(float $threshold): self</code></td><td>Changes whose absolute size is at or below this bound read as neutral.</td></tr>
+<tr><td><code>withRiseStyle(?Style $style): self</code></td><td></td></tr>
+<tr><td><code>withFallStyle(?Style $style): self</code></td><td></td></tr>
+<tr><td><code>withNeutralStyle(?Style $style): self</code></td><td></td></tr>
+<tr><td><code>delta(): float</code></td><td></td></tr>
+<tr><td><code>direction(): string</code></td><td>One of &#039;rise&#039;, &#039;fall&#039; or &#039;neutral&#039; for the configured threshold.</td></tr>
+<tr><td><code>percent(): ?float</code></td><td>Percentage change, or null when the baseline is zero — a percent over zero is not a number, and inventing one would lie on the panel.</td></tr>
+<tr><td><code>render(): string</code></td><td></td></tr>
+<tr><td><code>width(): int</code></td><td>Rendered display width, SGR bytes excluded — instruments are measured before they are placed.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-components-instruments-sparkline"><code>Sparkline</code> <small>final class</small></h4>
+<p>A panel-ready strip chart that delegates all glyph math to the canonical sugar-charts sparkline.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(string $title = &#039;&#039;, int $width = 40): self</code></td><td></td></tr>
+<tr><td><code>title(): string</code></td><td></td></tr>
+<tr><td><code>withTitle(string $title): self</code></td><td></td></tr>
+<tr><td><code>push(float $value): self</code></td><td>Append one sample to the rolling window.</td></tr>
+<tr><td><code>withValues(array $values): self</code></td><td>Replace the whole window with the given series.</td></tr>
+<tr><td><code>withWidth(int $width): self</code></td><td></td></tr>
+<tr><td><code>withFill(bool $fill = true): self</code></td><td></td></tr>
+<tr><td><code>withDataPoints(bool $show = true): self</code></td><td></td></tr>
+<tr><td><code>setSize(int $width, int $height): Sizer</code></td><td></td></tr>
+<tr><td><code>innerSize(): array</code></td><td></td></tr>
+<tr><td><code>render(): string</code></td><td></td></tr>
+</tbody>
+</table>
 <h3 id="sugarcraft-dashboard-components-media">SugarCraft\Dashboard\Components\Media</h3>
 <h4 id="api-sugarcraft-dashboard-components-media-asciibanner"><code>ASCIIBanner</code> <small>final class</small></h4>
 <p>ASCII art banner generator.</p>
@@ -1971,6 +2017,20 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>withTextColor(?Color $color): self</code></td><td>Set the text color.</td></tr>
 <tr><td><code>withStyle(string $style): self</code></td><td>Set the banner style.</td></tr>
 <tr><td><code>withPadding(int $padding): self</code></td><td>Set the padding.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-components-media-animationpresenter"><code>AnimationPresenter</code> <small>final class</small></h4>
+<p>Time-addressable playback for an animated GIF payload.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static fromBytes(string $gifBytes, int $cellsW, int $cellsH): self</code></td><td>Decode once, keeping each frame&#039;s full-resolution RGBA capture.</td></tr>
+<tr><td><code>frames(): array</code></td><td></td></tr>
+<tr><td><code>frameCount(): int</code></td><td></td></tr>
+<tr><td><code>loopPlays(): ?int</code></td><td>Total playthroughs, null meaning &quot;loop forever&quot;.</td></tr>
+<tr><td><code>cycleSeconds(): float</code></td><td></td></tr>
+<tr><td><code>frameAt(float $elapsedSeconds): ?Frame</code></td><td>The frame on screen at the given playback position.</td></tr>
+<tr><td><code>renderAt(float $elapsedSeconds, GraphicsPresenter $graphics, int $imageId = 1, int $cellsX = 0, int $cellsY = 0, int $cellsW = 0, int $cellsH = 0): string</code></td><td>Transmit one playback position through the graphics ladder.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-dashboard-components-media-audio"><code>Audio</code> <small>final class</small></h4>
@@ -2109,6 +2169,19 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>innerSize(): array</code></td><td>Calculate the natural dimensions.</td></tr>
 <tr><td><code>withTextColor(?Color $color): self</code></td><td>Set the text color.</td></tr>
 <tr><td><code>withFont(string $font): self</code></td><td>Set the font style.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-components-media-graphicspresenter"><code>GraphicsPresenter</code> <small>final class</small></h4>
+<p>Terminal graphics protocol envelope for real image payloads.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>__construct(private readonly string $protocol = self::NONE)</code></td><td></td></tr>
+<tr><td><code>protocol(): string</code></td><td></td></tr>
+<tr><td><code>withProtocol(string $protocol): self</code></td><td></td></tr>
+<tr><td><code>static sniffMime(string $bytes): ?string</code></td><td>Recognise the four payload formats the protocols carry, by magic bytes.</td></tr>
+<tr><td><code>render(string $bytes, int $imageId = 1, int $cellsX = 0, int $cellsY = 0, int $cellsW = 0, int $cellsH = 0): string</code></td><td>Wrap one payload in the active protocol&#039;s envelope.</td></tr>
+<tr><td><code>renderPlacements(array $placements, callable $readFile): string</code></td><td>Present a module&#039;s placements in order, reading each payload through the given callable. Ids are positional (first placement is 1) so a repaint can address the same slots without carrying state.</td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-dashboard-components-media-icon"><code>Icon</code> <small>final class</small></h4>
@@ -4154,7 +4227,81 @@ vendor/bin/phpunit</code></pre>
 <p>Visibility modifier for class members.</p>
 <p>Cases: <code>Public</code> · <code>Private</code> · <code>Protected</code> · <code>Package</code></p>
 <p>PHP also provides <code>cases()</code>, <code>from()</code> and <code>tryFrom()</code>.</p>
+<h3 id="sugarcraft-dashboard-data">SugarCraft\Dashboard\Data</h3>
+<h4 id="api-sugarcraft-dashboard-data-binder"><code>Binder</code> <small>final class</small></h4>
+<p>An immutable name -&gt; source map the render pass reads in one go.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(): self</code></td><td></td></tr>
+<tr><td><code>withBinding(string $key, DataSource $source): self</code></td><td></td></tr>
+<tr><td><code>withoutBinding(string $key): self</code></td><td></td></tr>
+<tr><td><code>keys(): array</code></td><td></td></tr>
+<tr><td><code>bound(string $key): bool</code></td><td></td></tr>
+<tr><td><code>values(): array</code></td><td></td></tr>
+<tr><td><code>merge(self $other): self</code></td><td>Conflicts resolve in the argument&#039;s favour — merging is &quot;these win&quot;.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-data-callbacksource"><code>CallbackSource</code> <small>final class</small></h4>
+<p>A live reading: the source defers to a callable every fetch.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>__construct(callable $read)</code></td><td></td></tr>
+<tr><td><code>static new(callable $read): self</code></td><td></td></tr>
+<tr><td><code>fetch(): mixed</code></td><td></td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-data-computedsource"><code>ComputedSource</code> <small>final class</small></h4>
+<p>A derived reading: fetches its inputs, then folds them with a combine callable.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>__construct(array $sources, callable $combine)</code></td><td></td></tr>
+<tr><td><code>static new(array $sources, callable $combine): self</code></td><td></td></tr>
+<tr><td><code>fetch(): mixed</code></td><td></td></tr>
+<tr><td><code>sources(): array</code></td><td></td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-data-datasource"><code>DataSource</code> <small>interface</small></h4>
+<p>Anything a panel can read a current value from.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>fetch(): mixed</code></td><td>The value as of now. Implementations decide what &quot;now&quot; means: a frozen constant, a cached probe, or a fold over other sources.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-data-valuesource"><code>ValueSource</code> <small>final class</small></h4>
+<p>A constant source: answers the same value every read.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>__construct(private readonly mixed $value)</code></td><td></td></tr>
+<tr><td><code>static new(mixed $value): self</code></td><td></td></tr>
+<tr><td><code>fetch(): mixed</code></td><td></td></tr>
+<tr><td><code>value(): mixed</code></td><td></td></tr>
+</tbody>
+</table>
 <h3 id="sugarcraft-dashboard-foundation">SugarCraft\Dashboard\Foundation</h3>
+<h4 id="api-sugarcraft-dashboard-foundation-divergingscale"><code>DivergingScale</code> <small>final class</small></h4>
+<p>A diverging color scale: one fixed center splits the range into a low half and a high half, each carrying its own color, with a neutral style reserved for the center itself.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static forRange(float $min, float $max): self</code></td><td></td></tr>
+<tr><td><code>min(): float</code></td><td></td></tr>
+<tr><td><code>max(): float</code></td><td></td></tr>
+<tr><td><code>center(): float</code></td><td></td></tr>
+<tr><td><code>lowStyle(): Style</code></td><td></td></tr>
+<tr><td><code>midStyle(): Style</code></td><td></td></tr>
+<tr><td><code>highStyle(): Style</code></td><td></td></tr>
+<tr><td><code>withLowStyle(Style $style): self</code></td><td></td></tr>
+<tr><td><code>withMidStyle(Style $style): self</code></td><td></td></tr>
+<tr><td><code>withHighStyle(Style $style): self</code></td><td></td></tr>
+<tr><td><code>styleFor(float $value): Style</code></td><td>The band a value falls in, regardless of whether it is inside the declared range — out-of-range values clamp to their side, matching how gauge consumers paint over-limit readings.</td></tr>
+<tr><td><code>ramp(int $steps): array</code></td><td>A discrete swatch ramp of <code>$steps</code> styles, ordered low -&gt; center -&gt; high. The endpoints are always the low and high colors; the style at the exact middle (both middles when the step count is even) is the neutral center, so the ramp reads symmetric around it.</td></tr>
+</tbody>
+</table>
 <h4 id="api-sugarcraft-dashboard-foundation-edgestyle"><code>EdgeStyle</code> <small>enum</small></h4>
 <p>Cases: <code>Solid</code> · <code>Dashed</code> · <code>Dotted</code> · <code>Bold</code></p>
 <p>PHP also provides <code>cases()</code>, <code>from()</code> and <code>tryFrom()</code>.</p>
@@ -4227,6 +4374,8 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>focus(): ?FocusManager</code></td><td></td></tr>
 <tr><td><code>bindings(): KeyBindings</code></td><td></td></tr>
 <tr><td><code>helpVisible(): bool</code></td><td></td></tr>
+<tr><td><code>mouseActions(): array</code></td><td>The routing table mouse gestures travel through: chord token =&gt; roster id, with null marking the gestures left inert.</td></tr>
+<tr><td><code>withMouseActions(array $map): self</code></td><td>Rebind mouse gestures onto roster ids. Given overrides are merged onto the current table; a null value unbinds a token (an inert gesture stays inert rather than falling back to a default).</td></tr>
 <tr><td><code>keyHints(): array</code></td><td>One &quot;Key help&quot; line per bound action, in roster order.</td></tr>
 <tr><td><code>helpRows(): array</code></td><td>Help overlay rows: bracketed category, first chord, help text — in category display order, roster order within each group.</td></tr>
 <tr><td><code>statusStrip(): string</code></td><td>One-line status strip: focus cursor plus the head of the hint list. The two leading hints are the quit-and-help pair on the default roster — the minimum a stranded user needs.</td></tr>
@@ -4312,6 +4461,18 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>static categories(): array</code></td><td>Get all registered categories.</td></tr>
 <tr><td><code>static match(Key $key): ?KeyMeta</code></td><td>Check if a key matches any registered binding.</td></tr>
 <tr><td><code>static reset(): void</code></td><td>Reset the registry (useful for testing).</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-keys-mousechords"><code>MouseChords</code> <small>final class</small></h4>
+<p>The mouse-side counterpart to the keyboard roster.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static tokenFor(MouseMsg $msg): ?string</code></td><td>The gesture an incoming mouse message stands for, or null when the message describes a gesture this vocabulary leaves inert.</td></tr>
+<tr><td><code>static allChords(): array</code></td><td></td></tr>
+<tr><td><code>static isValidChord(string $token): bool</code></td><td></td></tr>
+<tr><td><code>static parse(string $chord): array</code></td><td>Parse a &quot;Token:action&quot; binding string written by a host or config file.</td></tr>
+<tr><td><code>static defaultActions(): array</code></td><td>The out-of-the-box routing table: chord token =&gt; roster id, with null marking the gestures that stay inert unless a host binds them.</td></tr>
 </tbody>
 </table>
 <h3 id="sugarcraft-dashboard-layout">SugarCraft\Dashboard\Layout</h3>
@@ -4520,6 +4681,31 @@ vendor/bin/phpunit</code></pre>
 <tr><td><code>withPaddingArray(array $padding): self</code></td><td>Set padding for each side individually.</td></tr>
 <tr><td><code>withBorder(bool $border): self</code></td><td>Enable or disable the border.</td></tr>
 <tr><td><code>withVerticalAlign(VAlign $align): self</code></td><td>Set the vertical alignment.</td></tr>
+</tbody>
+</table>
+<h4 id="api-sugarcraft-dashboard-layout-panemanager"><code>PaneManager</code> <small>final class</small></h4>
+<p>Which panes are on screen, which one holds focus, and how much room each claims — one immutable value object.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static new(): self</code></td><td>Start from no panes at all.</td></tr>
+<tr><td><code>withPane(string $id, bool $hidden = false): self</code></td><td>Register a pane. The first visible pane to arrive takes focus when the ring is otherwise empty; registration order is preserved and drives the focus cycle. Re-registering a known id is a no-op.</td></tr>
+<tr><td><code>withPanes(array $ids): self</code></td><td></td></tr>
+<tr><td><code>withFocused(?string $id): self</code></td><td>Move focus to a known pane; hiding it first is refused because focus may never rest on an off-screen pane.</td></tr>
+<tr><td><code>focusNext(): self</code></td><td>Step forward over visible panes, wrapping around the ring. A lone visible pane keeps the focus; an empty ring is inert.</td></tr>
+<tr><td><code>focusPrevious(): self</code></td><td>Step backward over visible panes, wrapping around the ring.</td></tr>
+<tr><td><code>hide(string $id): self</code></td><td></td></tr>
+<tr><td><code>show(string $id): self</code></td><td></td></tr>
+<tr><td><code>toggle(string $id): self</code></td><td></td></tr>
+<tr><td><code>withHidden(array $ids): self</code></td><td>Replace the hidden set wholesale; every id must be a registered pane.</td></tr>
+<tr><td><code>focused(): ?string</code></td><td></td></tr>
+<tr><td><code>isFocused(string $id): bool</code></td><td></td></tr>
+<tr><td><code>panes(): array</code></td><td></td></tr>
+<tr><td><code>visiblePanes(): array</code></td><td></td></tr>
+<tr><td><code>hidden(): array</code></td><td></td></tr>
+<tr><td><code>isHidden(string $id): bool</code></td><td></td></tr>
+<tr><td><code>withSizeRatio(string $id, float $ratio): self</code></td><td>Set a pane&#039;s size preference. Ratios must be positive; the object keeps them verbatim rather than silently coercing a nonsense split.</td></tr>
+<tr><td><code>sizeRatio(string $id): float</code></td><td></td></tr>
 </tbody>
 </table>
 <h4 id="api-sugarcraft-dashboard-layout-panel"><code>Panel</code> <small>final class</small></h4>

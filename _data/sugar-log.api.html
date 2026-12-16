@@ -383,6 +383,7 @@
 <thead><tr><th>Method</th><th>Summary</th></tr></thead>
 <tbody>
 <tr><td><code>static stringify(mixed $v, int $depth = 0, string $delim = &#039; &#039;): string</code></td><td>Convert a value to a string representation.</td></tr>
+<tr><td><code>static floatString(float $v): string</code></td><td>Shortest-roundtrip float rendering — the lib&#039;s single float stringify convention. The text/logfmt arms use it here; the filter and the viewer display call it too (sugar-log-STEP-19), so a float compared or shown outside a record is written exactly as the JSON arm emitted it.</td></tr>
 <tr><td><code>static coerce(mixed $v, int $depth = 0): mixed</code></td><td>Coerce a value for JSON encoding in JsonFormatter.</td></tr>
 </tbody>
 </table>
@@ -407,6 +408,14 @@
 </tbody>
 </table>
 <h3>SugarCraft\Log\Support</h3>
+<h4 id="api-sugarcraft-log-support-exactread"><code>ExactRead</code> <small>final class</small></h4>
+<p>The one exact-read loop shared by every buffered reader in this library.</p>
+<table class="api-table">
+<thead><tr><th>Method</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><code>static read(mixed $handle, int $length): string</code></td><td>Up to $length bytes from $handle, re-reading after each short answer.</td></tr>
+</tbody>
+</table>
 <h4 id="api-sugarcraft-log-support-stdio"><code>Stdio</code> <small>final class</small></h4>
 <p>SAPI-safe access to the process STDIO channels.</p>
 <table class="api-table">

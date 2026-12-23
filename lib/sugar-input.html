@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SugarCraft — SugarInput</title>
-<meta name="description" content="SugarInput: Terminal escape sequence decoder — legacy keys (incl. modified xterm forms), Kitty keyboard protocol, SGR 1006/1016 + urxvt 1015 + X10 mouse, focus events, bracketed paste, with typed terminal-reply draining (DA, DSR/CPR, mode reports, Kitty flags). The input layer PHP TUIs have been missing.">
+<meta name="description" content="SugarInput: Terminal escape sequence decoder — legacy keys (incl. modified xterm forms), Kitty keyboard protocol, SGR 1006/1016 + urxvt 1015 + X10 mouse, focus events, bracketed paste, with typed terminal-reply draining (DA, DSR/CPR, mode reports, Kitty flags). One of two input stacks in SugarCraft, beside sugar-core's InputReader.">
 <meta property="og:title" content="SugarCraft — SugarInput">
 <meta property="og:description" content="EscapeDecoder consumes raw TTY bytes and emits typed Events. Supports legacy keys, Kitty keyboard protocol, xterm modifyOtherKeys, SGR 1006/1016, urxvt 1015 and X10 mouse, focus events, and bracketed paste, with typed terminal-reply draining. Native PHP — decoding semantics follow charmbracelet/bubbletea.">
 <meta property="og:image" content="https://sugarcraft.github.io/img/icons/sugar-input.png">
@@ -354,7 +354,7 @@ while (!$driver->isEof()) {
 <tr><td>SignalResizeDriver</td><td>arm(): bool</td><td>Install the SIGWINCH handler; false without ext-pcntl (constructor is side-effect free)</td></tr>
 <tr><td>SignalResizeDriver</td><td>disarm(): bool</td><td>Hand the process disposition back (previous handler, or SIG_DFL)</td></tr>
 <tr><td>SignalResizeDriver</td><td>read(): Event|ResizeEvent|null</td><td>InputDriver surface: returns a fresh ResizeEvent when a SIGWINCH landed since the last read, else null</td></tr>
-<tr><td>KeyEvent</td><td>key: string</td><td>Symbolic key name (releases: <code>Release</code> + capitalised name)</td></tr>
+<tr><td>KeyEvent</td><td>key: string</td><td>Symbolic key name (releases: <code>Release</code> + capitalized name)</td></tr>
 <tr><td>KeyEvent</td><td>modifiers: KeyModifier</td><td>Modifier bitmask</td></tr>
 <tr><td>KeyEvent</td><td>raw: string</td><td>Raw bytes that produced this event</td></tr>
 <tr><td>KeyEvent</td><td>isRelease(): bool</td><td>True for Kitty key-release events</td></tr>
